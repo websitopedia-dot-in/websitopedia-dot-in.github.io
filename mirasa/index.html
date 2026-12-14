@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirasa Botanics · Small-batch skin care</title>
+<meta name="description" content="Mirasa Botanics makes small-batch skin care with rose, saffron, aloe and sweet orange. See the range in 3D, find your daily routine and get in touch.">
+<meta name="theme-color" content="#f4d6cf">
+<meta property="og:title" content="Mirasa Botanics · Small-batch skin care">
+<meta property="og:description" content="Serums, creams and balms made in small batches, shown in interactive 3D.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Mirasa Botanics, home">MIRASA<span>botanics</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#range">Range</a>
+      <a href="#story">Our story</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#routine">Routine</a>
+      <a class="btn sm" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Skin care made in small batches, from rose, saffron and aloe.</h1>
+      <p class="lead">Five everyday essentials with short ingredient lists, packed in glass and metal. Turn each one around before you choose.</p>
+      <div class="cta">
+        <a class="btn" href="#range">See the range</a>
+        <a class="btn ghost" href="#routine">Build a routine</a>
+      </div>
+      <p class="small">Free shipping on orders over ₹999 across India.</p>
+    </div>
+    <div class="v hero-art" data-view="hero" aria-hidden="true">
+      <svg viewBox="0 0 240 200"><ellipse cx="120" cy="178" rx="108" ry="14" fill="#e8bdb4"/><rect x="28" y="112" width="66" height="58" rx="10" fill="#f1c6c4"/><rect x="26" y="96" width="70" height="20" rx="6" fill="#d8ac5c"/><rect x="96" y="64" width="48" height="108" rx="14" fill="#f5d2d4" stroke="#e58a95" stroke-width="3"/><rect x="99" y="110" width="42" height="56" rx="10" fill="#e58a95"/><rect x="111" y="44" width="18" height="22" rx="3" fill="#d8ac5c"/><rect x="112" y="22" width="16" height="24" rx="8" fill="#5a2236"/><rect x="152" y="82" width="46" height="90" rx="14" fill="#93ad8f"/><rect x="167" y="64" width="16" height="20" fill="#d8ac5c"/><rect x="160" y="52" width="38" height="12" rx="4" fill="#f6efe6"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="range" id="range">
+  <div class="wrap">
+    <div class="head">
+      <h2>The range</h2>
+      <p>Drag any product to turn it. Every pack lists its full ingredients on the label.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="v" data-view="serum" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="40" y="46" width="40" height="64" rx="12" fill="#f5d2d4"/><rect x="43" y="70" width="34" height="37" rx="9" fill="#e58a95"/><rect x="51" y="32" width="18" height="16" rx="3" fill="#d8ac5c"/><rect x="52" y="12" width="16" height="22" rx="8" fill="#5a2236"/></svg></div>
+        <h3>Rose Dew Serum</h3>
+        <p>A light water-based serum with rose water and glycerin. Sinks in fast and layers under cream.</p>
+        <div class="meta"><span>30 ml</span><b>₹749</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="jar" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="24" y="58" width="72" height="50" rx="12" fill="#f1c6c4"/><rect x="22" y="40" width="76" height="22" rx="7" fill="#d8ac5c"/></svg></div>
+        <h3>Saffron Cloud Cream</h3>
+        <p>A whipped day and night moisturiser with saffron and shea butter. Soft finish, no sticky feel.</p>
+        <div class="meta"><span>50 g</span><b>₹899</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="pump" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="38" y="44" width="44" height="66" rx="14" fill="#93ad8f"/><rect x="52" y="30" width="16" height="16" fill="#d8ac5c"/><rect x="44" y="18" width="40" height="12" rx="4" fill="#f6efe6"/></svg></div>
+        <h3>Aloe Clear Gel Cleanser</h3>
+        <p>A gentle gel face wash with aloe vera. Lathers lightly and rinses clean.</p>
+        <div class="meta"><span>150 ml</span><b>₹549</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="tube" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M42 84 L36 16 H84 L78 84 Z" fill="#f6c39a"/><rect x="40" y="84" width="40" height="24" rx="6" fill="#3b1827"/></svg></div>
+        <h3>Citrus Day Lotion</h3>
+        <p>A fluid lotion with sweet orange oil and aloe for a fresh, light layer in the morning.</p>
+        <div class="meta"><span>75 ml</span><b>₹649</b></div>
+      </article>
+      <article class="card" id="balm-card" style="--shade:#b8405e">
+        <div class="v" data-view="balm" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M48 52 L72 40 V64 H48 Z" fill="var(--shade)"/><rect x="44" y="62" width="32" height="46" rx="4" fill="#d8ac5c"/></svg></div>
+        <h3>Beet Tint Lip Balm</h3>
+        <p>A tinted balm with beetroot colour and cocoa butter. Pick a shade to see it on the stick.</p>
+        <div class="shades" role="group" aria-label="Lip balm shade">
+          <button type="button" data-shade="#b8405e" aria-pressed="true" style="--c:#b8405e">Berry</button>
+          <button type="button" data-shade="#d9776f" aria-pressed="false" style="--c:#d9776f">Coral</button>
+          <button type="button" data-shade="#8e3a3a" aria-pressed="false" style="--c:#8e3a3a">Spice</button>
+        </div>
+        <div class="meta"><span>4.5 g</span><b>₹349</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-in">
+    <div class="v story-art" data-view="jar-open" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="24" y="62" width="72" height="46" rx="12" fill="#f1c6c4"/><ellipse cx="60" cy="60" rx="34" ry="8" fill="#fff4e6"/><rect x="30" y="18" width="66" height="18" rx="7" fill="#d8ac5c" transform="rotate(-12 63 27)"/></svg></div>
+    <div>
+      <h2>Mixed by hand, a few hundred jars at a time</h2>
+      <p>We make each product in small batches in our own studio, so every jar you get is recent. Each batch number is printed on the base.</p>
+      <ul class="facts">
+        <li><b>Small batches</b> Made fresh every few weeks, never stockpiled.</li>
+        <li><b>Glass and metal packs</b> Jars, bottles and lids you can wash and reuse.</li>
+        <li><b>Full ingredient lists</b> Every ingredient is named on the pack, in plain words.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ingredients" id="ingredients">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four ingredients we build around</h2>
+      <p>Each one is chosen for how it feels and smells on the skin.</p>
+    </div>
+    <div class="grid four">
+      <article>
+        <div class="v" data-view="rose" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="58" r="34" fill="#d9707f"/><circle cx="60" cy="56" r="22" fill="#c45266"/><circle cx="60" cy="54" r="10" fill="#9e3550"/></svg></div>
+        <h3>Rose</h3>
+        <p>Steam-distilled rose water gives the serum its soft floral scent.</p>
+      </article>
+      <article>
+        <div class="v" data-view="saffron" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="86" rx="40" ry="12" fill="#d8ac5c"/><path d="M40 80 q10-30 22-40 M56 80 q4-26 14-44 M70 82 q0-24 12-36" stroke="#c8321e" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Saffron</h3>
+        <p>A few threads in every batch give the cream its warm colour.</p>
+      </article>
+      <article>
+        <div class="v" data-view="aloe" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 80 L44 22 L58 78 M60 80 L76 22 L62 78 M60 80 L24 40 L56 80 M60 80 L96 40 L64 80" stroke="#6f9a5c" stroke-width="9" stroke-linejoin="round" fill="none"/><path d="M38 80 H82 L76 108 H44 Z" fill="#c97a52"/></svg></div>
+        <h3>Aloe vera</h3>
+        <p>Aloe gel gives the cleanser and lotion their cool, light texture.</p>
+      </article>
+      <article>
+        <div class="v" data-view="orange" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="46" cy="66" r="28" fill="#ee8a1f"/><circle cx="80" cy="70" r="24" fill="#fbe3b8"/><circle cx="80" cy="70" r="18" fill="#f4a43a"/></svg></div>
+        <h3>Sweet orange</h3>
+        <p>Cold-pressed orange peel oil adds a bright, fresh scent to the day lotion.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="routine" id="routine">
+  <div class="wrap">
+    <div class="head">
+      <h2>A simple daily routine</h2>
+      <p>Four steps in the morning and three at night. Each takes under a minute.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Cleanse</b><span>Aloe Clear Gel Cleanser</span><i>Morning and night</i></li>
+      <li><b>Serum</b><span>Rose Dew Serum, 2 to 3 drops</span><i>Morning and night</i></li>
+      <li><b>Moisturise</b><span>Saffron Cloud Cream</span><i>Morning and night</i></li>
+      <li><b>Finish</b><span>Citrus Day Lotion</span><i>Morning</i></li>
+    </ol>
+    <p class="note">Trying something new? Apply a little on your inner arm first and wait a day.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Write to us</h2>
+      <p>For orders, stockist and wholesale enquiries, or gifting for events.</p>
+      <ul class="details">
+        <li><b>Email</b> hello@mirasa.example</li>
+        <li><b>Phone</b> +91 00000 00000</li>
+        <li><b>Studio</b> Your studio address, City, India</li>
+        <li><b>Hours</b> Monday to Saturday, 10 am to 6 pm</li>
+      </ul>
+    </div>
+    <form class="form" id="enquiry" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-topic">About</label>
+      <select id="f-topic" name="topic">
+        <option>An order</option>
+        <option>Stockist or wholesale</option>
+        <option>Gifting</option>
+        <option>Something else</option>
+      </select>
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="4" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo">MIRASA<span>botanics</span></span>
+    <p>Mirasa Botanics is a sample brand made up for this concept site. Products, prices and contact details are placeholders.</p>
+    <p>Concept site and 3D by <a href="https://websitopedia.in">Websitopedia</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>

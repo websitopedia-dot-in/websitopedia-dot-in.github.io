@@ -280,6 +280,26 @@ function gallery() {
   return g;
 }
 
+function serumBottle() {
+  const g = new THREE.Group();
+  const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 0], [0.36, 0], [0.41, 0.03], [0.42, 0.1], [0.42, 0.92], [0.4, 1.03], [0.33, 1.13], [0.22, 1.2], [0.165, 1.25], [0.165, 1.4]]), 48),
+    new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.28, clearcoat: 1, depthWrite: false }));
+  glass.renderOrder = 2;
+  const liquid = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 0.04], [0.37, 0.04], [0.395, 0.07], [0.395, 0.78], [0, 0.78]]), 48),
+    new THREE.MeshPhysicalMaterial({ color: 0xe58a95, roughness: 0.15, clearcoat: 0.8 }));
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.22, 40), std(0xd8ac5c, { metalness: 1, roughness: 0.28 }));
+  collar.position.y = 1.48;
+  const bulb = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 1.58], [0.17, 1.58], [0.185, 1.64], [0.19, 1.74], [0.17, 1.84], [0.12, 1.92], [0, 1.96]]), 32),
+    std(0x5a2236, { roughness: 0.55, metalness: 0 }));
+  g.add(liquid, glass, collar, bulb);
+  g.position.y = -0.98;
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.scale.setScalar(0.95);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -432,9 +452,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -449,7 +469,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
