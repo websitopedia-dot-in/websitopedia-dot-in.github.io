@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanak Natural Farming Producer Co. · Wheat grown the natural way</title>
+<meta name="description" content="A farmer producer company growing wheat with natural farming. Whole wheat, stone-ground atta, dalia and seed, shown in interactive 3D. Bulk and retail enquiries welcome.">
+<meta name="theme-color" content="#f3e6c4">
+<meta property="og:title" content="Kanak Natural Farming Producer Co.">
+<meta property="og:description" content="Wheat grown by its farmer members with natural farming, from field to stone-ground atta.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Kanak Natural Farming, home">
+      <svg class="logo-mark" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 38V6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g fill="#c8902e"><ellipse cx="11" cy="26" rx="3.4" ry="6" transform="rotate(-28 11 26)"/><ellipse cx="21" cy="26" rx="3.4" ry="6" transform="rotate(28 21 26)"/><ellipse cx="11" cy="17" rx="3.2" ry="5.6" transform="rotate(-28 11 17)"/><ellipse cx="21" cy="17" rx="3.2" ry="5.6" transform="rotate(28 21 17)"/><ellipse cx="16" cy="7" rx="3" ry="5.4"/></g></svg>
+      <span class="logo-txt">KANAK<small>natural farming</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#produce">Produce</a>
+      <a href="#mill">Our mill</a>
+      <a href="#practices">How we farm</a>
+      <a href="#season">Season</a>
+      <a class="btn sm" href="#contact">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Farmer producer company · <span lang="hi">प्राकृतिक खेती</span></p>
+      <h1>Wheat grown the natural way, by the farmers who own this company.</h1>
+      <p class="lead">Our members grow wheat without chemical fertilisers or pesticides, using cow-based inputs, mulch and saved seed. We clean, store and stone-grind it ourselves, and sell it straight to you.</p>
+      <div class="cta">
+        <a class="btn" href="#produce">See our produce</a>
+        <a class="btn ghost" href="#contact">Buy in bulk</a>
+      </div>
+      <ul class="stats" aria-label="Sample figures">
+        <li><b>350</b> farmer members</li>
+        <li><b>900</b> acres of wheat</li>
+        <li><b>12</b> villages</li>
+      </ul>
+    </div>
+    <div class="v hero-art" data-view="hero" aria-hidden="true">
+      <svg viewBox="0 0 260 200"><circle cx="196" cy="40" r="20" fill="#f6c868"/><ellipse cx="130" cy="168" rx="120" ry="24" fill="#6b4a2e"/><ellipse cx="130" cy="160" rx="118" ry="22" fill="#8a6440"/><g stroke="#b7a04a" stroke-width="2"><path d="M40 160V96M58 162V88M76 164V92M94 164V86M112 164V90M130 166V84M148 164V90M166 164V86M184 162V92M202 160V88M220 158V96"/></g><g fill="#dcae52"><ellipse cx="40" cy="92" rx="4" ry="9"/><ellipse cx="58" cy="84" rx="4" ry="9"/><ellipse cx="76" cy="88" rx="4" ry="9"/><ellipse cx="94" cy="82" rx="4" ry="9"/><ellipse cx="112" cy="86" rx="4" ry="9"/><ellipse cx="130" cy="80" rx="4" ry="9"/><ellipse cx="148" cy="86" rx="4" ry="9"/><ellipse cx="166" cy="82" rx="4" ry="9"/><ellipse cx="184" cy="88" rx="4" ry="9"/><ellipse cx="202" cy="84" rx="4" ry="9"/><ellipse cx="220" cy="92" rx="4" ry="9"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="produce" id="produce">
+  <div class="wrap">
+    <div class="head">
+      <h2>From our fields</h2>
+      <p>Drag any pack to turn it. Every bag is marked with the village and the month it was harvested.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="v" data-view="sack" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M34 108 Q26 70 36 40 Q46 28 60 26 Q74 28 84 40 Q94 70 86 108 Z" fill="#c9a46a"/><rect x="52" y="18" width="16" height="10" rx="3" fill="#8a6a3a"/><rect x="44" y="58" width="32" height="28" fill="none" stroke="#2b3a1f" stroke-width="2"/></svg></div>
+        <h3>Whole wheat grain</h3>
+        <p>Cleaned and graded grain in jute bags, for flour mills, traders and families who grind at home.</p>
+        <div class="meta"><span>30 kg jute bag</span><b>₹1,350</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="atta" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="36" y="26" width="48" height="84" rx="4" fill="#cfa26a"/><rect x="42" y="40" width="36" height="52" fill="#f7efdc"/><rect x="34" y="20" width="52" height="8" fill="#3f5a2a"/></svg></div>
+        <h3>Stone-ground atta</h3>
+        <p>Whole wheat flour milled slowly on stone, so it keeps the bran and germ. Soft rotis, nutty taste.</p>
+        <div class="meta"><span>5 kg paper bag</span><b>₹349</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="dalia" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M18 64 Q60 70 102 64 Q96 100 60 102 Q24 100 18 64 Z" fill="#b8603a"/><ellipse cx="60" cy="62" rx="40" ry="12" fill="#d6b27a"/></svg></div>
+        <h3>Dalia (broken wheat)</h3>
+        <p>Coarsely cracked whole wheat for porridge, upma and khichdi. Cooks in about 15 minutes.</p>
+        <div class="meta"><span>1 kg pack</span><b>₹89</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="seed" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="34" y="18" width="52" height="88" rx="8" fill="#4f7a34"/><rect x="40" y="34" width="40" height="58" fill="#f5ecd2"/></svg></div>
+        <h3>Wheat seed for sowing</h3>
+        <p>Seed saved from our members' best fields and treated with bijamrut. Sold before the rabi sowing.</p>
+        <div class="meta"><span>10 kg pouch</span><b>In season</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mill" id="mill">
+  <div class="wrap mill-in">
+    <div class="v mill-art" data-view="chakki" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="96" rx="52" ry="12" fill="#f6efdf"/><rect x="30" y="66" width="60" height="22" rx="4" fill="#8d8778"/><rect x="30" y="50" width="60" height="18" rx="4" fill="#a8a293"/><rect x="78" y="28" width="5" height="24" fill="#a8743f"/></svg></div>
+    <div>
+      <h2>Milled on stone, a few quintals at a time</h2>
+      <p>After harvest we dry and clean the grain at our own collection centre. We grind it on a stone chakki in small lots, so the flour you get is fresh and never stored for months.</p>
+      <ul class="facts">
+        <li><b>Owned by farmers</b> Every member holds shares and gets a fair, fixed price for the crop.</li>
+        <li><b>Traceable lots</b> Each bag carries the village, the lot number and the harvest month.</li>
+        <li><b>Nothing added</b> No bleach, no improvers, no preservatives. Just wheat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="practices" id="practices">
+  <div class="wrap">
+    <div class="head">
+      <h2>How our members farm</h2>
+      <p>Natural farming feeds the soil instead of the plant. These four practices are used on every member field.</p>
+    </div>
+    <div class="grid four">
+      <article>
+        <div class="v" data-view="pot" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M40 30 Q20 50 26 76 Q34 104 60 104 Q86 104 94 76 Q100 50 80 30 Z" fill="#b8603a"/><rect x="46" y="22" width="28" height="10" rx="3" fill="#8a4428"/></svg></div>
+        <h3>Jeevamrut</h3>
+        <p>A brew of cow dung, cow urine, jaggery, pulse flour and soil that brings life back to the field.</p>
+      </article>
+      <article>
+        <div class="v" data-view="sprouts" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="14" y="72" width="92" height="22" rx="4" fill="#a8743f"/><path d="M30 72V50M44 72V46M58 72V52M72 72V44M86 72V50" stroke="#5f8a3a" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <h3>Bijamrut</h3>
+        <p>Seed is coated in a cow-based mix before sowing, to protect young roots from soil-borne disease.</p>
+      </article>
+      <article>
+        <div class="v" data-view="bale" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="14" y="52" width="92" height="44" rx="6" fill="#d8b25e"/><rect x="38" y="50" width="4" height="48" fill="#8a6a3a"/><rect x="78" y="50" width="4" height="48" fill="#8a6a3a"/></svg></div>
+        <h3>Mulching</h3>
+        <p>Crop straw stays on the field as a cover. It holds moisture, keeps weeds down and turns into humus.</p>
+      </article>
+      <article>
+        <div class="v" data-view="neem" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="56" y="62" width="8" height="38" fill="#6a4a30"/><circle cx="48" cy="52" r="20" fill="#3f6a2a"/><circle cx="72" cy="48" r="22" fill="#7ea347"/><circle cx="60" cy="34" r="18" fill="#3f6a2a"/></svg></div>
+        <h3>Neem sprays</h3>
+        <p>Pests are kept in check with neem leaf extract and other plant-based sprays made on the farm.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="season" id="season">
+  <div class="wrap">
+    <div class="head">
+      <h2>One wheat season</h2>
+      <p>Wheat is a rabi crop: sown after the monsoon and harvested in spring.</p>
+    </div>
+    <ol class="steps">
+      <li><i>October</i><b>Prepare</b><span>Jeevamrut on the soil, seed treated with bijamrut.</span></li>
+      <li><i>November</i><b>Sow</b><span>Line sowing with our own saved seed.</span></li>
+      <li><i>December to February</i><b>Grow</b><span>Mulch, light watering and neem sprays when needed.</span></li>
+      <li><i>March to April</i><b>Harvest</b><span>Cut, threshed, dried and cleaned at the centre.</span></li>
+      <li><i>All year</i><b>Mill and deliver</b><span>Stone-ground in small lots and dispatched to buyers.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Buy from us, or join us</h2>
+      <p>We supply mills, traders, shops, hostels and families. Farmers in our area who want to switch to natural farming can join as members.</p>
+      <ul class="details">
+        <li><b>Email</b> contact@kanak.example</li>
+        <li><b>Phone</b> +91 00000 00000</li>
+        <li><b>Office</b> Your office address, District, State</li>
+        <li><b>Hours</b> Monday to Saturday, 9 am to 6 pm</li>
+      </ul>
+    </div>
+    <form class="form" id="enquiry" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">Phone or email</label>
+      <input id="f-phone" name="contact" autocomplete="tel" required>
+      <label for="f-topic">I want to</label>
+      <select id="f-topic" name="topic">
+        <option>Buy wheat grain in bulk</option>
+        <option>Buy atta or dalia</option>
+        <option>Buy seed for sowing</option>
+        <option>Join as a farmer member</option>
+        <option>Something else</option>
+      </select>
+      <label for="f-qty">Quantity (optional)</label>
+      <input id="f-qty" name="quantity" placeholder="For example, 20 quintals">
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="3" required></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo-txt">KANAK<small>natural farming</small></span>
+    <p>Concept site. Kanak Natural Farming Producer Co. is a sample name made up for this demo. Figures, products, prices and contact details are placeholders.</p>
+    <p>Concept site and 3D by <a href="https://websitopedia.in">Websitopedia</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>

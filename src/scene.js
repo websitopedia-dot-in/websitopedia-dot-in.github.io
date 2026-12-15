@@ -313,6 +313,57 @@ function serumBottle() {
   return holder;
 }
 
+function wheatSheaf() {
+  // A tied bundle of wheat stalks that lean apart, so the hover spin shows.
+  const g = new THREE.Group();
+  const stem = std(0xc9b25a, { roughness: 0.6, metalness: 0 });
+  const grainM = std(0xe0ad4a, { roughness: 0.45, metalness: 0.05 });
+  const awnM = std(0xf0d083, { roughness: 0.6, metalness: 0 });
+  const grainGeo = new THREE.SphereGeometry(0.055, 8, 6);
+  const awnGeo = new THREE.CylinderGeometry(0.003, 0.007, 0.32, 3);
+  awnGeo.translate(0, 0.16, 0);
+  const stalk = () => {
+    const s = new THREE.Group();
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 1.15, 6), stem);
+    st.position.y = 0.575;
+    s.add(st);
+    for (let i = 0; i < 7; i++) {
+      [-1, 1].forEach((side) => {
+        const gr = new THREE.Mesh(grainGeo, grainM);
+        const k = 1 - i * 0.06;
+        gr.scale.set(0.9 * k, 1.7 * k, 0.85 * k);
+        gr.position.set(side * 0.04 * k, 1.17 + i * 0.085, 0);
+        gr.rotation.z = -side * 0.4;
+        const holder = new THREE.Group();
+        holder.rotation.y = (i % 2) * Math.PI / 2;
+        holder.add(gr);
+        const aw = new THREE.Mesh(awnGeo, awnM);
+        aw.position.set(side * 0.06 * k, 1.21 + i * 0.085, 0);
+        aw.rotation.z = -side * 0.28;
+        holder.add(aw);
+        s.add(holder);
+      });
+    }
+    return s;
+  };
+  const lean = [[0, 0, 0], [0.38, 0.4, 0.08], [-0.36, 1.2, -0.06], [0.16, 2.2, 0.3], [-0.14, 4.1, 0.28], [0.3, 3.3, -0.26]];
+  lean.forEach(([rz, ry, rx], i) => {
+    const s = stalk();
+    s.rotation.set(rx, ry, rz);
+    s.scale.setScalar(i === 0 ? 1.05 : 0.9 + (i % 3) * 0.04);
+    g.add(s);
+  });
+  const tie = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 8, 24), std(0x9a4a22, { roughness: 0.8, metalness: 0 }));
+  tie.rotation.x = Math.PI / 2; tie.position.y = 0.32;
+  g.add(tie);
+  g.position.y = -0.92;
+  g.rotation.z = 0.12;
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.scale.setScalar(0.92);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -465,9 +516,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -482,7 +533,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
