@@ -292,8 +292,21 @@ function serumBottle() {
   collar.position.y = 1.48;
   const bulb = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 1.58], [0.17, 1.58], [0.185, 1.64], [0.19, 1.74], [0.17, 1.84], [0.12, 1.92], [0, 1.96]]), 32),
     std(0x5a2236, { roughness: 0.55, metalness: 0 }));
-  g.add(liquid, glass, collar, bulb);
+  // A label on one side, so the bottle visibly turns when it spins.
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(0.425, 0.425, 0.46, 48, 1, true, -1.1, 2.2),
+    std(0xffffff, { roughness: 0.6, metalness: 0, map: canvasTex(1024, 512, (c, w, h) => {
+      c.fillStyle = '#f8ece7'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#c99a4a'; c.lineWidth = 8; c.strokeRect(40, 30, w - 80, h - 60);
+      c.fillStyle = '#3b1827'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '600 120px Poppins, Georgia, serif';
+      c.fillText('MIRASA', w / 2, h * 0.42);
+      c.font = '500 48px Poppins, sans-serif';
+      c.fillText('Rose Dew Serum', w / 2, h * 0.7);
+    }) }));
+  label.position.y = 0.48;
+  g.add(liquid, glass, collar, bulb, label);
   g.position.y = -0.98;
+  g.rotation.z = 0.12;
   const holder = new THREE.Group();
   holder.add(g);
   holder.scale.setScalar(0.95);
