@@ -364,6 +364,58 @@ function wheatSheaf() {
   return holder;
 }
 
+function ladduThali() {
+  // A brass plate with a small pyramid of ghee laddus and two kaju katli, so the hover spin shows.
+  const g = new THREE.Group();
+  const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+  const brass = std(0xd9a944, { metalness: 1, roughness: 0.3 });
+  const plate = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 0], [0.86, 0], [0.95, 0.02], [1.02, 0.07], [1.04, 0.09], [1.0, 0.085], [0.92, 0.045], [0.6, 0.032], [0, 0.03]]), 64), brass);
+  g.add(plate);
+  const pearlGeo = new THREE.SphereGeometry(1, 6, 5);
+  const pearlM = std(0xf2a640, { roughness: 0.5, metalness: 0 });
+  const coreM = std(0xe8892a, { roughness: 0.6, metalness: 0 });
+  const laddu = (r) => {
+    const l = new THREE.Group();
+    l.add(new THREE.Mesh(new THREE.SphereGeometry(r * 0.94, 24, 16), coreM));
+    const n = 110;
+    const inst = new THREE.InstancedMesh(pearlGeo, pearlM, n);
+    const o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) {
+      const y = 1 - (2 * (i + 0.5)) / n, rad = Math.sqrt(1 - y * y), a = i * 2.39996;
+      o.position.set(Math.cos(a) * rad * r, y * r, Math.sin(a) * rad * r);
+      o.scale.setScalar(r * (0.13 + ((i * 37) % 7) * 0.008));
+      o.updateMatrix(); inst.setMatrixAt(i, o.matrix);
+    }
+    l.add(inst);
+    return l;
+  };
+  const r = 0.3;
+  [[0, 0.36], [2.09, 0.36], [4.19, 0.36]].forEach(([a, d]) => {
+    const l = laddu(r); l.position.set(Math.cos(a) * d, r + 0.035, Math.sin(a) * d); g.add(l);
+  });
+  const top = laddu(r); top.position.set(0, r * 2.3, 0); g.add(top);
+  const katliM = std(0xe3c99a, { roughness: 0.7, metalness: 0 });
+  const varqM = std(0xdedede, { roughness: 0.3, metalness: 1 });
+  const shape = new THREE.Shape([new THREE.Vector2(0, 0.26), new THREE.Vector2(0.17, 0), new THREE.Vector2(0, -0.26), new THREE.Vector2(-0.17, 0)]);
+  const kGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.01, bevelSegments: 2 });
+  kGeo.rotateX(-Math.PI / 2);
+  [[0.75, 0.2, 0.4], [0.62, -0.42, -0.5]].forEach(([x, z, ry], i) => {
+    const k = new THREE.Group();
+    k.add(new THREE.Mesh(kGeo, katliM));
+    const top2 = new THREE.Mesh(new THREE.ShapeGeometry(shape), varqM);
+    top2.rotation.x = -Math.PI / 2; top2.position.y = 0.075;
+    k.add(top2);
+    k.position.set(x, 0.04 + i * 0.01, z); k.rotation.y = ry;
+    g.add(k);
+  });
+  g.position.y = -0.38;
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.x = 0.32;
+  holder.scale.setScalar(1.2);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -516,9 +568,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -533,7 +585,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

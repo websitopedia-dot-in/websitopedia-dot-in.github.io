@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhurya · Traditional Indian Sweets, Snacks and Foods</title>
+<meta name="description" content="Ghee laddus, kalakand, halwa, kova and barfi, signature mixtures, biscuits, pickles, beverages, chocolates and frozen foods. Explore every product in interactive 3D and order online.">
+<meta name="theme-color" content="#5e1424">
+<meta property="og:title" content="Madhurya · Tradition in Every Bite">
+<meta property="og:description" content="Traditional Indian sweets, snacks and foods, shown in interactive 3D.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="assets/js/scene.min.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Madhurya","description":"Traditional Indian sweets, snacks and food products.","servesCuisine":"Indian sweets and snacks"}
+</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <svg class="ld-seal" viewBox="0 0 100 100"><path class="ld-ring" d="M50 6 a44 44 0 1 1 -0.1 0" /><path class="ld-drop" d="M50 26 C66 46 64 70 50 70 C36 70 34 46 50 26 Z"/></svg>
+  <p class="ld-name">MADHURYA</p>
+  <p class="ld-sub">Sweets · Snacks · Foods</p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Madhurya, home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 1.6"/><path d="M20 9 C27 17 26.5 27 20 27 C13.5 27 13 17 20 9 Z" fill="#c99a3b"/><path d="M12 31 h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="logo-txt">MADHURYA<small>sweets · snacks · foods</small></span>
+    </a>
+    <nav id="menu" aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#signature">Signature sweets</a>
+      <a href="#heritage">Our story</a>
+      <a href="#festive">Festive gifting</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <button class="cart-btn" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="cart-count" hidden>0</span>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Where tradition meets taste</p>
+      <h1>Tradition in <em>Every Bite</em></h1>
+      <p class="lead">Discover the authentic taste of India's finest sweets, snacks and delicacies.</p>
+      <div class="cta">
+        <a class="btn" href="#collection">Explore our products</a>
+        <a class="btn ghost" href="#heritage">Discover our story</a>
+      </div>
+      <p class="hint" aria-hidden="true"><span></span> Move your mouse or scroll to play with the sweets</p>
+    </div>
+    <div class="v hero-art" data-view="hero" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Our product collection</p>
+      <h2 class="split">Seven kitchens, one family of flavours</h2>
+      <p>From festive sweets to the snack tin and the pickle shelf. Drag any piece to turn it.</p>
+    </div>
+    <div class="cats">
+      <article class="cat big">
+        <div class="v arch" data-view="sweets" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">01</p>
+          <h3>Traditional Sweets</h3>
+          <p>Ghee laddus, kalakand, halwa, kova and barfi, the classics of every Indian celebration.</p>
+          <ul class="tags"><li>Ghee Laddus</li><li>Kalakand</li><li>Halwa</li><li>Kova</li><li>Barfi</li></ul>
+          <p class="cat-meta">For festivals, pujas, weddings and gifting</p>
+          <button class="btn sm" type="button" data-cat="sweets">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="mixtures" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">02</p>
+          <h3>Signature Mixtures</h3>
+          <p>Savoury mixes of sev, boondi, peanuts and curry leaves for tea time.</p>
+          <ul class="tags"><li>Traditional</li><li>Spicy</li><li>Crunchy varieties</li></ul>
+          <button class="btn sm" type="button" data-cat="mixtures">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="biscuits" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">03</p>
+          <h3>Biscuits</h3>
+          <p>Bakery biscuits and cookies that go best with a cup of chai.</p>
+          <ul class="tags"><li>Traditional biscuits</li><li>Premium cookies</li><li>Sweet and savoury</li></ul>
+          <button class="btn sm" type="button" data-cat="biscuits">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="pickles" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">04</p>
+          <h3>Pickles</h3>
+          <p>Indian pickles in oil and spices, from home-style classics to regional recipes.</p>
+          <ul class="tags"><li>Traditional</li><li>Regional varieties</li><li>Premium collections</li></ul>
+          <button class="btn sm" type="button" data-cat="pickles">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="beverages" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">05</p>
+          <h3>Beverages</h3>
+          <p>Traditional drinks and cool sherbets, bottled and ready to serve.</p>
+          <ul class="tags"><li>Traditional beverages</li><li>Refreshing drinks</li></ul>
+          <button class="btn sm" type="button" data-cat="beverages">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="chocolates" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">06</p>
+          <h3>Chocolates</h3>
+          <p>Chocolate bars and assorted boxes for gifting and celebrations.</p>
+          <ul class="tags"><li>Premium chocolates</li><li>Collections</li></ul>
+          <button class="btn sm" type="button" data-cat="chocolates">View products</button>
+        </div>
+      </article>
+      <article class="cat">
+        <div class="v arch" data-view="frozen" aria-hidden="true"></div>
+        <div class="cat-body">
+          <p class="cat-n">07</p>
+          <h3>Frozen Foods</h3>
+          <p>Traditional dishes and snacks, frozen to heat, fry or bake at home.</p>
+          <ul class="tags"><li>Frozen traditional foods</li><li>Ready to cook</li></ul>
+          <button class="btn sm" type="button" data-cat="frozen">View products</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop" aria-labelledby="shop-h">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <p class="kicker">Shop</p>
+        <h2 class="split" id="shop-h">All our products</h2>
+      </div>
+      <p class="muted" id="shop-status" role="status"></p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="pgrid" id="shop-grid"></div>
+    <noscript><p>Please turn on JavaScript to see the product list, or call us to order.</p></noscript>
+  </div>
+</section>
+
+<section class="signature" id="signature">
+  <div class="wrap sig-in">
+    <div class="sig-stage">
+      <div class="sig-frame" aria-hidden="true"></div>
+      <div class="v sig-view" data-view="signature" aria-label="3D view of the selected sweet. Drag to turn it." role="img"></div>
+      <p class="drag-hint" aria-hidden="true">Drag to turn · on a computer, drag up or down to tilt</p>
+    </div>
+    <div class="sig-copy">
+      <p class="kicker light">Signature sweets</p>
+      <h2 class="split">Look closer. Every piece is made to be admired.</h2>
+      <div class="sig-list" id="sig-list" role="group" aria-label="Choose a sweet">
+        <button type="button" data-sig="laddu" aria-pressed="true">Ghee Laddu</button>
+        <button type="button" data-sig="kalakand" aria-pressed="false">Kalakand</button>
+        <button type="button" data-sig="katli" aria-pressed="false">Kaju Barfi</button>
+        <button type="button" data-sig="halwa" aria-pressed="false">Traditional Halwa</button>
+      </div>
+      <div class="sig-panel" data-panel="laddu"><h3>Ghee Laddu</h3><p>Golden pearls of boondi bound with ghee, dotted with cashew and raisin. The sweet that opens every celebration.</p><button class="link" type="button" data-open="ghee-laddu">View product</button></div>
+      <div class="sig-panel" data-panel="kalakand" hidden><h3>Kalakand</h3><p>Milk cooked down to a soft, grainy square, finished with slivers of pistachio and a few strands of saffron.</p><button class="link" type="button" data-open="kalakand">View product</button></div>
+      <div class="sig-panel" data-panel="katli" hidden><h3>Kaju Barfi</h3><p>Thin cashew diamonds under a leaf of silver varq, also known as kaju katli.</p><button class="link" type="button" data-open="kaju-barfi">View product</button></div>
+      <div class="sig-panel" data-panel="halwa" hidden><h3>Traditional Halwa</h3><p>Slow-cooked and glossy, served in a brass katori with almonds, cashews and pistachio.</p><button class="link" type="button" data-open="halwa">View product</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="heritage" id="heritage">
+  <div class="wrap her-in">
+    <div class="her-art">
+      <svg class="arch-svg" viewBox="0 0 400 480" aria-hidden="true">
+        <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6bb5c"/><stop offset="1" stop-color="#a8782c"/></linearGradient></defs>
+        <path d="M30 470 V200 Q30 40 200 20 Q370 40 370 200 V470" fill="none" stroke="url(#ag)" stroke-width="6"/>
+        <path d="M54 470 V206 Q54 66 200 46 Q346 66 346 206 V470" fill="none" stroke="url(#ag)" stroke-width="1.5"/>
+        <g class="arch-ring" style="transform-origin:200px 150px"><circle cx="200" cy="150" r="60" fill="none" stroke="#c99a3b" stroke-width="1" stroke-dasharray="2 6"/><circle cx="200" cy="150" r="44" fill="none" stroke="#c99a3b" stroke-width="1"/>
+        <path d="M200 96 L208 142 L254 150 L208 158 L200 204 L192 158 L146 150 L192 142 Z" fill="none" stroke="#c99a3b" stroke-width="1"/></g>
+      </svg>
+      <div class="v her-view" data-view="kadhai" aria-hidden="true"></div>
+    </div>
+    <div class="her-copy">
+      <p class="kicker">Our heritage</p>
+      <h2 class="split">Rooted in Tradition. Crafted with Love.</h2>
+      <p>Indian sweets are made by hand, in brass kadhais, with patience. Milk is stirred until it turns to kova, and ghee is warmed until it smells of home. Our recipes come from that kitchen.</p>
+      <p class="muted small">This is placeholder copy. The brand's own story, such as when and where it started and who makes the sweets, goes here.</p>
+      <ul class="values">
+        <li><b>Recipes kept as they were</b><span>Classic methods and proportions, passed down rather than reinvented.</span></li>
+        <li><b>Made with care</b><span>Each batch is watched, stirred and tasted by people who know it.</span></li>
+        <li><b>Shared with everyone</b><span>Sweets and snacks for every table, every day and every festival.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head center">
+      <p class="kicker">Why choose us</p>
+      <h2 class="split">What you can expect from every box</h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 C34 18 33 32 24 32 C15 32 14 18 24 6 Z"/><path d="M12 40 h24"/></svg><h3>Authentic Traditional Taste</h3><p>Sweets and snacks made the way they have always been made in Indian homes.</p></article>
+      <article class="why-card"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="9" ry="15"/><path d="M24 9 v30"/></svg><h3>Carefully Selected Ingredients</h3><p>Milk, ghee, nuts and spices chosen for each recipe.</p></article>
+      <article class="why-card"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M17 24 l5 5 l10 -11"/></svg><h3>Quality and Freshness</h3><p>Packed to keep every product at its best until it reaches you.</p></article>
+      <article class="why-card"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><rect x="27" y="8" width="13" height="13" rx="2"/><rect x="8" y="27" width="13" height="13" rx="2"/><rect x="27" y="27" width="13" height="13" rx="2"/></svg><h3>Wide Product Collection</h3><p>Sweets, mixtures, biscuits, pickles, drinks, chocolates and frozen foods in one place.</p></article>
+      <article class="why-card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 C10 30 6 22 10 15 C14 9 21 10 24 16 C27 10 34 9 38 15 C42 22 38 30 24 40 Z"/></svg><h3>Memorable Food Experience</h3><p>Boxes and hampers made for sharing with family and friends.</p></article>
+    </div>
+    <p class="muted small center">Placeholder copy. The business should keep only the claims it can stand behind.</p>
+  </div>
+</section>
+
+<section class="loved" id="loved">
+  <div class="wrap">
+    <div class="head row">
+      <div><p class="kicker">Best sellers</p><h2 class="split">Most loved by our customers</h2></div>
+    </div>
+    <div class="pgrid row-scroll" data-row="bestseller" data-max="6"></div>
+
+    <div class="head row second">
+      <div><p class="kicker">Featured</p><h2 class="split">Worth trying next</h2></div>
+    </div>
+    <div class="pgrid row-scroll" data-row="featured" data-max="6"></div>
+
+    <div class="colls">
+      <a class="coll c1" href="#festive"><span class="kicker">Festive gifting</span><b>Sweet boxes and hampers</b><span>For Diwali, weddings and every celebration</span></a>
+      <button class="coll c2" type="button" data-cat="pickles"><span class="kicker">Special collection</span><b>The pickle shelf</b><span>Traditional, regional and premium sets</span></button>
+      <button class="coll c3" type="button" data-cat="mixtures"><span class="kicker">Special collection</span><b>Tea-time snacks</b><span>Mixtures, chakli and biscuits</span></button>
+    </div>
+
+    <div class="head row second">
+      <div><p class="kicker">Customer reviews</p><h2 class="split">What people say</h2></div>
+      <p class="muted small">Sample reviews. Replace them with real ones.</p>
+    </div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<section class="festive" id="festive">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap fest-in">
+    <div class="fest-copy">
+      <p class="kicker light">Festival specials</p>
+      <h2 class="split">Gift boxes that light up every festival</h2>
+      <p>Diwali, Rakhi, Sankranti, Eid, Christmas and weddings. Choose a box of assorted sweets, a hamper of snacks and pickles, or build your own for family and clients.</p>
+      <div class="fest-row" data-row="festive" data-max="3"></div>
+      <div class="cta">
+        <a class="btn gold" href="#contact">Enquire about gifting</a>
+        <a class="btn ghost light" href="#" data-open="chocolate-collections">See a gift box</a>
+      </div>
+    </div>
+    <div class="v fest-view" data-view="gift" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="c-info">
+      <p class="kicker">Visit or write to us</p>
+      <h2 class="split">We would love to hear from you</h2>
+      <ul class="details">
+        <li><b>Store</b><span data-b="address">Store address, Area, City, State, PIN</span></li>
+        <li><b>Phone</b><span data-b="phone">+91 00000 00000</span></li>
+        <li><b>Email</b><span data-b="email">hello@madhurya.example</span></li>
+        <li><b>Hours</b><span data-b="hours">Every day, 9 am to 9 pm</span></li>
+        <li><b>Customer support</b><span>Questions about an order, a delivery or bulk orders</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn wa wa-link" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.4-2-1.4-2.4-2.4l1-1-1-2Z" fill="currentColor"/></svg>WhatsApp enquiry</a>
+      </div>
+      <div class="map" id="map">
+        <p>The store map loads from Google Maps when you ask for it.</p>
+        <button class="btn sm ghost" type="button" id="map-load">Show map</button>
+      </div>
+    </div>
+    <form class="form" id="enquiry" novalidate>
+      <h3>Send an enquiry</h3>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" maxlength="80" required>
+      <label for="f-contact">Phone or email</label>
+      <input id="f-contact" name="contact" autocomplete="tel" maxlength="120" required>
+      <label for="f-topic">I am asking about</label>
+      <select id="f-topic" name="topic">
+        <option>An order</option>
+        <option>Festive gift boxes</option>
+        <option>Bulk or corporate orders</option>
+        <option>A product</option>
+        <option>Something else</option>
+      </select>
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="4" maxlength="2000" required></textarea>
+      <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <span class="logo-txt">MADHURYA<small>sweets · snacks · foods</small></span>
+      <p>Tradition in every bite.</p>
+      <div class="social">
+        <a data-social="instagram" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+        <a data-social="facebook" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1Z" fill="currentColor"/></svg></a>
+        <a data-social="youtube" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v6l5-3Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Shop"><b>Shop</b><a href="#collection">Collection</a><a href="#shop">All products</a><a href="#festive">Festive gifting</a></nav>
+    <nav aria-label="Help"><b>Help</b><a href="#contact">Customer support</a><a href="privacy.html" data-fade>Privacy policy</a><a href="terms.html" data-fade>Terms and conditions</a></nav>
+    <p class="fine">Concept site. Madhurya is a sample name made up for this demo. Products, pack sizes, reviews and contact details are placeholders, and no prices, ingredients or certifications are shown. © <span id="year">2026</span>. Concept and 3D by <a href="https://websitopedia.in">Websitopedia</a>.</p>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="#contact" aria-label="WhatsApp enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.4-2-1.4-2.4-2.4l1-1-1-2Z" fill="currentColor"/></svg></a>
+
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-name" hidden>
+  <div class="pd-box">
+    <button class="pd-close" type="button" data-close aria-label="Close" data-autofocus>×</button>
+    <div class="pd-scroll">
+      <div class="pd-grid">
+        <div class="pd-media">
+          <div class="v pd-view" data-view="detail" aria-label="360 degree view. Drag to turn." role="img"><div class="fb" id="pd-fb"></div></div>
+          <p class="drag-hint">Drag to turn it all the way round</p>
+        </div>
+        <div class="pd-info">
+          <p class="kicker" id="pd-cat"></p>
+          <h2 id="pd-name"></h2>
+          <p id="pd-desc"></p>
+          <h3>Ingredients</h3>
+          <div id="pd-ing"></div>
+          <h3>Pack size</h3>
+          <div class="packs" id="pd-packs" role="radiogroup" aria-label="Pack size"></div>
+          <div class="buyrow">
+            <p class="pd-price" id="pd-price"></p>
+            <div class="stepper" aria-label="Quantity"><button type="button" data-qty="-1" aria-label="One less">−</button><output id="pd-qty">1</output><button type="button" data-qty="1" aria-label="One more">+</button></div>
+          </div>
+          <div class="cta">
+            <button class="btn" type="button" id="pd-add">Add to cart</button>
+            <button class="btn ghost" type="button" id="pd-buy">Buy now</button>
+          </div>
+        </div>
+      </div>
+      <h3 class="rel-h">You may also like</h3>
+      <div class="related" id="pd-related"></div>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
+  <div class="drawer-box">
+    <div class="drawer-head"><h2 id="cart-h">Your cart</h2><button class="pd-close" type="button" data-close aria-label="Close cart" data-autofocus>×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="co-fields" hidden>
+        <label for="co-name">Your name</label><input id="co-name" autocomplete="name" maxlength="80">
+        <label for="co-contact">Phone</label><input id="co-contact" autocomplete="tel" maxlength="40">
+      </div>
+      <p class="total"><span>Total</span><b id="cart-total">₹0</b></p>
+      <p class="muted small" id="cart-note" role="status"></p>
+      <button class="btn wide" type="button" id="checkout">Send order on WhatsApp</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/products.js"></script>
+<script type="module" src="assets/js/ui.min.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
