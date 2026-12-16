@@ -360,12 +360,12 @@ export const T = {
   'd.festnote': { en: 'Months are approximate and follow the lunar calendar. Please check TTD\'s official calendar for exact dates.', te: 'నెలలు సుమారుగా ఇవ్వబడ్డాయి, చాంద్రమానం ప్రకారం మారుతాయి. ఖచ్చితమైన తేదీల కోసం TTD అధికారిక క్యాలెండర్ చూడండి.', hi: 'महीने अनुमानित हैं और चंद्र पंचांग पर आधारित हैं। सटीक तिथियों के लिए TTD का आधिकारिक कैलेंडर देखें।' },
 
   /* ---------- gallery ---------- */
-  'g.eyebrow': { en: 'Photographs and videos', te: 'ఛాయాచిత్రాలు, వీడియోలు', hi: 'चित्र और वीडियो', sa: 'चित्राणि चलचित्राणि च' },
+  'g.eyebrow': { en: 'Images and videos', te: 'చిత్రాలు, వీడియోలు', hi: 'चित्र और वीडियो', sa: 'चित्राणि चलचित्राणि च' },
   'g.title': { en: 'Divine Gallery', te: 'దివ్య చిత్రమాల', hi: 'दिव्य चित्रशाला', sa: 'दिव्यचित्रशाला' },
   'g.lead': {
-    en: 'Only photographs and videos that are authorised or properly licensed for this website will be shown here. Empty frames are waiting for them.',
-    te: 'ఈ వెబ్‌సైట్ కోసం అనుమతి లేదా సరైన లైసెన్స్ ఉన్న ఛాయాచిత్రాలు, వీడియోలు మాత్రమే ఇక్కడ చూపబడతాయి. ఖాళీ ఫ్రేములు వాటి కోసం ఎదురుచూస్తున్నాయి.',
-    hi: 'यहाँ केवल वही चित्र और वीडियो दिखाए जाएँगे जिनकी इस वेबसाइट के लिए अनुमति या उचित लाइसेंस है। खाली फ्रेम उनकी प्रतीक्षा में हैं।',
+    en: 'Artistic images of the temple and its traditions, each labelled as artistic. Only photographs and videos that are authorised or properly licensed for this website will be added here.',
+    te: 'ఆలయం, దాని సంప్రదాయాలను చూపే కళాత్మక చిత్రాలు. ప్రతి చిత్రం కళాత్మకమని తెలియజేయబడింది. ఈ వెబ్‌సైట్ కోసం అనుమతి లేదా సరైన లైసెన్స్ ఉన్న ఛాయాచిత్రాలు, వీడియోలు మాత్రమే ఇక్కడ చేర్చబడతాయి.',
+    hi: 'मंदिर और उसकी परंपराओं के कलात्मक चित्र, हर एक पर कलात्मक होने की सूचना के साथ। यहाँ केवल वही फ़ोटो और वीडियो जोड़े जाएँगे जिनकी इस वेबसाइट के लिए अनुमति या उचित लाइसेंस है।',
   },
   'g.all': { en: 'All', te: 'అన్నీ', hi: 'सभी', sa: 'सर्वम्' },
   'g.art': { en: '3D art', te: '3D చిత్రాలు', hi: '3D चित्र', sa: '3D चित्राणि' },
@@ -385,6 +385,18 @@ export const T = {
   'g.c.sunrise': { en: 'Temple at sunrise', te: 'సూర్యోదయ వేళ ఆలయం', hi: 'सूर्योदय में मंदिर' },
   'g.c.sunset': { en: 'Temple at sunset', te: 'సూర్యాస్తమయ వేళ ఆలయం', hi: 'सूर्यास्त में मंदिर' },
   'g.c.night': { en: 'Temple under the stars', te: 'నక్షత్రాల కింద ఆలయం', hi: 'तारों के नीचे मंदिर' },
+  'darshan.artnote': { en: 'Artistic image made with AI, not a photograph of the deity at Tirumala.', te: 'AI తో రూపొందించిన కళాత్మక చిత్రం. ఇది తిరుమలలోని స్వామివారి ఛాయాచిత్రం కాదు.', hi: 'AI से बनाया गया कलात्मक चित्र। यह तिरुमला में भगवान का फ़ोटो नहीं है।' },
+  'img.ai': { en: 'Artistic image made with AI, not a photograph', te: 'AI తో రూపొందించిన కళాత్మక చిత్రం, ఛాయాచిత్రం కాదు', hi: 'AI से बनाया गया कलात्मक चित्र, फ़ोटो नहीं' },
+  'img.aitag': { en: 'Artistic image', te: 'కళాత్మక చిత్రం', hi: 'कलात्मक चित्र' },
+  'g.c.vimana': { en: 'Golden vimana of the temple', te: 'ఆలయ బంగారు విమానం', hi: 'मंदिर का स्वर्ण विमान' },
+  'g.c.door': { en: 'Golden doorway', te: 'బంగారు ద్వారం', hi: 'स्वर्ण द्वार' },
+  'g.c.mist': { en: 'Temple in the morning mist', te: 'ఉదయపు పొగమంచులో ఆలయం', hi: 'सुबह की धुंध में मंदिर' },
+  'g.c.flowers': { en: 'Flower offering', te: 'పుష్ప సమర్పణ', hi: 'पुष्प अर्पण' },
+  'g.c.lamps': { en: 'Hall of lamps', te: 'దీపాల మండపం', hi: 'दीपों का मंडप' },
+  'g.c.sanctum': { en: 'Path to the sanctum', te: 'గర్భాలయానికి దారి', hi: 'गर्भगृह का मार्ग' },
+  'g.c.laddu': { en: 'Laddu prasadam', te: 'లడ్డు ప్రసాదం', hi: 'लड्डू प्रसादम्' },
+  'g.c.music': { en: 'Music offering to the Lord', te: 'స్వామికి నాద నివేదన', hi: 'भगवान को संगीत अर्पण' },
+  'g.c.palm': { en: 'Palm-leaf stotras', te: 'తాళపత్ర స్తోత్రాలు', hi: 'ताड़पत्र स्तोत्र' },
   'g.c.video': { en: 'Brahmotsavam procession', te: 'బ్రహ్మోత్సవ ఊరేగింపు', hi: 'ब्रह्मोत्सवम् शोभायात्रा' },
 
   /* ---------- footer ---------- */

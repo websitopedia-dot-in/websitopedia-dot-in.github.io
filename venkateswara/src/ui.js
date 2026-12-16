@@ -114,6 +114,7 @@ function initDarshan() {
       s.querySelector('.deity-img').replaceChildren(img);
     }
     $('#darshanFull').disabled = false;
+    if (CONFIG.darshanArt) for (const n of $$('[data-art-note]')) n.hidden = false;
   };
   if (CONFIG.darshanImage) {
     const probe = new Image(); probe.onload = () => show(CONFIG.darshanImage); probe.src = CONFIG.darshanImage;
@@ -288,6 +289,7 @@ function initDaily() {
 
 /* ------------------------------------------------------------ gallery */
 let gFilter = 'all';
+const artNote = (g) => (g.art ? t('g.artcap') : g.ai ? t('img.ai') : '');
 function renderGallery() {
   const grid = $('#gGrid'); if (!grid) return;
   for (const b of $$('[data-gf]')) b.setAttribute('aria-pressed', String(b.dataset.gf === gFilter));
@@ -299,15 +301,15 @@ function renderGallery() {
       return `<figure class="g-tile g-empty ${isV ? 'g-video' : ''}"><div class="g-ph"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#${isV ? 'i-video' : 'i-frame'}"/></svg><span>${esc(t(isV ? 'g.vslot' : 'g.slot'))}</span></div><figcaption>${esc(cap)}</figcaption></figure>`;
     }
     return `<figure class="g-tile ${isV ? 'g-video' : ''}"><button type="button" class="g-open" data-g="${i}" aria-label="${esc(cap)}">
-      <img src="${esc(g.poster || g.src)}" alt="${esc(cap)}" loading="lazy" decoding="async"></button>
-      <figcaption>${esc(cap)}${g.art ? `<small>${esc(t('g.artcap'))}</small>` : ''}</figcaption></figure>`;
+      <img src="${esc(g.poster || g.thumb || g.src)}" alt="${esc(cap)}" loading="lazy" decoding="async"></button>
+      <figcaption>${esc(cap)}${artNote(g) ? `<small>${esc(artNote(g))}</small>` : ''}</figcaption></figure>`;
   }).join('');
   for (const b of $$('[data-g]', grid)) b.addEventListener('click', () => openLightbox(+b.dataset.g));
 }
 function openLightbox(i) {
   const g = CONFIG.gallery[i]; const m = $('#lightbox'); const body = $('.lb-body', m);
   body.innerHTML = g.type === 'video' ? `<video src="${esc(g.src)}" controls playsinline ${g.poster ? `poster="${esc(g.poster)}"` : ''}></video>` : `<img src="${esc(g.src)}" alt="${esc(t(g.key))}">`;
-  $('.lb-cap', m).textContent = t(g.key) + (g.art ? ' · ' + t('g.artcap') : '');
+  $('.lb-cap', m).textContent = t(g.key) + (artNote(g) ? ' · ' + artNote(g) : '');
   window.bootstrap?.Modal.getOrCreateInstance(m).show();
 }
 function initGallery() {
@@ -319,9 +321,27 @@ function initGallery() {
 function initSeva() {
   for (const card of $$('[data-seva]')) {
     const src = CONFIG.sevaPhotos[card.dataset.seva];
-    if (src) { const ph = $('.seva-ph', card); ph.innerHTML = `<img src="${esc(src)}" alt="" loading="lazy">`; ph.classList.add('has-image'); }
+    if (src) {
+      const ph = $('.seva-ph', card);
+      ph.innerHTML = `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">${CONFIG.sevaArt ? `<span class="art-tag" data-i18n="img.aitag">${esc(t('img.aitag'))}</span>` : ''}`;
+      ph.classList.add('has-image');
+    }
   }
   for (const a of $$('[data-official]')) { a.href = CONFIG.officialUrl; }
+}
+
+/* ------------------------------------------------------------ section images */
+function initSectionImages() {
+  const imgs = CONFIG.sectionImages || {};
+  for (const f of $$('[data-secimg]')) {
+    const src = imgs[f.dataset.secimg]; if (!src) continue;
+    const img = new Image(); img.src = src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    f.prepend(img); f.hidden = false;
+  }
+}
+function heroPhoto() {
+  const el = $('[data-hero-photo]'); const src = CONFIG.sectionImages?.heroFallback;
+  if (el && src && !el.getAttribute('src')) el.src = src;
 }
 
 /* ------------------------------------------------------------ reveals */
@@ -341,13 +361,13 @@ function initReveals() {
 /* ------------------------------------------------------------ start */
 export function start() {
   if (state.reduce) html.classList.add('reduce');
-  initNav(); initHero(); initDarshan(); initTemple(); initStotras(); initAudio(); initDaily(); initGallery(); initSeva();
+  initNav(); initHero(); initDarshan(); initTemple(); initStotras(); initAudio(); initDaily(); initGallery(); initSeva(); initSectionImages();
   initLang();
   initReveals();
   if (hasGL()) {
-    import('./scene.js').then((m) => m.start()).catch(() => html.classList.add('no-gl'));
+    import('./scene.js').then((m) => m.start()).catch(() => { html.classList.add('no-gl'); heroPhoto(); });
   } else {
-    html.classList.add('no-gl');
+    html.classList.add('no-gl'); heroPhoto();
   }
   html.classList.add('ui-ready');
 }

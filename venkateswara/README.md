@@ -95,3 +95,12 @@ python3 tools/gen_stotras.py tools/text src/texts.js
 - Reduced-motion setting: no scroll-driven camera, petals or flicker; the hero is a still view.
 - Language: picked from `?lang=te|en|hi|sa`, then the visitor's last choice, then the browser language.
 - The 3D scenes pause when off screen. Phones get fewer stars and petals and no shadows.
+
+## Supplied images (Dec 2026)
+
+The 14 images in `assets/img/photos/` were supplied by the site administrator
+and are AI-made, so the page labels each one as an artistic image, not a
+photograph (`darshanArt`, `sevaArt` and the `ai: true` gallery flag in
+`src/config.js`). Each has a full-size WebP and a `-sm` version for cards.
+When you replace one with a real, licensed photograph, update its path and
+turn its label off in `src/config.js`, then rebuild.
