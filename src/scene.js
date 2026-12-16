@@ -416,6 +416,42 @@ function ladduThali() {
   return holder;
 }
 
+function diya() {
+  // A brass deepam (oil lamp) on a short stand with a lit wick, for the devotional site card.
+  const g = new THREE.Group();
+  const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+  const brass = std(0xd9a944, { metalness: 1, roughness: 0.28 });
+  const stand = new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 0], [0.62, 0], [0.64, 0.05], [0.5, 0.1], [0.2, 0.18], [0.14, 0.42], [0.2, 0.5], [0.14, 0.56], [0, 0.56]]), 48), brass);
+  g.add(stand);
+  // the bowl, drawn a little long on one side to make the spout
+  const bowlGeo = new THREE.LatheGeometry(v2([[0, 0.54], [0.18, 0.55], [0.42, 0.62], [0.62, 0.76], [0.66, 0.8], [0.6, 0.79], [0.4, 0.68], [0, 0.64]]), 64);
+  const pos = bowlGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z);
+    if (r > 0.3 && x > 0) { const k = Math.pow(Math.max(0, x / r), 6) * (r / 0.66); pos.setX(i, x * (1 + 0.45 * k)); pos.setY(i, pos.getY(i) + 0.06 * k); }
+  }
+  bowlGeo.computeVertexNormals();
+  g.add(new THREE.Mesh(bowlGeo, brass));
+  const oil = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), std(0x8a5a14, { metalness: 0.2, roughness: 0.15 }));
+  oil.rotation.x = -Math.PI / 2; oil.position.y = 0.72; g.add(oil);
+  const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.18, 8), std(0xf1e6cf, { roughness: 0.9, metalness: 0 }));
+  wick.position.set(0.82, 0.86, 0); wick.rotation.z = -0.5; g.add(wick);
+  const flameGeo = new THREE.SphereGeometry(0.1, 20, 14);
+  const fp = flameGeo.attributes.position;
+  for (let i = 0; i < fp.count; i++) { const y = fp.getY(i); if (y > 0) { const t = y / 0.1; fp.setX(i, fp.getX(i) * (1 - t * 0.85)); fp.setZ(i, fp.getZ(i) * (1 - t * 0.85)); fp.setY(i, y * 3.2); } }
+  const flame = new THREE.Mesh(flameGeo, new THREE.MeshBasicMaterial({ color: 0xffb43a }));
+  flame.position.set(0.87, 1.0, 0); g.add(flame);
+  const core = new THREE.Mesh(flameGeo, new THREE.MeshBasicMaterial({ color: 0xfff4cf }));
+  core.scale.setScalar(0.5); core.position.set(0.87, 0.97, 0); g.add(core);
+  const glow = new THREE.PointLight(0xffb84d, 2.2, 3, 2); glow.position.set(0.87, 1.1, 0.2); g.add(glow);
+  g.position.set(-0.18, -0.62, 0);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.x = 0.18;
+  holder.scale.setScalar(1.25);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -568,9 +604,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -585,7 +621,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
