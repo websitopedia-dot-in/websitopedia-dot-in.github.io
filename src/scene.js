@@ -489,6 +489,50 @@ function peaPod() {
   return holder;
 }
 
+function chilliPair() {
+  // Two curved red chillies with green caps, for the spices site card.
+  const g = new THREE.Group();
+  const redM = std(0xc8261d, { roughness: 0.28, metalness: 0.05 });
+  const red2 = std(0xa81c16, { roughness: 0.3, metalness: 0.05 });
+  const capM = std(0x4f7a2a, { roughness: 0.6, metalness: 0 });
+  function chilli(len, rad, bend, mat) {
+    // straight body along -y from the cap, then bent along an arc of total angle `bend`
+    const pts = [];
+    for (let i = 0; i <= 28; i++) {
+      const t = i / 28;
+      const r = rad * Math.pow(Math.sin(Math.min(1, t * 1.6 + 0.12) * Math.PI / 2), 0.6) * (1 - Math.pow(t, 1.8) * 0.97);
+      pts.push(new THREE.Vector2(Math.max(0.006, r), -t * len));
+    }
+    const geo = new THREE.LatheGeometry(pts, 28);
+    const p = geo.attributes.position, R = len / bend;
+    for (let i = 0; i < p.count; i++) {
+      const d = -p.getY(i), x = p.getX(i), th = d / R;
+      p.setX(i, R * (1 - Math.cos(th)) + x * Math.cos(th));
+      p.setY(i, -R * Math.sin(th) + x * Math.sin(th));
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Group();
+    m.add(new THREE.Mesh(geo, mat));
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.06, 20, 12), capM);
+    cap.scale.y = 0.42; cap.position.y = -0.04;
+    m.add(cap);
+    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.42, 8), capM);
+    stalk.position.set(-0.06, 0.2, 0); stalk.rotation.z = 0.35;
+    m.add(stalk);
+    return m;
+  }
+  const a = chilli(2.2, 0.28, 1.1, redM);
+  a.rotation.z = 0.55; a.position.set(-0.75, 0.95, 0.2);
+  const b = chilli(1.9, 0.24, 1.0, red2);
+  b.rotation.set(0, Math.PI, 0.5); b.position.set(0.7, 0.85, -0.25);
+  g.add(a, b);
+  g.position.set(0.05, -0.6, 0);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.set(0.35, 0, 0);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -641,9 +685,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -658,7 +702,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

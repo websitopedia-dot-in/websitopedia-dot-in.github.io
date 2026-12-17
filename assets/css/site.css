@@ -103,6 +103,7 @@ section { padding: 5rem 0; }
 .work-thumb.t5 { background: radial-gradient(circle at 50% 120%, #f3e6c4, #3f5a2a 75%); }
 .work-thumb.t6 { background: radial-gradient(circle at 50% 120%, #f6c879, #5e1424 75%); }
 .work-thumb.t8 { background: radial-gradient(circle at 50% 115%, #f2d36b, #3f7a2c 58%, #1f3d24 95%); }
+.work-thumb.t9 { background: radial-gradient(circle at 50% 115%, #ffc94d, #b3261e 55%, #3a0d08 95%); }
 .work-thumb.t7 { background: radial-gradient(circle at 50% 115%, #ffd27a, #7a1c2c 55%, #2a0710 95%); }
 
 .why-item i { color: var(--brand-light); font-size: 1.4rem; }
