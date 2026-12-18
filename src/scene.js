@@ -533,6 +533,83 @@ function chilliPair() {
   return holder;
 }
 
+function maizeCob() {
+  // A maize cob in its opened husk, with golden kernels, for the cereals site card.
+  const g = new THREE.Group();
+  const L = 2.0, R = 0.36;
+  const kernM = std(0xf7c843, { roughness: 0.35, metalness: 0 });
+  const huskM = std(0xc9d77a, { roughness: 0.6, metalness: 0, side: THREE.DoubleSide });
+  const silkM = std(0xb5743a, { roughness: 0.8, metalness: 0 });
+  // cob core
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.82, R * 0.75, L, 16), std(0xd79a2a, { roughness: 0.5, metalness: 0 }));
+  g.add(core);
+  // kernels in rows, as one instanced mesh
+  const rows = 14, rings = 22;
+  const kGeo = new THREE.SphereGeometry(0.085, 10, 8); kGeo.scale(1, 0.85, 0.75);
+  const kern = new THREE.InstancedMesh(kGeo, kernM, rows * rings);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  const tint = new THREE.Color();
+  let n = 0;
+  for (let j = 0; j < rings; j++) {
+    const t = j / (rings - 1), y = (t - 0.5) * L * 0.94;
+    const taper = 1 - Math.pow(Math.max(0, t - 0.55) / 0.45, 1.6) * 0.45 - Math.pow(Math.max(0, 0.12 - t) / 0.12, 2) * 0.2;
+    for (let i = 0; i < rows; i++) {
+      const a = (i + (j % 2) * 0.5) / rows * Math.PI * 2;
+      const r = R * 0.86 * taper;
+      v.set(Math.cos(a) * r, y, Math.sin(a) * r);
+      e.set(0, -a, 0); q.setFromEuler(e);
+      const s = 0.8 + taper * 0.25; sc.set(s, s, s);
+      m4.compose(v, q, sc);
+      kern.setMatrixAt(n, m4);
+      tint.setHex(0xf7c843).offsetHSL((Math.sin(i * 3.1 + j * 1.7) * 0.02), 0, Math.sin(i * 5.3 + j) * 0.04);
+      kern.setColorAt(n, tint);
+      n++;
+    }
+  }
+  g.add(kern);
+  // husk leaves, hinged at the bottom and peeled open
+  function leaf(w, len, curl) {
+    const geo = new THREE.PlaneGeometry(w, len, 6, 16);
+    geo.translate(0, len / 2, 0);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), t = y / len;
+      p.setX(i, x * Math.pow(1 - t, 0.7) * (1 - t * 0.2));
+      p.setZ(i, -Math.abs(x) * 0.9 + curl * t * t * len);
+    }
+    geo.computeVertexNormals();
+    return new THREE.Mesh(geo, huskM);
+  }
+  for (let k = 0; k < 5; k++) {
+    const a = k / 5 * Math.PI * 2 + 0.4;
+    const h = new THREE.Group();
+    const lf = leaf(0.62, L * 0.95, 0.35);
+    lf.position.z = R * 0.85;
+    h.add(lf);
+    h.rotation.set(0.55 + (k % 2) * 0.15, 0, 0);
+    const outer = new THREE.Group(); outer.add(h); outer.rotation.y = a;
+    outer.position.y = -L / 2;
+    g.add(outer);
+  }
+  // silk tuft at the tip
+  for (let k = 0; k < 9; k++) {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.45, 4), silkM);
+    const a = k / 9 * Math.PI * 2;
+    s.position.set(Math.cos(a) * 0.05, L / 2 + 0.16, Math.sin(a) * 0.05);
+    s.rotation.set(Math.sin(a) * 0.5, 0, Math.cos(a) * 0.5);
+    g.add(s);
+  }
+  // stalk
+  const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.4, 10), std(0x8a9a4a, { roughness: 0.7, metalness: 0 }));
+  stalk.position.y = -L / 2 - 0.15;
+  g.add(stalk);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.set(0.25, 0, -0.5);
+  holder.scale.setScalar(0.95);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -685,9 +762,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -702,7 +779,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
