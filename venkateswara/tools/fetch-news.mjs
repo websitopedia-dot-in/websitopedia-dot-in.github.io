@@ -23,9 +23,12 @@ const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
 const plain = (html) => decode(String(html || '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+// Keep the post's own line breaks, so lines like "Tonsures: 27,464" stay apart.
+const lines = (html) => decode(String(html || '').replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|tr)>/gi, '\n').replace(/<[^>]*>/g, ' '))
+  .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n) > n * 0.6 ? s.lastIndexOf(' ', n) : n).replace(/[\s,.;:-]+$/, '') + '…');
 
-const url = `${SITE}/wp-json/wp/v2/posts?categories=${CATEGORY}&per_page=${COUNT}&_fields=id,date,link,title,excerpt`;
+const url = `${SITE}/wp-json/wp/v2/posts?categories=${CATEGORY}&per_page=${COUNT}&_fields=id,date,link,title,excerpt,content`;
 const res = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; site-news-fetch)' }, signal: AbortSignal.timeout(30000) });
 if (!res.ok) throw new Error(`news.tirumala.org answered ${res.status}`);
 const posts = await res.json();
@@ -36,7 +39,10 @@ const items = posts.map((p) => {
   if (!link.startsWith(SITE + '/')) return null; // only links back to the news site itself
   const title = plain(p.title?.rendered);
   if (!title) return null;
-  return { id: p.id, date: String(p.date || '').slice(0, 10), title: clip(title, 160), summary: clip(plain(p.excerpt?.rendered), 180), link };
+  let ls = lines(p.content?.rendered);
+  if (!ls.length) ls = [plain(p.excerpt?.rendered)];
+  ls = ls.filter((l) => l !== title && !l.startsWith(title));
+  return { id: p.id, date: String(p.date || '').slice(0, 10), title: clip(title, 160), summary: clip(ls.join(' · '), 220), link };
 }).filter(Boolean);
 if (!items.length) throw new Error('No usable posts');
 
