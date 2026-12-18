@@ -610,6 +610,71 @@ function maizeCob() {
   return holder;
 }
 
+function legumeJar() {
+  // A glass jar of layered peas, beans and pulses with a wooden lid, for the legumes site card.
+  const g = new THREE.Group();
+  const R = 0.62, H = 1.5;
+  const layers = [
+    [0x2b2530, 0.30], // urad
+    [0xe9cf9a, 0.28], // kabuli
+    [0x9b6a3c, 0.26], // kulthi
+    [0xf2e6cf, 0.24], // lobia
+    [0x8cc63f, 0.28], // peas
+  ];
+  let y = -H / 2 + 0.06;
+  const bGeo = new THREE.SphereGeometry(0.075, 8, 6);
+  layers.forEach(([c, h], k) => {
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.9, R * 0.9, h, 28), std(c, { roughness: 0.55, metalness: 0 }));
+    band.position.y = y + h / 2; band.rotation.y = k * 0.7;
+    g.add(band);
+    const n = 26;
+    const beans = new THREE.InstancedMesh(bGeo, std(c, { roughness: 0.4, metalness: 0 }), n);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(1, 0.8, 1.15);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2 + k;
+      v.set(Math.cos(a) * R * 0.9, y + h * (0.25 + 0.5 * ((i * 7) % 5) / 4), Math.sin(a) * R * 0.9);
+      q.setFromEuler(new THREE.Euler(i * 1.3, -a, i * 0.7));
+      m4.compose(v, q, sc); beans.setMatrixAt(i, m4);
+    }
+    g.add(beans);
+    y += h;
+  });
+  // peas heaped on top
+  const top = new THREE.Mesh(new THREE.SphereGeometry(R * 0.88, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), std(0x9ccf4a, { roughness: 0.45, metalness: 0 }));
+  top.scale.y = 0.22; top.position.y = y; g.add(top);
+  // glass
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 36, 1, true), new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.05, metalness: 0, transmission: 0.6, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false,
+  }));
+  g.add(glass);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.06, 36), std(0xdfe8ea, { transparent: true, opacity: 0.5, roughness: 0.1 }));
+  base.position.y = -H / 2 + 0.03; g.add(base);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.035, 8, 48), std(0xeaf2f4, { transparent: true, opacity: 0.7, roughness: 0.1 }));
+  rim.rotation.x = Math.PI / 2; rim.position.y = H / 2; g.add(rim);
+  // wooden lid with a brass band and knob
+  const wood = std(0x7a4a2a, { roughness: 0.6, metalness: 0 });
+  const lid = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.06, R * 1.06, 0.18, 36), wood);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(R * 1.06, 0.03, 8, 48), std(0xf2b544, { metalness: 0.8, roughness: 0.25 }));
+  band.rotation.x = Math.PI / 2; band.position.y = -0.05;
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), wood);
+  knob.position.y = 0.15;
+  lid.add(disc, band, knob);
+  lid.position.set(-0.18, H / 2 + 0.16, 0); lid.rotation.set(0, 0, 0.3);
+  g.add(lid);
+  // a few beans tumbling out of the open mouth
+  [[0.1, 0.95, 0x8cc63f], [0.32, 1.15, 0xe9cf9a], [0.05, 1.38, 0x2b2530]].forEach(([x, yy, c]) => {
+    const b = new THREE.Mesh(bGeo, std(c, { roughness: 0.4, metalness: 0 }));
+    b.scale.set(1.3, 1.05, 1.5); b.position.set(x, yy, 0.15); g.add(b);
+  });
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.y = -0.2;
+  holder.rotation.set(0.22, 0, 0);
+  holder.scale.setScalar(0.8);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -762,9 +827,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -779,7 +844,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
