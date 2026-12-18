@@ -56,6 +56,7 @@
       <li><a class="nav-link" href="#seva" data-i18n="nav.seva"></a></li>
       <li><a class="nav-link" href="#stotras" data-i18n="nav.stotras"></a></li>
       <li><a class="nav-link" href="#daily" data-i18n="nav.daily"></a></li>
+      <li><a class="nav-link" href="#news" data-i18n="nav.news"></a></li>
       <li><a class="nav-link" href="#gallery" data-i18n="nav.gallery"></a></li>
     </ul>
     <div class="nav-tools ms-auto ms-xl-3 d-flex align-items-center gap-1">
@@ -88,6 +89,7 @@
       <li><a class="nav-link" href="#seva" data-i18n="nav.seva"></a></li>
       <li><a class="nav-link" href="#stotras" data-i18n="nav.stotras"></a></li>
       <li><a class="nav-link" href="#daily" data-i18n="nav.daily"></a></li>
+      <li><a class="nav-link" href="#news" data-i18n="nav.news"></a></li>
       <li><a class="nav-link" href="#gallery" data-i18n="nav.gallery"></a></li>
     </ul>
     <svg class="drawer-lamp" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-lamp"/></svg>
@@ -396,6 +398,32 @@
       <div class="col-md-6 col-lg-4"><article class="d-card"><h3 data-i18n="d.quote"></h3><p class="verse-sm" id="dQuote"></p><p class="d-en" id="dQuoteEn" lang="en"></p></article></div>
       <div class="col-lg-4"><article class="d-card"><h3 data-i18n="d.fest"></h3><ul class="d-fest" id="dFest"></ul><p class="d-note" data-i18n="d.festnote"></p></article></div>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================ NEWS -->
+<section class="section news" id="news" aria-labelledby="newsTitle">
+  <div class="container-xl">
+    <div class="text-center">
+      <p class="eyebrow" data-i18n="n.eyebrow"></p>
+      <h2 class="title" id="newsTitle" data-i18n="n.title"></h2>
+      <p class="lead-text mx-auto" data-i18n="n.lead"></p>
+    </div>
+    <div class="row g-4 news-wrap reveal" aria-live="polite">
+      <div class="col-lg-7">
+        <article class="card-temple news-top" id="newsTop">
+          <p class="news-loading" data-i18n="n.loading"></p>
+        </article>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-temple news-more">
+          <h3 data-i18n="n.earlier"></h3>
+          <ul class="news-list" id="newsList"></ul>
+          <a class="news-all" data-news-all href="https://news.tirumala.org/category/breaking-news/" target="_blank" rel="noopener"><span data-i18n="n.all"></span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="news-credit"><span data-i18n="n.credit"></span> <span id="newsChecked"></span></p>
   </div>
 </section>
 

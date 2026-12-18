@@ -104,3 +104,17 @@ photograph (`darshanArt`, `sevaArt` and the `ai: true` gallery flag in
 `src/config.js`). Each has a full-size WebP and a `-sm` version for cards.
 When you replace one with a real, licensed photograph, update its path and
 turn its label off in `src/config.js`, then rebuild.
+
+## Tirumala Today (news section)
+
+`tools/fetch-news.mjs` reads the latest posts in the Breaking News category
+of news.tirumala.org (TTD's news site) through its public WordPress API and
+writes `assets/data/tirumala-news.json`: date, headline, the post's short
+lines and the link back. In the websitopedia.in repository the workflow
+`.github/workflows/tirumala-news.yml` runs it at 8 AM and 6 PM IST and
+commits the file when something is new, so GitHub Pages republishes it.
+You can also run it by hand from the repository's Actions tab
+(Tirumala news > Run workflow). The page shows only headlines and short
+extracts, credits TTD, and opens every post on news.tirumala.org.
+Don't copy a local tirumala-news.json over the repository's copy, since the
+workflow keeps that one current.

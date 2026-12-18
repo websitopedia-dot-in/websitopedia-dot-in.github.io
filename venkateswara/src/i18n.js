@@ -23,6 +23,7 @@ export const T = {
   'nav.seva': { en: 'Seva & Festivals', te: 'సేవలు & ఉత్సవాలు', hi: 'सेवा व उत्सव', sa: 'सेवाः उत्सवाश्च' },
   'nav.stotras': { en: 'Stotras', te: 'స్తోత్రాలు', hi: 'स्तोत्र', sa: 'स्तोत्राणि' },
   'nav.daily': { en: 'Daily', te: 'నిత్య భక్తి', hi: 'दैनिक भक्ति', sa: 'नित्यभक्तिः' },
+  'nav.news': { en: 'News', te: 'వార్తలు', hi: 'समाचार', sa: 'वार्ताः' },
   'nav.gallery': { en: 'Gallery', te: 'చిత్రమాల', hi: 'चित्रशाला', sa: 'चित्रशाला' },
   'nav.lang': { en: 'Language', te: 'భాష', hi: 'भाषा', sa: 'भाषा' },
   'nav.menu': { en: 'Menu', te: 'మెనూ', hi: 'मेनू', sa: 'सूची' },
@@ -360,6 +361,29 @@ export const T = {
   'd.festnote': { en: 'Months are approximate and follow the lunar calendar. Please check TTD\'s official calendar for exact dates.', te: 'నెలలు సుమారుగా ఇవ్వబడ్డాయి, చాంద్రమానం ప్రకారం మారుతాయి. ఖచ్చితమైన తేదీల కోసం TTD అధికారిక క్యాలెండర్ చూడండి.', hi: 'महीने अनुमानित हैं और चंद्र पंचांग पर आधारित हैं। सटीक तिथियों के लिए TTD का आधिकारिक कैलेंडर देखें।' },
 
   /* ---------- gallery ---------- */
+  'n.eyebrow': { en: 'From Tirumala Tirupati Devasthanams', te: 'తిరుమల తిరుపతి దేవస్థానాల నుండి', hi: 'तिरुमला तिरुपति देवस्थानम् से' },
+  'n.title': { en: 'Tirumala Today', te: 'తిరుమల నేడు', hi: 'तिरुमला आज', sa: 'तिरुमला अद्य' },
+  'n.lead': {
+    en: 'The latest breaking news from TTD\'s own news site, checked twice a day. Each item opens the original post.',
+    te: 'టీటీడీ వార్తా వెబ్‌సైట్ నుండి తాజా ముఖ్య వార్తలు, రోజుకు రెండుసార్లు చూడబడతాయి. ప్రతి వార్త అసలు పోస్ట్‌ను తెరుస్తుంది.',
+    hi: 'टीटीडी की अपनी समाचार साइट से ताज़ा मुख्य समाचार, दिन में दो बार देखे जाते हैं। हर समाचार मूल पोस्ट खोलता है।',
+  },
+  'n.loading': { en: 'Loading the latest news…', te: 'తాజా వార్తలు వస్తున్నాయి…', hi: 'ताज़ा समाचार आ रहे हैं…' },
+  'n.latest': { en: 'Latest', te: 'తాజా', hi: 'ताज़ा' },
+  'n.earlier': { en: 'Earlier updates', te: 'మునుపటి వార్తలు', hi: 'पिछले समाचार' },
+  'n.read': { en: 'Read on news.tirumala.org', te: 'news.tirumala.org లో చదవండి', hi: 'news.tirumala.org पर पढ़ें' },
+  'n.all': { en: 'All breaking news', te: 'అన్ని ముఖ్య వార్తలు', hi: 'सभी मुख्य समाचार' },
+  'n.credit': {
+    en: 'Source: news.tirumala.org, © Tirumala Tirupati Devasthanams. Only headlines and short extracts are shown here; please open each post for full details.',
+    te: 'మూలం: news.tirumala.org, © తిరుమల తిరుపతి దేవస్థానాలు. ఇక్కడ శీర్షికలు, చిన్న భాగాలు మాత్రమే చూపబడతాయి; పూర్తి వివరాల కోసం ప్రతి పోస్ట్‌ను తెరవండి.',
+    hi: 'स्रोत: news.tirumala.org, © तिरुमला तिरुपति देवस्थानम्। यहाँ केवल शीर्षक और छोटे अंश दिखाए जाते हैं; पूरी जानकारी के लिए हर पोस्ट खोलें।',
+  },
+  'n.checked': { en: 'Last checked:', te: 'చివరిసారి చూసింది:', hi: 'अंतिम बार देखा:' },
+  'n.error': {
+    en: 'The latest news could not be loaded just now. You can read it on news.tirumala.org.',
+    te: 'తాజా వార్తలు ఇప్పుడు రాలేదు. వాటిని news.tirumala.org లో చదవవచ్చు.',
+    hi: 'ताज़ा समाचार अभी नहीं आ सके। आप उन्हें news.tirumala.org पर पढ़ सकते हैं।',
+  },
   'g.eyebrow': { en: 'Images and videos', te: 'చిత్రాలు, వీడియోలు', hi: 'चित्र और वीडियो', sa: 'चित्राणि चलचित्राणि च' },
   'g.title': { en: 'Divine Gallery', te: 'దివ్య చిత్రమాల', hi: 'दिव्य चित्रशाला', sa: 'दिव्यचित्रशाला' },
   'g.lead': {

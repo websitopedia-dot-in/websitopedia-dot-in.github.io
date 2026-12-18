@@ -51,7 +51,7 @@ function applyLang(code) {
   }
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === code));
   const cur = $('#langCurrent'); if (cur) cur.textContent = LANGS.find((l) => l.code === code).label;
-  renderStotra(); renderDaily(); renderAudio(); renderGallery(); renderSpot();
+  renderStotra(); renderDaily(); renderAudio(); renderGallery(); renderSpot(); if (newsReady) renderNews();
   state.listeners.forEach((fn) => fn(code));
   ScrollTrigger.refresh();
 }
@@ -330,6 +330,59 @@ function initSeva() {
   for (const a of $$('[data-official]')) { a.href = CONFIG.officialUrl; }
 }
 
+/* ------------------------------------------------------------ news */
+// assets/data/tirumala-news.json is written twice a day by tools/fetch-news.mjs
+// (a scheduled GitHub workflow). Everything from it is shown as text, and
+// links are used only when they point back to news.tirumala.org.
+const NEWS_SITE = 'https://news.tirumala.org/';
+let news = null;
+let newsReady = false;
+const okLink = (u) => typeof u === 'string' && u.startsWith(NEWS_SITE);
+function newsDate(iso, withTime) {
+  const d = new Date(withTime ? iso : iso + 'T12:00:00+05:30');
+  if (isNaN(d)) return '';
+  const lang = { te: 'te-IN', hi: 'hi-IN', sa: 'hi-IN' }[state.lang] || 'en-IN';
+  const o = withTime ? { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' };
+  return d.toLocaleString(lang, o) + (withTime ? ' IST' : '');
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function renderNews() {
+  const top = $('#newsTop'), list = $('#newsList'); if (!top || !list) return;
+  if (!news) {
+    const p = el('p', 'news-error', t('n.error')); top.replaceChildren(p);
+    list.replaceChildren(); $('#newsChecked').textContent = ''; return;
+  }
+  const [first, ...rest] = news.items;
+  const head = el('p', 'news-meta');
+  head.append(el('span', 'news-badge', t('n.latest')), el('time', null, newsDate(first.date)));
+  head.lastChild.dateTime = first.date;
+  const h = el('h3', 'news-title'); h.lang = 'en';
+  const a = el('a', null, first.title); a.href = first.link; a.target = '_blank'; a.rel = 'noopener'; h.append(a);
+  const ul = el('ul', 'news-lines'); ul.lang = 'en';
+  for (const l of (first.lines || []).slice(0, 10)) ul.append(el('li', null, l));
+  const more = el('a', 'news-read'); more.href = first.link; more.target = '_blank'; more.rel = 'noopener';
+  more.append(el('span', null, t('n.read')), el('span', null, ' ↗')); more.lastChild.setAttribute('aria-hidden', 'true');
+  top.replaceChildren(head, h, ul, more);
+  list.replaceChildren(...rest.slice(0, 7).map((it) => {
+    const li = el('li'); const tm = el('time', null, newsDate(it.date)); tm.dateTime = it.date;
+    const x = el('a', null, it.title); x.href = it.link; x.target = '_blank'; x.rel = 'noopener'; x.lang = 'en';
+    li.append(tm, x); return li;
+  }));
+  $('#newsChecked').textContent = news.fetchedAt ? `${t('n.checked')} ${newsDate(news.fetchedAt, true)}` : '';
+}
+async function initNews() {
+  if (!$('#news')) return;
+  try {
+    const r = await fetch('assets/data/tirumala-news.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const items = (d.items || []).filter((it) => it && okLink(it.link) && typeof it.title === 'string');
+    news = items.length ? { fetchedAt: d.fetchedAt, items } : null;
+  } catch { news = null; }
+  newsReady = true;
+  renderNews();
+}
+
 /* ------------------------------------------------------------ section images */
 function initSectionImages() {
   const imgs = CONFIG.sectionImages || {};
@@ -361,7 +414,7 @@ function initReveals() {
 /* ------------------------------------------------------------ start */
 export function start() {
   if (state.reduce) html.classList.add('reduce');
-  initNav(); initHero(); initDarshan(); initTemple(); initStotras(); initAudio(); initDaily(); initGallery(); initSeva(); initSectionImages();
+  initNav(); initHero(); initDarshan(); initTemple(); initStotras(); initAudio(); initDaily(); initGallery(); initSeva(); initSectionImages(); initNews();
   initLang();
   initReveals();
   if (hasGL()) {
