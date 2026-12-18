@@ -1,0 +1,35 @@
+# Once a day, saves the latest Breaking News headlines from news.tirumala.org
+# (TTD's news site) for the Sri Venkateswara page, then commits the file so
+# GitHub Pages republishes it. Can also be run by hand from the Actions tab.
+name: Tirumala news
+
+on:
+  schedule:
+    - cron: '30 2 * * *'   # 8:00 AM IST
+    - cron: '30 12 * * *'  # 6:00 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tirumala-news
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fetch the latest posts
+        run: node venkateswara/tools/fetch-news.mjs
+      - name: Commit if changed
+        run: |
+          git add venkateswara/assets/data/tirumala-news.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898213+github-actions[bot]@users.noreply.github.com" commit -m "Update Tirumala news"
+          git push
