@@ -42,7 +42,7 @@ const items = posts.map((p) => {
   let ls = lines(p.content?.rendered);
   if (!ls.length) ls = [plain(p.excerpt?.rendered)];
   ls = ls.filter((l) => l !== title && !l.startsWith(title));
-  return { id: p.id, date: String(p.date || '').slice(0, 10), title: clip(title, 160), summary: clip(ls.join(' · '), 220), link };
+  return { id: p.id, date: String(p.date || '').slice(0, 10), title: clip(title, 160), summary: clip(ls.join(' · '), 220), lines: ls.slice(0, 10).map((l) => clip(l, 140)), link };
 }).filter(Boolean);
 if (!items.length) throw new Error('No usable posts');
 
