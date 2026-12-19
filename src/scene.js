@@ -675,6 +675,41 @@ function legumeJar() {
   return holder;
 }
 
+function teeShirt() {
+  // A puffy rainbow-striped T-shirt on a hanger, for the garments site card.
+  const right = [[0, -0.08], [0.06, -0.06], [0.11, -0.03], [0.16, 0], [0.34, -0.05], [0.62, -0.24], [0.52, -0.44], [0.38, -0.36], [0.38, -0.7], [0.39, -1.0], [0, -1.0]];
+  const shape = new THREE.Shape();
+  shape.moveTo(right[0][0], right[0][1]);
+  for (let i = 1; i < right.length; i++) shape.lineTo(right[i][0], right[i][1]);
+  for (let i = right.length - 2; i >= 1; i--) shape.lineTo(-right[i][0], right[i][1]);
+  shape.closePath();
+  const stripes = canvasTex(64, 256, (g, w, h) => {
+    ['#ff2e88', '#ff8c1a', '#ffd23f', '#7ccf2a', '#18c3b0', '#3ab6ff', '#7b3ff2'].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * h / 7, w, h / 7 + 1); });
+  });
+  stripes.wrapS = stripes.wrapT = THREE.RepeatWrapping;
+  stripes.repeat.set(1, 1);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.06, bevelSegments: 5, curveSegments: 12 });
+  geo.translate(0, 0, -0.07);
+  const g = new THREE.Group();
+  const tee = new THREE.Mesh(geo, std(0xffffff, { map: stripes, roughness: 0.75, metalness: 0 }));
+  g.add(tee);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.03, 8, 28, Math.PI), std(0xffffff, { roughness: 0.7, metalness: 0 }));
+  collar.rotation.z = Math.PI; collar.position.set(0, 0.0, 0.17); collar.scale.y = 0.55;
+  g.add(collar);
+  const wood = std(0xd9a35c, { roughness: 0.5, metalness: 0 });
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.86, 12), wood);
+  bar.rotation.z = Math.PI / 2; bar.position.y = 0.0;
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.014, 8, 24, Math.PI * 1.3), std(0xdfe3ea, { metalness: 0.9, roughness: 0.2 }));
+  hook.position.set(-0.04, 0.17, 0); hook.rotation.z = -0.9;
+  g.add(bar, hook);
+  g.position.y = 0.42;
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.set(0.12, 0, 0);
+  holder.scale.setScalar(1.3);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -827,9 +862,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -844,7 +879,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
