@@ -710,6 +710,40 @@ function teeShirt() {
   return holder;
 }
 
+function sodaCan() {
+  // A fizzy drinks can with a few bubbles, for the aerated drinks site card.
+  const label = canvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#ff5a36'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffc21a';
+    g.beginPath(); g.moveTo(0, h * 0.58);
+    for (let x = 0; x <= w; x += 8) g.lineTo(x, h * 0.58 + Math.sin((x / w) * Math.PI * 6) * 12);
+    g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3;
+    [[60, 40, 14], [150, 70, 8], [400, 50, 12], [460, 100, 7], [300, 30, 9], [220, 110, 6]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); });
+    g.fillStyle = '#ffffff'; g.font = 'bold 64px Georgia, serif'; g.textAlign = 'center';
+    g.fillText('Fizz', w / 2, h * 0.5);
+  });
+  const g = new THREE.Group();
+  const alu = std(0xdfe4ea, { metalness: 1, roughness: 0.22 });
+  const R = 0.36;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 1.1, 48, 1, true, -Math.PI, Math.PI * 2), std(0xffffff, { map: label, metalness: 0.25, roughness: 0.3 }));
+  const lathe = (pts) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 40);
+  const top = new THREE.Mesh(lathe([[R, 0.55], [0.34, 0.63], [0.3, 0.68], [0.305, 0.705], [0.29, 0.715], [0, 0.69]]), alu);
+  const bot = new THREE.Mesh(lathe([[0, -0.6], [0.24, -0.63], [0.31, -0.62], [R, -0.55]]), alu);
+  const tab = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.016, 8, 20), alu);
+  tab.rotation.x = Math.PI / 2; tab.position.set(0, 0.705, -0.04);
+  g.add(body, top, bot, tab);
+  const bub = std(0xffffff, { transparent: true, opacity: 0.6, metalness: 0, roughness: 0.1 });
+  [[0.55, 0.5, 0.2, 0.07], [0.7, 0.85, -0.1, 0.05], [-0.6, 0.7, 0.1, 0.06], [0.45, 1.05, 0.15, 0.04], [-0.5, 1.0, -0.1, 0.035]].forEach(([x, y, z, r]) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 10), bub); m.position.set(x, y - 0.25, z); g.add(m);
+  });
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.set(0.15, 0, -0.18);
+  holder.scale.setScalar(1.25);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -862,9 +896,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -879,7 +913,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

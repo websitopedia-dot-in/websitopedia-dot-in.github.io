@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulbula Fizz · Aerated drinks in eight flavours, for shops and distributors</title>
+<meta name="description" content="A concept site for an aerated drinks maker: eight fizzy flavours in cans, glass and PET bottles, shown in interactive 3D, with a flavour bar and enquiry list for shops and distributors.">
+<meta name="theme-color" content="#ff5a36">
+<meta property="og:title" content="Bulbula Fizz">
+<meta property="og:description" content="Eight fizzy flavours in cans, glass and PET bottles. Browse the flavour bar and send a distributor enquiry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/bulbula/">
+<link rel="canonical" href="https://websitopedia.in/bulbula/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Sora:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Bulbula Fizz, home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="22" cy="28" r="17" fill="#ff5a36"/>
+        <circle cx="36" cy="12" r="8" fill="#ffc21a"/>
+        <circle cx="42" cy="26" r="4" fill="#19c2c9"/>
+        <path d="M14 20 Q16 15 21 14" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-txt">Bulbula<small>fizzy drinks · since day one</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#flavours">Flavours</a>
+      <a href="#packs">Pack sizes</a>
+      <a href="#process">How it's made</a>
+      <a href="#trade">Shops and distributors</a>
+      <a class="btn sm" href="#contact">Become a distributor <span class="count" id="nav-count" hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="fizz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Aerated drinks · <span lang="hi">बुलबुला</span> means bubble</p>
+      <h1>Eight fizzy flavours that <span class="pop">sell out</span> from your cooler.</h1>
+      <p class="lead">We make cola, nimbu, orange, jeera soda and more, filled fresh in cans, glass and PET bottles. Shops, distributors, hotels and event planners can browse every flavour here and send one enquiry.</p>
+      <p class="now" aria-live="polite">Now pouring: <b id="now-name">Classic Cola</b></p>
+      <div class="cta">
+        <a class="btn" href="#flavours">Browse flavours</a>
+        <a class="btn ghost" href="#contact">Become a distributor</a>
+      </div>
+      <ul class="stats" aria-label="Sample figures">
+        <li><b>8</b> flavours</li>
+        <li><b>5</b> pack sizes</li>
+        <li><b>60,000</b> bottles a day</li>
+      </ul>
+    </div>
+    <div class="v hero-art" data-view="hero" aria-hidden="true">
+      <svg viewBox="0 0 260 260"><ellipse cx="130" cy="240" rx="110" ry="12" fill="rgba(0,0,0,.12)"/><g transform="rotate(-18 96 110)"><rect x="66" y="40" width="62" height="130" rx="12" fill="#d7263d"/><rect x="66" y="80" width="62" height="40" fill="#ffd166"/><rect x="70" y="32" width="54" height="12" rx="5" fill="#cfd6dd"/></g><path d="M150 140 L214 140 L206 236 L158 236Z" fill="rgba(255,255,255,.6)" stroke="#fff" stroke-width="3"/><path d="M154 170 L210 170 L206 232 L158 232Z" fill="#5a2010"/><g fill="#fff"><circle cx="180" cy="200" r="4"/><circle cx="192" cy="186" r="3"/><circle cx="172" cy="214" r="3"/></g></svg>
+    </div>
+  </div>
+  <p class="wrap hint" aria-hidden="true">Scroll to pour</p>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 80 360 0 540 30 S 900 80 1080 40 S 1320 10 1440 40 V80 H0Z"/></svg>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-in">
+    <span>Classic Cola</span><span>Nimbu Lemon-Lime</span><span>Orange Burst</span><span>Masala Jeera Soda</span><span>Kala Khatta</span><span>Mango Fizz</span><span>Lychee Pop</span><span>Club Soda</span>
+    <span>Classic Cola</span><span>Nimbu Lemon-Lime</span><span>Orange Burst</span><span>Masala Jeera Soda</span><span>Kala Khatta</span><span>Mango Fizz</span><span>Lychee Pop</span><span>Club Soda</span>
+  </div>
+</div>
+
+<section class="bar" id="flavours">
+  <div class="wrap">
+    <div class="head">
+      <h2>The flavour bar</h2>
+      <p>Pick a flavour to see its bottle and can, the packs it comes in and how it tastes. Add the ones you want to stock to your order list, and they go straight into your enquiry.</p>
+    </div>
+    <div class="bar-in">
+      <div class="v bar-art" data-view="bar" data-flavour="cola" aria-hidden="true">
+        <svg viewBox="0 0 220 220"><ellipse cx="110" cy="200" rx="96" ry="14" fill="#ffd166"/><path id="bar-svg-liquid" d="M70 60 Q70 40 84 34 L84 20 L104 20 L104 34 Q118 40 118 60 L118 190 L70 190Z" fill="#5a2010"/><rect x="66" y="100" width="56" height="40" fill="#d7263d" id="bar-svg-label"/><rect x="134" y="110" width="50" height="80" rx="8" fill="#d7263d" id="bar-svg-can"/></svg>
+      </div>
+      <div class="picker">
+        <div class="chips" id="fl-chips" role="group" aria-label="Flavours">
+          <button type="button" class="chip" data-id="cola" style="--c:#d7263d" aria-pressed="true">Cola</button>
+          <button type="button" class="chip" data-id="nimbu" style="--c:#5fb83a" aria-pressed="false">Nimbu</button>
+          <button type="button" class="chip" data-id="orange" style="--c:#ff6b00" aria-pressed="false">Orange</button>
+          <button type="button" class="chip" data-id="jeera" style="--c:#7a4bb0" aria-pressed="false">Jeera</button>
+          <button type="button" class="chip" data-id="kalakhatta" style="--c:#8e2a8c" aria-pressed="false">Kala Khatta</button>
+          <button type="button" class="chip" data-id="mango" style="--c:#f5a400" aria-pressed="false">Mango</button>
+          <button type="button" class="chip" data-id="lychee" style="--c:#ff5c93" aria-pressed="false">Lychee</button>
+          <button type="button" class="chip" data-id="soda" style="--c:#1f9be0" aria-pressed="false">Club Soda</button>
+        </div>
+        <article class="spec" id="spec" aria-live="polite">
+          <span class="tag" id="sp-tag">Best seller</span>
+          <h3 id="sp-name">Classic Cola</h3>
+          <p id="sp-note">Dark and sweet, with caramel and a little spice. The one every shop asks for first.</p>
+          <dl>
+            <div><dt>Comes in</dt><dd id="sp-packs">250 ml can, 300 ml glass, 600 ml, 1.25 L, 2 L</dd></div>
+            <div><dt>Sample MRP</dt><dd id="sp-mrp">from ₹20</dd></div>
+            <div><dt>Best before</dt><dd>6 months from packing</dd></div>
+          </dl>
+          <button type="button" class="btn" id="sp-add" aria-pressed="false">Add to my order list</button>
+        </article>
+        <p class="list" id="list-line">Your order list is empty. Add a flavour to start it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="all" id="all">
+  <div class="wrap">
+    <div class="head">
+      <h2>All eight at a glance</h2>
+      <p>A quick look for distributors planning a first order. Tap any flavour to open it in the flavour bar.</p>
+    </div>
+    <ul class="cans" id="cans">
+      <li><button type="button" data-id="cola" style="--c:#d7263d;--a:#ffd166;--l:#3b1608"><i class="mini"></i><b>Classic Cola</b><span>Dark, sweet, a little spice</span></button></li>
+      <li><button type="button" data-id="nimbu" style="--c:#5fb83a;--a:#f4ff9a;--l:#e9f7b0"><i class="mini"></i><b>Nimbu Lemon-Lime</b><span>Sharp, clean and cool</span></button></li>
+      <li><button type="button" data-id="orange" style="--c:#ff6b00;--a:#fff0a8;--l:#ff8a1f"><i class="mini"></i><b>Orange Burst</b><span>Sweet and tangy</span></button></li>
+      <li><button type="button" data-id="jeera" style="--c:#7a4bb0;--a:#ffcf56;--l:#a87b3d"><i class="mini"></i><b>Masala Jeera Soda</b><span>Jeera, black salt, masala</span></button></li>
+      <li><button type="button" data-id="kalakhatta" style="--c:#8e2a8c;--a:#ff5ca8;--l:#4a0f3d"><i class="mini"></i><b>Kala Khatta</b><span>Sweet and sour, gola style</span></button></li>
+      <li><button type="button" data-id="mango" style="--c:#f5a400;--a:#2bb673;--l:#ffc21a"><i class="mini"></i><b>Mango Fizz</b><span>Ripe mango taste</span></button></li>
+      <li><button type="button" data-id="lychee" style="--c:#ff5c93;--a:#ffffff;--l:#fde7ef"><i class="mini"></i><b>Lychee Pop</b><span>Light and floral</span></button></li>
+      <li><button type="button" data-id="soda" style="--c:#1f9be0;--a:#ffffff;--l:#e8f6ff"><i class="mini"></i><b>Club Soda</b><span>Plain fizz for mixing</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="packs" id="packs">
+  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 80 720 40 S 1200 0 1440 40 V0 H0Z"/></svg>
+  <div class="wrap">
+    <div class="head">
+      <h2>Five pack sizes for every kind of shop</h2>
+      <p>From a single can in a paan shop cooler to 2 litre bottles for family shopping. Drag any pack to turn it.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="v" data-view="pcan" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="100" rx="46" ry="8" fill="rgba(0,0,0,.12)"/><rect x="20" y="40" width="24" height="56" rx="5" fill="#d7263d"/><rect x="48" y="36" width="24" height="60" rx="5" fill="#ff6b00"/><rect x="76" y="40" width="24" height="56" rx="5" fill="#5fb83a"/></svg></div>
+        <h3>250 ml can</h3>
+        <p>Chills fast and stacks neatly. Best for coolers, canteens and travel.</p>
+        <div class="meta"><span>Case of 24</span><b>Sample MRP ₹40</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="pglass" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="104" rx="48" ry="8" fill="rgba(0,0,0,.12)"/><rect x="18" y="66" width="84" height="34" rx="4" fill="#e0372d"/><g fill="#3f8f5a"><rect x="28" y="24" width="12" height="46" rx="5"/><rect x="54" y="20" width="12" height="50" rx="5"/><rect x="80" y="24" width="12" height="46" rx="5"/></g></svg></div>
+        <h3>300 ml glass, returnable</h3>
+        <p>The classic bottle in a crate. Shops return the empties and pay only for the drink.</p>
+        <div class="meta"><span>Crate of 24</span><b>Sample MRP ₹20</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="ppet" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="104" rx="46" ry="8" fill="rgba(0,0,0,.12)"/><path d="M50 30 L50 20 L70 20 L70 30 Q80 36 80 50 L80 100 L40 100 L40 50 Q40 36 50 30Z" fill="#ff8a1f"/><rect x="40" y="60" width="40" height="22" fill="#ff6b00"/></svg></div>
+        <h3>600 ml PET</h3>
+        <p>The everyday grab-and-go bottle with a screw cap, for one person or two.</p>
+        <div class="meta"><span>Case of 24</span><b>Sample MRP ₹40</b></div>
+      </article>
+      <article class="card">
+        <div class="v" data-view="pbig" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="106" rx="50" ry="8" fill="rgba(0,0,0,.12)"/><path d="M30 40 L30 30 L44 30 L44 40 Q52 46 52 58 L52 102 L22 102 L22 58 Q22 46 30 40Z" fill="#ffc21a"/><path d="M72 26 L72 14 L88 14 L88 26 Q100 34 100 50 L100 102 L60 102 L60 50 Q60 34 72 26Z" fill="#3b1608"/></svg></div>
+        <h3>1.25 L and 2 L PET</h3>
+        <p>Family packs for home, parties and weddings. Sold in shrink-wrapped cases.</p>
+        <div class="meta"><span>12 or 9 a case</span><b>Sample MRP ₹70 / ₹95</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>From clean water to a sealed bottle</h2>
+      <p>Every drink goes through the same four steps on one line, with a sample from every batch kept for checking.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="v" data-view="purify" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="34" y="20" width="40" height="80" rx="16" fill="#19c2c9"/><rect x="80" y="50" width="10" height="50" rx="4" fill="#cfd6dd"/><circle cx="54" cy="60" r="6" fill="#fff"/></svg></div>
+        <span class="n">1</span>
+        <h3>Purify</h3>
+        <p>Water is filtered, treated and tested before it touches any syrup.</p>
+      </li>
+      <li>
+        <div class="v" data-view="mix" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="26" y="34" width="68" height="66" rx="10" fill="#cfd6dd"/><rect x="30" y="60" width="60" height="36" fill="#ff8a1f"/><rect x="57" y="14" width="6" height="64" fill="#8a96a3"/></svg></div>
+        <span class="n">2</span>
+        <h3>Mix</h3>
+        <p>Sugar syrup and flavour are blended in steel tanks to the same recipe every time.</p>
+      </li>
+      <li>
+        <div class="v" data-view="fizz" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="22" y="26" width="26" height="78" rx="12" fill="#3d4a57"/><rect x="62" y="40" width="38" height="62" rx="12" fill="rgba(25,194,201,.45)" stroke="#19c2c9" stroke-width="3"/><g fill="#fff"><circle cx="76" cy="80" r="4"/><circle cx="86" cy="64" r="3"/><circle cx="78" cy="54" r="2"/></g></svg></div>
+        <span class="n">3</span>
+        <h3>Fizz</h3>
+        <p>Chilled drink meets food-grade carbon dioxide. That is where the bubbles come from.</p>
+      </li>
+      <li>
+        <div class="v" data-view="fill" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="8" y="86" width="104" height="12" rx="6" fill="#3d4a57"/><g fill="#ff5a36"><rect x="16" y="56" width="16" height="30" rx="5"/><rect x="52" y="56" width="16" height="30" rx="5"/><rect x="88" y="56" width="16" height="30" rx="5"/></g><rect x="50" y="20" width="20" height="26" fill="#cfd6dd"/></svg></div>
+        <span class="n">4</span>
+        <h3>Fill and seal</h3>
+        <p>Bottles and cans are filled, capped, coded with the batch and date, and packed.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="trade" id="trade">
+  <svg class="wave top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 200 80 420 0 720 36 S 1240 80 1440 30 V0 H0Z"/></svg>
+  <div class="wrap trade-in">
+    <div class="v cooler" data-view="cooler" aria-hidden="true">
+      <svg viewBox="0 0 200 260"><rect x="40" y="10" width="120" height="240" rx="12" fill="#e0372d"/><rect x="40" y="10" width="120" height="34" rx="10" fill="#ffc21a"/><rect x="52" y="54" width="96" height="180" rx="6" fill="#bfeff2"/><g fill="#d7263d"><rect x="60" y="66" width="14" height="28" rx="3"/><rect x="80" y="66" width="14" height="28" rx="3"/></g><g fill="#5fb83a"><rect x="100" y="66" width="14" height="28" rx="3"/><rect x="120" y="66" width="14" height="28" rx="3"/></g><g fill="#ff6b00"><rect x="60" y="120" width="14" height="28" rx="3"/><rect x="80" y="120" width="14" height="28" rx="3"/><rect x="100" y="120" width="14" height="28" rx="3"/></g></svg>
+    </div>
+    <div>
+      <h2>Built for shops and distributors</h2>
+      <p class="sub">Tell us where you sell and we will plan your first order with you. These are sample terms for this concept site.</p>
+      <div class="who">
+        <article>
+          <h3>For shops</h3>
+          <ul>
+            <li>A branded cooler on loan once you stock 4 flavours or more</li>
+            <li>Weekly delivery from your area distributor</li>
+            <li>Posters, price strips and shelf talkers, free</li>
+          </ul>
+        </article>
+        <article>
+          <h3>For distributors</h3>
+          <ul>
+            <li>Your own area, with the outlet list we already have</li>
+            <li>Van branding and launch offers for your first month</li>
+            <li>Fresh stock from the plant every week</li>
+          </ul>
+        </article>
+        <article>
+          <h3>For hotels and events</h3>
+          <ul>
+            <li>Glass crates, 2 L packs and club soda for counters</li>
+            <li>Bulk orders for weddings and functions</li>
+            <li>Cooler and ice box hire on request</li>
+          </ul>
+        </article>
+      </div>
+      <ol class="path" aria-label="How to become a distributor">
+        <li><b>Send your enquiry</b><span>Pick your flavours and tell us your area.</span></li>
+        <li><b>We visit you</b><span>Our sales team checks the area and your godown.</span></li>
+        <li><b>First stock arrives</b><span>With coolers, posters and a launch offer.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Stock Bulbula or become a distributor</h2>
+      <p>Send one enquiry and our sales team calls you back within a working day.</p>
+      <ul class="reach">
+        <li><span>Sales</span><b>+91 00000 00000</b></li>
+        <li><span>Email</span><b>sales@bulbula.example</b></li>
+        <li><span>Plant</span><b>Plot 00, Industrial Area, Your City</b></li>
+        <li><span>Hours</span><b>Monday to Saturday, 9 AM to 6 PM</b></li>
+      </ul>
+    </div>
+    <form class="form" id="enquiry" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">Phone or email</label>
+      <input id="f-phone" name="contact" autocomplete="tel" required>
+      <div class="two">
+        <div>
+          <label for="f-type">I am a</label>
+          <select id="f-type" name="type">
+            <option>Shop or kirana store</option>
+            <option>Distributor</option>
+            <option>Super stockist</option>
+            <option>Hotel, restaurant or caterer</option>
+            <option>Event planner</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-city">Town or area</label>
+          <input id="f-city" name="city" autocomplete="address-level2">
+        </div>
+      </div>
+      <fieldset class="flv">
+        <legend>Flavours I want</legend>
+        <div class="flv-in" id="f-flavours">
+          <label><input type="checkbox" name="flavours" value="cola"> Cola</label>
+          <label><input type="checkbox" name="flavours" value="nimbu"> Nimbu</label>
+          <label><input type="checkbox" name="flavours" value="orange"> Orange</label>
+          <label><input type="checkbox" name="flavours" value="jeera"> Jeera</label>
+          <label><input type="checkbox" name="flavours" value="kalakhatta"> Kala Khatta</label>
+          <label><input type="checkbox" name="flavours" value="mango"> Mango</label>
+          <label><input type="checkbox" name="flavours" value="lychee"> Lychee</label>
+          <label><input type="checkbox" name="flavours" value="soda"> Club Soda</label>
+        </div>
+      </fieldset>
+      <label for="f-qty">Cases a month (optional)</label>
+      <input id="f-qty" name="qty" inputmode="numeric" placeholder="For example, 50">
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="3" required></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Bulbula Fizz</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The brand name, flavours, figures, prices, terms and contact details are placeholders. Every bottle, can, glass and machine is drawn in 3D in the browser, with no photos.</p>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
