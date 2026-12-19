@@ -2,8 +2,25 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-18T11:02:09.174Z",
+ "fetchedAt": "2026-12-19T03:07:45.354Z",
  "items": [
+  {
+   "id": 341731,
+   "date": "2026-12-19",
+   "title": "Total pilgrims who had darshan on 18.12.2026: 73,935",
+   "summary": "Tonsures: 22,220 · Hundi kanukalu : 4.79CR · Laddu sale..4.65Lac · Annaprasadam…2.37Lac · Ashwini hospital …3,142 · Present Situation on 19-12-2026: · Waiting Compartments..13 · Approx. Darshan Time for Sarvadarshanam…",
+   "lines": [
+    "Tonsures: 22,220",
+    "Hundi kanukalu : 4.79CR",
+    "Laddu sale..4.65Lac",
+    "Annaprasadam…2.37Lac",
+    "Ashwini hospital …3,142",
+    "Present Situation on 19-12-2026:",
+    "Waiting Compartments..13",
+    "Approx. Darshan Time for Sarvadarshanam (with out SSD Tokens)…4 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-18-12-2026-73935/"
+  },
   {
    "id": 341672,
    "date": "2026-12-18",
@@ -122,23 +139,6 @@
     "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…18 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-11-12-2026-67052/"
-  },
-  {
-   "id": 340788,
-   "date": "2026-12-11",
-   "title": "Total pilgrims who had darshan on 10.12.2026: 65,320",
-   "summary": "Tonsures: 28,651 · Hundi kanukalu: 4.99CR · Laddu sale..4.47 Lac · Annaprasadam…2.29Lac · Ashwini hospital …3,112 · Present Situation on 11-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx. Darshan…",
-   "lines": [
-    "Tonsures: 28,651",
-    "Hundi kanukalu: 4.99CR",
-    "Laddu sale..4.47 Lac",
-    "Annaprasadam…2.29Lac",
-    "Ashwini hospital …3,112",
-    "Present Situation on 11-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan Time for Sarvadarshanam (with out SSD Tokens)…18 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-10-12-2026-65320/"
   }
  ]
 }
