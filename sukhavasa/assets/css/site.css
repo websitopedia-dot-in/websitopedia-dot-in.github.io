@@ -186,6 +186,21 @@ section { padding: 90px 0; }
 .pk-hot .pk-price b { color: #fff; font-size: 24px; }
 .pk-hot .btn { background: #fff; color: var(--terra-lo); box-shadow: none; }
 
+/* Trips to Tirumala: two photos */
+.explore { background: linear-gradient(180deg, var(--sand), #efe3d0); }
+.explore-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.explore-copy > p:not(.eyebrow):not(.note) { color: var(--muted); }
+.explore-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.explore-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--muted); }
+.explore-list b { color: var(--ink); margin-right: 6px; }
+.photos { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: end; }
+.ph { margin: 0; background: var(--paper); padding: 10px 10px 12px; border-radius: var(--r); box-shadow: 0 18px 44px rgba(31, 36, 48, .14); }
+.ph img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+.ph-a { transform: rotate(-1.5deg); }
+.ph-b { transform: translateY(-34px) rotate(1.5deg); }
+.ph-b img { aspect-ratio: 9 / 16; }
+.ph figcaption { font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 10px 4px 0; }
+
 /* Location */
 .loc-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .dist { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -229,7 +244,7 @@ section { padding: 90px 0; }
   .nav.open #menu { display: flex; }
   #menu > a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   #menu > a.btn { margin-top: 14px; }
-  .hero-in, .room-grid, .dining-in, .hall-grid, .loc-in, .book-in { grid-template-columns: 1fr; }
+  .hero-in, .room-grid, .dining-in, .hall-grid, .loc-in, .book-in, .explore-in { grid-template-columns: 1fr; }
   .hero-art { height: 420px; order: -1; }
   .bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar .btn { grid-column: 1 / -1; }
@@ -253,6 +268,9 @@ section { padding: 90px 0; }
   .am-grid { grid-template-columns: 1fr; }
   .layouts { grid-template-columns: 1fr 1fr; }
   .row, .dist, .facts { grid-template-columns: 1fr; }
+  .photos { gap: 12px; }
+  .ph { padding: 6px 6px 8px; }
+  .ph-b { transform: translateY(-16px) rotate(1.5deg); }
   .form { padding: 22px 18px; }
   .dining, .book, .foot { margin: 0; border-radius: 0; }
   .dining { border-radius: 28px; }
