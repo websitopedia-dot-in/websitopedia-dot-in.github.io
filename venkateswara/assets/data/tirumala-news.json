@@ -2,8 +2,24 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-19T03:07:45.354Z",
+ "fetchedAt": "2026-12-20T03:06:28.574Z",
  "items": [
+  {
+   "id": 341793,
+   "date": "2026-12-20",
+   "title": "Total pilgrims who had darshan on 19.12.2026: 72,652",
+   "summary": "Tonsures : 24,875 · Hundi kanukalu : 4.88CR · Annaprasadam…1.88Lac · Ashwini hospital …2,942 · Present Situation on 20-12-2026: · Waiting compartments.Out side line at ATGH · Approx. Darsan Time…8 -10 H.",
+   "lines": [
+    "Tonsures : 24,875",
+    "Hundi kanukalu : 4.88CR",
+    "Annaprasadam…1.88Lac",
+    "Ashwini hospital …2,942",
+    "Present Situation on 20-12-2026:",
+    "Waiting compartments.Out side line at ATGH",
+    "Approx. Darsan Time…8 -10 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-19-12-2026-72652/"
+  },
   {
    "id": 341731,
    "date": "2026-12-19",
@@ -122,23 +138,6 @@
     "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…18-20 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-12-12-2026-82868/"
-  },
-  {
-   "id": 341021,
-   "date": "2026-12-12",
-   "title": "Total pilgrims who had darshan on 11.12.2026: 67,052",
-   "summary": "Tonsures: 33,234 · Hundi kanukalu: 4.58 Cr · Laddu sale..4.34Lac · Annaprasadam…2.75Lac · Ashwini Hospital…3,295 · Present Situation on 12-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx. Darshan…",
-   "lines": [
-    "Tonsures: 33,234",
-    "Hundi kanukalu: 4.58 Cr",
-    "Laddu sale..4.34Lac",
-    "Annaprasadam…2.75Lac",
-    "Ashwini Hospital…3,295",
-    "Present Situation on 12-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…18 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-11-12-2026-67052/"
   }
  ]
 }
