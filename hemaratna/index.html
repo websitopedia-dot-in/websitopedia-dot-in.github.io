@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemaratna Gold &amp; Diamonds · Fine jewellery in gold and diamonds</title>
+<meta name="description" content="A concept site for a gold and diamond jeweller: bridal and everyday jewellery, certified diamonds, today's gold rate with a price estimator, a gold savings plan and store visits, shown in interactive 3D.">
+<meta name="theme-color" content="#0b1411">
+<meta property="og:title" content="Hemaratna Gold &amp; Diamonds">
+<meta property="og:description" content="Jewellery that becomes family history. Turn a solitaire in your hand, learn the 4 Cs, check the gold rate and book a store visit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/hemaratna/">
+<link rel="canonical" href="https://websitopedia.in/hemaratna/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Urbanist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Hemaratna Gold and Diamonds, home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" fill="none" stroke="#d8b26a" stroke-width="1.6"/>
+        <path d="M14 20 L19 13 H29 L34 20 L24 36 Z" fill="none" stroke="#f3d79a" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14 20 H34 M19 13 L22 20 L24 36 M29 13 L26 20 L24 36 M22 20 L24 13 L26 20" fill="none" stroke="#f3d79a" stroke-width="1.1" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-txt">Hemaratna<small>gold &amp; diamonds</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#diamonds">Diamonds</a>
+      <a href="#rate">Gold rate</a>
+      <a href="#craft">Our craft</a>
+      <a href="#savings">Savings plan</a>
+      <a class="btn sm" href="#visit">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span lang="sa">हेमरत्न</span> · gold and gems</p>
+      <h1>Jewellery that becomes <em>family history.</em></h1>
+      <p class="lead">Hemaratna makes bridal and everyday jewellery in hallmarked gold and certified diamonds. Choose in our store, or on a video call from home.</p>
+      <div class="cta">
+        <a class="btn" href="#collections">See the collections</a>
+        <a class="btn ghost" href="#visit">Book a store visit</a>
+      </div>
+      <div class="metals" role="group" aria-label="Try the ring in another metal">
+        <span class="metals-lbl">Try it in</span>
+        <button type="button" data-metal="yellow" aria-pressed="true"><i class="sw sw-yellow"></i>Yellow gold</button>
+        <button type="button" data-metal="rose" aria-pressed="false"><i class="sw sw-rose"></i>Rose gold</button>
+        <button type="button" data-metal="white" aria-pressed="false"><i class="sw sw-white"></i>White gold</button>
+        <button type="button" data-metal="platinum" aria-pressed="false"><i class="sw sw-plat"></i>Platinum</button>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-metal="yellow" aria-hidden="true">
+      <svg viewBox="0 0 240 240"><ellipse cx="120" cy="214" rx="78" ry="12" fill="#1d2a25"/><ellipse cx="120" cy="140" rx="62" ry="66" fill="none" stroke="#e7bf6a" stroke-width="12"/><path d="M98 66 L106 52 H134 L142 66 L120 98 Z" fill="#eef4f8" stroke="#9fb3c2" stroke-width="2"/></svg>
+    </div>
+  </div>
+  <ul class="wrap trust" aria-label="Our promises">
+    <li><b>BIS hallmarked</b> gold with a HUID number on every piece</li>
+    <li><b>Certified</b> diamonds with a lab report</li>
+    <li><b>Lifetime</b> exchange on our jewellery</li>
+  </ul>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>Bridal sets</span><span>Temple jewellery</span><span>Solitaires</span><span>Polki</span><span>Jhumkas</span><span>Bangles</span><span>Mangalsutras</span><span>Gold coins</span><span>Men's rings</span>
+    <span>Bridal sets</span><span>Temple jewellery</span><span>Solitaires</span><span>Polki</span><span>Jhumkas</span><span>Bangles</span><span>Mangalsutras</span><span>Gold coins</span><span>Men's rings</span>
+  </div>
+</div>
+
+<section class="collections" id="collections">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow dark">Collections</p>
+      <h2>Made for the moments you keep.</h2>
+      <p>Drag any piece to turn it in the light. Every design can be made in 18K or 22K gold, and resized or personalised in our workshop.</p>
+    </div>
+    <div class="col-grid">
+      <article class="piece">
+        <div class="v piece-art" data-view="jhumka" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="58" cy="34" r="10" fill="#e7bf6a"/><circle cx="102" cy="34" r="10" fill="#e7bf6a"/><path d="M36 100 Q58 46 80 100Z M80 100 Q102 46 124 100Z" fill="#e7bf6a"/></svg></div>
+        <div class="piece-txt">
+          <h3>Jhumkas</h3>
+          <p>Bell earrings with pearl drops and ruby flowers, in 22K gold.</p>
+          <p class="from">From ₹48,000 <small>(sample)</small></p>
+        </div>
+      </article>
+      <article class="piece">
+        <div class="v piece-art" data-view="bangles" aria-hidden="true"><svg viewBox="0 0 160 160"><ellipse cx="80" cy="70" rx="50" ry="22" fill="none" stroke="#e7bf6a" stroke-width="10"/><ellipse cx="80" cy="98" rx="50" ry="22" fill="none" stroke="#e7bf6a" stroke-width="10"/></svg></div>
+        <div class="piece-txt">
+          <h3>Kada bangles</h3>
+          <p>Broad bangles set with rubies, sold as a pair or a set of four.</p>
+          <p class="from">From ₹1,20,000 <small>(sample)</small></p>
+        </div>
+      </article>
+      <article class="piece">
+        <div class="v piece-art" data-view="pendant" aria-hidden="true"><svg viewBox="0 0 160 160"><path d="M40 10 Q80 80 120 10" fill="none" stroke="#e7bf6a" stroke-width="3"/><circle cx="80" cy="96" r="24" fill="#dfe9ef" stroke="#e7bf6a" stroke-width="5"/></svg></div>
+        <div class="piece-txt">
+          <h3>Halo pendants</h3>
+          <p>A centre diamond ringed with small diamonds, on a fine gold chain.</p>
+          <p class="from">From ₹62,000 <small>(sample)</small></p>
+        </div>
+      </article>
+      <article class="piece">
+        <div class="v piece-art" data-view="studs" aria-hidden="true"><svg viewBox="0 0 160 160"><path d="M44 64 L54 50 H74 L84 64 L64 92Z M84 64 L94 50 H114 L124 64 L104 92Z" fill="#dfe9ef" stroke="#9fb3c2" stroke-width="2"/></svg></div>
+        <div class="piece-txt">
+          <h3>Diamond studs</h3>
+          <p>Classic four-prong studs for every day, from a quarter carat each.</p>
+          <p class="from">From ₹38,000 <small>(sample)</small></p>
+        </div>
+      </article>
+      <article class="piece">
+        <div class="v piece-art" data-view="mangalsutra" aria-hidden="true"><svg viewBox="0 0 160 160"><path d="M30 14 Q80 120 130 14" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-dasharray="2 4"/><circle cx="68" cy="108" r="13" fill="#e7bf6a"/><circle cx="92" cy="108" r="13" fill="#e7bf6a"/></svg></div>
+        <div class="piece-txt">
+          <h3>Mangalsutras</h3>
+          <p>Black bead chains with gold vati or diamond pendants.</p>
+          <p class="from">From ₹54,000 <small>(sample)</small></p>
+        </div>
+      </article>
+      <article class="piece">
+        <div class="v piece-art" data-view="coin" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="50" fill="#e7bf6a"/><circle cx="80" cy="80" r="40" fill="none" stroke="#b88a3a" stroke-width="3"/></svg></div>
+        <div class="piece-txt">
+          <h3>Gold coins</h3>
+          <p>24K, 999.9 fine gold coins from 1 g to 50 g, for gifts and festivals.</p>
+          <p class="from">At today's rate</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="diamonds" id="diamonds">
+  <div class="wrap dia-in">
+    <div class="v dia-art" data-view="diamond" data-carat="1" data-color="0" data-clarity="0" data-cut="0" aria-hidden="true">
+      <svg viewBox="0 0 220 220"><path d="M50 90 L80 50 H140 L170 90 L110 180 Z" fill="#dfe9ef" stroke="#9fb3c2" stroke-width="2"/></svg>
+    </div>
+    <div class="dia-copy">
+      <p class="eyebrow">Choose your diamond</p>
+      <h2>The 4 Cs, in your own hands.</h2>
+      <p class="muted">Every diamond is graded on four things. Change them and watch the stone change. Our staff will show you the real stone and its lab report in the store.</p>
+      <div class="cs">
+        <div class="c-row" role="group" aria-label="Carat">
+          <span class="c-lbl">Carat</span>
+          <button type="button" data-c="carat" data-v="0.5" aria-pressed="false">0.5</button>
+          <button type="button" data-c="carat" data-v="1" aria-pressed="true">1.0</button>
+          <button type="button" data-c="carat" data-v="1.5" aria-pressed="false">1.5</button>
+          <button type="button" data-c="carat" data-v="2" aria-pressed="false">2.0</button>
+        </div>
+        <div class="c-row" role="group" aria-label="Colour">
+          <span class="c-lbl">Colour</span>
+          <button type="button" data-c="color" data-v="0" aria-pressed="true">D to F</button>
+          <button type="button" data-c="color" data-v="1" aria-pressed="false">G to J</button>
+          <button type="button" data-c="color" data-v="2" aria-pressed="false">K to M</button>
+        </div>
+        <div class="c-row" role="group" aria-label="Clarity">
+          <span class="c-lbl">Clarity</span>
+          <button type="button" data-c="clarity" data-v="0" aria-pressed="true">IF</button>
+          <button type="button" data-c="clarity" data-v="1" aria-pressed="false">VVS</button>
+          <button type="button" data-c="clarity" data-v="2" aria-pressed="false">VS</button>
+          <button type="button" data-c="clarity" data-v="3" aria-pressed="false">SI</button>
+        </div>
+        <div class="c-row" role="group" aria-label="Cut">
+          <span class="c-lbl">Cut</span>
+          <button type="button" data-c="cut" data-v="0" aria-pressed="true">Excellent</button>
+          <button type="button" data-c="cut" data-v="1" aria-pressed="false">Very good</button>
+          <button type="button" data-c="cut" data-v="2" aria-pressed="false">Good</button>
+        </div>
+      </div>
+      <div class="c-card" aria-live="polite">
+        <p id="c-sum"><b>1.0 carat</b>, about 6.4 mm across</p>
+        <p id="c-text">Colourless (D to F): the rarest colour grade, icy white in any light. Internally flawless (IF): nothing inside, even under a 10x loupe. Excellent cut: light comes back up through the top as bright sparkle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rate" id="rate">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow dark">Gold rate</p>
+      <h2>Today's gold rate, and what your piece will cost.</h2>
+      <p>We put our rate up every morning and charge the same in the store and online. Use the estimator to plan before you visit.</p>
+    </div>
+    <div class="rate-in">
+      <div class="board">
+        <div class="v bars-art" data-view="bars" aria-hidden="true"><svg viewBox="0 0 220 140"><path d="M40 110 L56 80 H164 L180 110Z" fill="#e7bf6a"/><path d="M60 80 L74 54 H146 L160 80Z" fill="#f0cd84"/></svg></div>
+        <table class="rates">
+          <caption>Rate for 1 gram <span>(sample rates, not today's price)</span></caption>
+          <thead><tr><th scope="col">Purity</th><th scope="col">Used for</th><th scope="col">Per gram</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">24K <small>999</small></th><td>Coins and bars</td><td class="num" data-rate="24">₹13,450</td></tr>
+            <tr><th scope="row">22K <small>916</small></th><td>Gold jewellery</td><td class="num" data-rate="22">₹12,330</td></tr>
+            <tr><th scope="row">18K <small>750</small></th><td>Diamond jewellery</td><td class="num" data-rate="18">₹10,090</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Updated daily at 10 am. 22K and 18K rates follow the gold content of each purity.</p>
+      </div>
+      <form class="est" id="est" aria-labelledby="est-h">
+        <h3 id="est-h">Price estimator</h3>
+        <div class="row">
+          <div>
+            <label for="e-wt">Gold weight (grams)</label>
+            <input id="e-wt" name="wt" type="number" min="0.1" max="500" step="0.1" value="10" inputmode="decimal">
+          </div>
+          <div>
+            <label for="e-k">Purity</label>
+            <select id="e-k" name="k">
+              <option value="22" selected>22K gold jewellery</option>
+              <option value="18">18K gold jewellery</option>
+              <option value="24">24K coin or bar</option>
+            </select>
+          </div>
+        </div>
+        <label for="e-mk">Making charges: <output id="e-mk-out" for="e-mk">12%</output></label>
+        <input id="e-mk" name="mk" type="range" min="0" max="25" step="1" value="12">
+        <dl class="bill">
+          <div><dt>Gold value</dt><dd id="b-gold">₹1,23,300</dd></div>
+          <div><dt>Making charges</dt><dd id="b-mk">₹14,796</dd></div>
+          <div><dt>GST at 3%</dt><dd id="b-gst">₹4,143</dd></div>
+          <div class="tot"><dt>Estimated price</dt><dd id="b-tot">₹1,42,239</dd></div>
+        </dl>
+        <p class="note">An estimate on the sample rate above. Stones, if any, are priced on their own certificate.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap craft-in">
+    <div class="craft-copy">
+      <p class="eyebrow">Our craft</p>
+      <h2>From a sketch to a ring on your finger.</h2>
+      <p class="muted">Every ring passes through our karigars' hands in four steps. Tap a step to see it.</p>
+      <ol class="steps" id="steps" role="list">
+        <li><button type="button" data-step="0" aria-pressed="true"><i>01</i><b>Design</b></button></li>
+        <li><button type="button" data-step="1" aria-pressed="false"><i>02</i><b>Cast</b></button></li>
+        <li><button type="button" data-step="2" aria-pressed="false"><i>03</i><b>Set</b></button></li>
+        <li><button type="button" data-step="3" aria-pressed="false"><i>04</i><b>Polish</b></button></li>
+      </ol>
+      <div class="step-card" aria-live="polite">
+        <h3 id="step-title">Design</h3>
+        <p id="step-text">We sketch the ring with you, then model it on the computer so you can see it from every side before any gold is used.</p>
+      </div>
+    </div>
+    <div class="v craft-art" data-view="craft" data-step="0" aria-hidden="true">
+      <svg viewBox="0 0 220 220"><ellipse cx="110" cy="130" rx="56" ry="60" fill="none" stroke="#7fd6c8" stroke-width="3" stroke-dasharray="6 5"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="promise" id="promise">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow dark">Our promise</p>
+      <h2>Buy once, and we look after it for life.</h2>
+    </div>
+    <ul class="pr-grid">
+      <li><b>Old gold exchange</b><span>Bring old jewellery of any shop. We test it in front of you with an XRF machine and pay the full gold value.</span></li>
+      <li><b>Lifetime buyback</b><span>Sell our jewellery back to us at any time, at the day's rate.</span></li>
+      <li><b>Free cleaning</b><span>Bring your Hemaratna pieces in once a year for a free clean and check of the stones.</span></li>
+      <li><b>Made to order</b><span>Bring a photo or an old family piece, and our karigars will make it new in two to four weeks.</span></li>
+      <li><b>Shop on video call</b><span>See pieces live with our staff from home, then pay and get it delivered insured.</span></li>
+      <li><b>Clear bills</b><span>Weight, purity, HUID, making charges and stone prices are each shown on the bill.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="savings" id="savings">
+  <div class="wrap sav-in">
+    <div class="sav-copy">
+      <p class="eyebrow dark">Swarna Sanchay savings plan</p>
+      <h2>Save every month for the wedding season.</h2>
+      <p>Pay a fixed amount for 11 months. In the 12th month we add one month's amount from our side, and you buy jewellery with the full total.</p>
+      <ul class="ticks">
+        <li>Start from ₹2,000 a month</li>
+        <li>Pay in the store, by UPI or by auto debit</li>
+        <li>Buy any jewellery when the plan ends</li>
+      </ul>
+      <p class="note">Sample plan. The live site would carry the plan's full terms.</p>
+    </div>
+    <div class="sav-calc">
+      <label for="s-amt">I can save each month: <output id="s-out" for="s-amt">₹5,000</output></label>
+      <input id="s-amt" type="range" min="2000" max="50000" step="1000" value="5000">
+      <div class="sav-bars" aria-hidden="true" id="s-bars"></div>
+      <dl class="sav-sum">
+        <div><dt>You pay in 11 months</dt><dd id="s-paid">₹55,000</dd></div>
+        <div><dt>We add</dt><dd id="s-bonus">₹5,000</dd></div>
+        <div class="tot"><dt>You can buy jewellery worth</dt><dd id="s-tot">₹60,000</dd></div>
+      </dl>
+      <a class="btn" href="#visit">Start a plan</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div class="visit-copy">
+      <p class="eyebrow">Book a visit</p>
+      <h2>Come and see it in the light.</h2>
+      <p class="muted">Book a time and we will keep the pieces you like ready, with a private seating for bridal shopping. Or ask for a video call.</p>
+      <dl class="info">
+        <div><dt>Showroom</dt><dd>Hemaratna, Main Bazaar Road, your city (sample address)</dd></div>
+        <div><dt>Phone</dt><dd>+91 00000 00000</dd></div>
+        <div><dt>Email</dt><dd>hello@hemaratna.example</dd></div>
+        <div><dt>Hours</dt><dd>Every day, 10:30 am to 8:30 pm</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="f-phone">Mobile number</label>
+          <input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="f-int">I am looking for</label>
+          <select id="f-int" name="interest">
+            <option>Bridal jewellery</option>
+            <option>Diamond jewellery</option>
+            <option>Everyday gold</option>
+            <option>Gold coins</option>
+            <option>Old gold exchange</option>
+            <option>Savings plan</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-date">Preferred date</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" name="video"> I would like a video call instead</label>
+      <label for="f-msg">Anything we should keep ready?</label>
+      <textarea id="f-msg" name="message" rows="3" placeholder="For example: a 22K bridal set around 80 grams, or a 1 carat solitaire ring"></textarea>
+      <button class="btn" type="submit">Book my visit</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Hemaratna Gold &amp; Diamonds</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The company name, rates, prices, plan and contact details are placeholders. The ring, diamonds, jewellery and gold bars are drawn in 3D in the browser, with no photos.</p>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
