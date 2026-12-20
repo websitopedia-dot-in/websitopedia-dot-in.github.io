@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arogika Multispeciality Clinic · Doctors, lab, X-ray and pharmacy under one roof</title>
+<meta name="description" content="A concept site for a multispeciality clinic: 11 departments, consultants by appointment, lab, digital X-ray, ECG and pharmacy, with online booking and token numbers, shown in interactive 3D.">
+<meta name="theme-color" content="#0e8a7e">
+<meta property="og:title" content="Arogika Multispeciality Clinic">
+<meta property="og:description" content="Walk through a visit, explore 11 departments in 3D and book an appointment with a token number.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/arogika/">
+<link rel="canonical" href="https://websitopedia.in/arogika/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<div class="topline">
+  <div class="wrap topline-in">
+    <span class="hide-sm"><b>Open today</b> 9 AM to 9 PM</span>
+    <span>Appointments <b>+91 00000 00000</b></span>
+    <span class="hide-sm">Reports on WhatsApp and email</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Arogika Multispeciality Clinic, home">
+      <img class="logo-mark" src="favicon.svg" width="44" height="44" alt="">
+      <span class="logo-txt">Arogika<small>multispeciality clinic</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#specialities">Specialities</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#facilities">Lab &amp; X-ray</a>
+      <a href="#checkups">Health check-ups</a>
+      <a href="#contact">Contact</a>
+      <a class="btn sm" href="#book">Book appointment</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Your neighbourhood clinic</p>
+      <h1>Good doctors, close to home. <em>Less waiting.</em></h1>
+      <p class="lead">Arogika brings 11 departments, a lab, digital X-ray and a pharmacy under one roof. Book a time online, get a token and see your doctor when you arrive.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book an appointment</a>
+        <a class="btn ghost" href="#specialities">See departments</a>
+      </div>
+      <div class="visit">
+        <p class="visit-lbl">Your visit in 5 steps</p>
+        <ol class="steps" role="group" aria-label="Steps of a clinic visit">
+          <li><button type="button" data-step="0" aria-pressed="true"><i>1</i>Book</button></li>
+          <li><button type="button" data-step="1" aria-pressed="false"><i>2</i>Check in</button></li>
+          <li><button type="button" data-step="2" aria-pressed="false"><i>3</i>Doctor</button></li>
+          <li><button type="button" data-step="3" aria-pressed="false"><i>4</i>Tests</button></li>
+          <li><button type="button" data-step="4" aria-pressed="false"><i>5</i>Medicines</button></li>
+        </ol>
+        <p class="step-text" id="step-text" aria-live="polite"><b>Book online or by phone.</b> Pick a department, a doctor and a time that suits you. We send your token number by SMS.</p>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-step="0" aria-hidden="true">
+      <svg viewBox="0 0 420 300"><path d="M30 190 L210 270 L390 190 L210 110 Z" fill="#dfe9e6"/><path d="M30 190 V172 L210 92 V110 Z" fill="#cfe8e2"/><path d="M210 110 V92 L390 172 V190 Z" fill="#f8fbfa"/><path d="M70 186 L210 248 L350 186 L210 124 Z" fill="#f6efe4"/><path d="M210 124 V248" stroke="#fff" stroke-width="4"/><path d="M70 186 H350" stroke="#fff" stroke-width="4"/><circle cx="160" cy="200" r="9" fill="#ff6b57"/><rect x="300" y="160" width="40" height="22" fill="#0e8a7e"/></svg>
+    </div>
+  </div>
+</section>
+
+<ul class="stats wrap" aria-label="The clinic in numbers (sample figures)">
+  <li><b>11</b>departments</li>
+  <li><b>8</b>consultants</li>
+  <li><b>1 hour</b>for most lab reports</li>
+  <li><b>7 days</b>a week, Sunday mornings too</li>
+</ul>
+
+<section class="specs" id="specialities">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Specialities</p>
+      <h2>One clinic, <em>11 departments.</em></h2>
+      <p>From a child's fever to a heart check-up, the right specialist is a few steps away. Pick a department to see what it helps with.</p>
+    </div>
+    <div class="chips" role="tablist" aria-label="Department">
+      <button type="button" role="tab" data-spec="cardio" aria-selected="true">Cardiology</button>
+      <button type="button" role="tab" data-spec="paeds" aria-selected="false">Paediatrics</button>
+      <button type="button" role="tab" data-spec="ent" aria-selected="false">ENT</button>
+      <button type="button" role="tab" data-spec="derma" aria-selected="false">Dermatology</button>
+      <button type="button" role="tab" data-spec="ortho" aria-selected="false">Orthopaedics</button>
+      <button type="button" role="tab" data-spec="gyn" aria-selected="false">Gynaecology &amp; obstetrics</button>
+      <button type="button" role="tab" data-spec="family" aria-selected="false">Family medicine &amp; diabetes</button>
+      <button type="button" role="tab" data-spec="surgery" aria-selected="false">General surgery</button>
+      <button type="button" role="tab" data-spec="lab" aria-selected="false">Laboratory</button>
+      <button type="button" role="tab" data-spec="psych" aria-selected="false">Psychiatry</button>
+      <button type="button" role="tab" data-spec="physio" aria-selected="false">Physiotherapy</button>
+    </div>
+    <div class="spec-grid">
+      <div class="v spec-art" data-view="spec" data-spec="cardio" aria-hidden="true">
+        <svg viewBox="0 0 300 260"><ellipse cx="150" cy="220" rx="120" ry="22" fill="#ffffff"/><path d="M150 200 C60 140 70 70 115 70 C135 70 145 85 150 95 C155 85 165 70 185 70 C230 70 240 140 150 200 Z" fill="#d7383f"/></svg>
+      </div>
+      <div class="spec-card" aria-live="polite">
+        <p class="spec-kicker" id="s-kicker">Heart care</p>
+        <h3 id="s-name">Cardiology</h3>
+        <p id="s-text">Check-ups and care for the heart and blood pressure, with ECG and echo tests in the same building.</p>
+        <p class="helps-lbl">Helps with</p>
+        <ul class="helps" id="s-helps"><li>Chest discomfort</li><li>High blood pressure</li><li>Breathlessness on walking</li><li>Heart check-ups</li></ul>
+        <div class="spec-doc"><span>Consultant</span><b id="s-doc">Cardiologist, Mon to Sat</b></div>
+        <a class="btn" href="#book" id="s-book" data-pick="cardio">Book in Cardiology</a>
+        <p class="note">Drag the model to turn it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doctors" id="doctors">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Our doctors</p>
+      <h2>Specialists who <em>take the time to listen.</em></h2>
+      <p>Each doctor gets their own profile with photo, qualifications, languages and timings. Here they are shown by role.</p>
+    </div>
+    <div class="doc-grid" id="doc-grid">
+      <article class="doc" style="--c:#ffe1dc"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#c68a64"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Consultant cardiologist</h3><p>MBBS, MD, DM (Cardiology)</p><p class="days">Mon to Sat · 10 AM to 1 PM</p><a class="btn ghost sm" href="#book" data-pick="cardio">Book</a></article>
+      <article class="doc" style="--c:#fff1cc"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#a8735a"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Paediatrician</h3><p>MBBS, MD (Paediatrics)</p><p class="days">Mon to Sun · 10 AM to 2 PM</p><a class="btn ghost sm" href="#book" data-pick="paeds">Book</a></article>
+      <article class="doc" style="--c:#dcefff"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#d39a74"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>ENT surgeon</h3><p>MBBS, MS (ENT)</p><p class="days">Mon, Wed, Fri · 5 to 8 PM</p><a class="btn ghost sm" href="#book" data-pick="ent">Book</a></article>
+      <article class="doc" style="--c:#efe9ff"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#b98060"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Dermatologist</h3><p>MBBS, MD (Dermatology)</p><p class="days">Tue, Thu, Sat · 5 to 8 PM</p><a class="btn ghost sm" href="#book" data-pick="derma">Book</a></article>
+      <article class="doc" style="--c:#dff3ea"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#c68a64"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Orthopaedic surgeon</h3><p>MBBS, MS (Orthopaedics)</p><p class="days">Mon to Sat · 6 to 9 PM</p><a class="btn ghost sm" href="#book" data-pick="ortho">Book</a></article>
+      <article class="doc" style="--c:#ffe1dc"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#a8735a"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Gynaecologist &amp; obstetrician</h3><p>MBBS, MS (OBG)</p><p class="days">Mon to Sat · 11 AM to 2 PM</p><a class="btn ghost sm" href="#book" data-pick="gyn">Book</a></article>
+      <article class="doc" style="--c:#fff1cc"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#d39a74"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>Family physician &amp; diabetologist</h3><p>MBBS, MD (General Medicine)</p><p class="days">Mon to Sun · 9 AM to 9 PM</p><a class="btn ghost sm" href="#book" data-pick="family">Book</a></article>
+      <article class="doc" style="--c:#dcefff"><span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#b98060"/><path d="M10 62c2-14 11-20 22-20s20 6 22 20z" fill="#fff"/><path d="M26 44c-2 8 0 12 6 12s8-4 6-12" fill="none" stroke="#0e8a7e" stroke-width="2.5"/></svg></span><h3>General surgeon</h3><p>MBBS, MS (General Surgery)</p><p class="days">Tue, Thu, Sat · 11 AM to 1 PM</p><a class="btn ghost sm" href="#book" data-pick="surgery">Book</a></article>
+    </div>
+    <p class="note">Sample roles, qualifications and timings. Doctors' names and photos go here.</p>
+  </div>
+</section>
+
+<section class="facilities" id="facilities">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow light">Lab, X-ray &amp; pharmacy</p>
+      <h2>Tests and medicines <em>in the same visit.</em></h2>
+      <p>No running to another centre. Most tests are done while you wait, and reports come to your phone.</p>
+    </div>
+    <div class="fac-grid">
+      <article class="fac">
+        <div class="v fac-art" data-view="xray" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="40" y="20" width="70" height="90" rx="6" fill="#0b2a4a"/><path d="M75 30 V100" stroke="#dcefff" stroke-width="4"/><rect x="130" y="40" width="40" height="30" fill="#eef3f2"/></svg></div>
+        <h3>Digital X-ray</h3>
+        <p>Low-dose digital X-ray with the image ready in minutes and shared with your doctor.</p>
+      </article>
+      <article class="fac">
+        <div class="v fac-art" data-view="ecg" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="40" y="30" width="120" height="80" rx="8" fill="#071a1c"/><path d="M50 80 h30 l6-30 l8 44 l6-14 h50" fill="none" stroke="#46f0c8" stroke-width="3"/></svg></div>
+        <h3>ECG &amp; health checks</h3>
+        <p>ECG, blood pressure, sugar and oxygen checks at the nursing station, no appointment needed.</p>
+      </article>
+      <article class="fac">
+        <div class="v fac-art" data-view="pharma" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="60" y="50" width="50" height="70" rx="8" fill="#b86a1e"/><rect x="62" y="38" width="46" height="16" rx="4" fill="#fff"/><rect x="120" y="100" width="50" height="10" rx="5" fill="#ff6b57"/></svg></div>
+        <h3>In-house pharmacy</h3>
+        <p>Medicines from your prescription, packed with clear dosage labels before you leave.</p>
+      </article>
+    </div>
+    <ul class="also" aria-label="Also at the clinic">
+      <li>Home sample collection</li><li>Reports on WhatsApp and email</li><li>Help with cashless insurance</li><li>Wheelchair access and lift</li><li>Parking for cars and bikes</li><li>UPI, card and cash</li>
+    </ul>
+  </div>
+</section>
+
+<section class="checkups" id="checkups">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Health check-ups</p>
+      <h2>Know your numbers, <em>once a year.</em></h2>
+      <p>Simple packages with a doctor's review of your reports. Come in the morning on an empty stomach.</p>
+    </div>
+    <div class="pk-grid">
+      <article class="pk">
+        <h3>Basic check</h3>
+        <p class="pk-price"><b>₹999</b></p>
+        <ul><li>Complete blood count</li><li>Blood sugar (fasting)</li><li>Urine routine</li><li>Doctor's review</li></ul>
+        <a class="btn ghost" href="#book" data-pick="lab" data-pack="Basic check">Book this check</a>
+      </article>
+      <article class="pk pk-hot">
+        <span class="pk-tag">Most chosen</span>
+        <h3>Full body check</h3>
+        <p class="pk-price"><b>₹2,499</b></p>
+        <ul><li>Everything in the basic check</li><li>Thyroid, liver and kidney tests</li><li>Cholesterol profile</li><li>ECG and chest X-ray</li><li>Physician consultation</li></ul>
+        <a class="btn" href="#book" data-pick="lab" data-pack="Full body check">Book this check</a>
+      </article>
+      <article class="pk">
+        <h3>Diabetes care</h3>
+        <p class="pk-price"><b>₹1,499</b></p>
+        <ul><li>Fasting and after-meal sugar</li><li>HbA1c</li><li>Kidney function and urine test</li><li>Diabetologist review</li></ul>
+        <a class="btn ghost" href="#book" data-pick="family" data-pack="Diabetes care">Book this check</a>
+      </article>
+    </div>
+    <p class="note">Sample packages and prices.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-in">
+    <div class="book-side">
+      <p class="eyebrow light">Book an appointment</p>
+      <h2>Pick a time. <em>Get your token.</em></h2>
+      <p class="muted">Choose a department and a time. We confirm on SMS with your token number, so you know when you will be called.</p>
+      <div class="v token-art" data-view="token" data-ring="0" aria-hidden="true">
+        <svg viewBox="0 0 220 200"><rect x="70" y="30" width="80" height="150" rx="10" fill="#fff"/><rect x="70" y="30" width="80" height="14" rx="6" fill="#0e8a7e"/><rect x="82" y="56" width="56" height="38" rx="4" fill="#0e8a7e"/><rect x="88" y="120" width="44" height="6" fill="#24333a"/></svg>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div><label for="f-dept">Department</label>
+          <select id="f-dept" name="dept"></select></div>
+        <div><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></div>
+      </div>
+      <p class="doc-line" id="f-doc" aria-live="polite"></p>
+      <fieldset class="slots-f">
+        <legend>Time</legend>
+        <div class="slots" id="slots" role="radiogroup" aria-label="Available times"></div>
+      </fieldset>
+      <fieldset class="seg-f">
+        <legend>Visit</legend>
+        <div class="seg">
+          <label><input type="radio" name="visit" value="first" checked> First visit</label>
+          <label><input type="radio" name="visit" value="follow"> Follow-up</label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <div><label for="f-name">Patient's name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="10 digits"></div>
+      </div>
+      <label for="f-msg">Anything the doctor should know before you come? (optional)</label>
+      <textarea id="f-msg" name="message" rows="2" placeholder="For example: a health check-up package, or bringing old reports"></textarea>
+      <button class="btn" type="submit">Book appointment</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="notes" id="notes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Health notes</p>
+      <h2>Short reads <em>from our doctors.</em></h2>
+    </div>
+    <div class="note-grid">
+      <article class="hn"><span class="hn-tag" style="--c:#dff3ea">Diabetes</span><h3>Sugar check at home: when and how</h3><p>A simple routine for the glucometer, and the readings to take to your next visit.</p><span class="hn-date">December 2026</span></article>
+      <article class="hn"><span class="hn-tag" style="--c:#fff1cc">Children</span><h3>Keep your child's vaccine card ready</h3><p>Which vaccines come due in the first years, and how to keep track of the dates.</p><span class="hn-date">December 2026</span></article>
+      <article class="hn"><span class="hn-tag" style="--c:#dcefff">Bones &amp; joints</span><h3>Winter and stiff knees</h3><p>Gentle movement ideas from our physiotherapists for cold mornings.</p><span class="hn-date">November 2026</span></article>
+    </div>
+    <p class="note">Sample articles, to be written with the clinic's doctors.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <p class="eyebrow">Visit us</p>
+      <h2>Easy to find, <em>easy to park.</em></h2>
+      <p>Arogika Multispeciality Clinic, Sample Road, Sample City 000 000</p>
+      <table class="hours">
+        <caption class="sr">Clinic timings</caption>
+        <tr><th scope="row">Monday to Saturday</th><td>9 AM to 9 PM</td></tr>
+        <tr><th scope="row">Sunday</th><td>9 AM to 1 PM</td></tr>
+        <tr><th scope="row">Lab sample collection</th><td>7 AM to 11 AM</td></tr>
+        <tr><th scope="row">Pharmacy</th><td>8 AM to 10 PM</td></tr>
+      </table>
+      <p class="contact-line">Appointments <b>+91 00000 00000</b> · <b>care@arogika.example</b></p>
+      <p class="emerg">In an emergency, call <b>108</b> or go to the nearest hospital emergency.</p>
+      <svg class="map" viewBox="0 0 420 240" role="img" aria-label="A simple map showing the clinic on the main road">
+        <rect width="420" height="240" rx="18" fill="#e6f1ee"/>
+        <path d="M-10 150 C100 130 200 170 300 150 S400 110 430 120" stroke="#ffffff" stroke-width="20" fill="none"/>
+        <path d="M150 -10 C160 60 140 110 170 160" stroke="#ffffff" stroke-width="12" fill="none"/>
+        <path d="M330 250 C320 200 340 170 310 148" stroke="#ffffff" stroke-width="12" fill="none"/>
+        <g fill="#cfe0db"><rect x="30" y="30" width="80" height="60" rx="8"/><rect x="200" y="40" width="90" height="60" rx="8"/><rect x="40" y="180" width="70" height="40" rx="8"/><rect x="350" y="30" width="50" height="60" rx="8"/></g>
+        <circle cx="238" cy="160" r="15" fill="#0e8a7e"/><path d="M234 152h8v5h5v6h-5v5h-8v-5h-5v-6h5z" fill="#fff"/>
+        <text x="238" y="200" text-anchor="middle" font-family="Onest, sans-serif" font-size="14" font-weight="700" fill="#0f2e34">Arogika</text>
+        <text x="20" y="140" font-family="Onest, sans-serif" font-size="12" fill="#5a7074">Main road</text>
+        <text x="160" y="22" font-family="Onest, sans-serif" font-size="12" fill="#5a7074">to metro</text>
+      </svg>
+    </div>
+    <div class="ask">
+      <h3>Have a question?</h3>
+      <p>Ask about timings, tests, prices or insurance. Our front desk calls you back.</p>
+      <form id="ask" novalidate>
+        <label for="a-name">Your name</label><input id="a-name" autocomplete="name" required>
+        <label for="a-phone">Mobile number</label><input id="a-phone" inputmode="tel" autocomplete="tel" required placeholder="10 digits">
+        <label for="a-q">Your question</label><textarea id="a-q" rows="3" required></textarea>
+        <button class="btn" type="submit">Send question</button>
+        <p class="form-msg" id="ask-msg" role="status"></p>
+      </form>
+      <details class="faq"><summary>Do I need an appointment?</summary><p>Walk-ins are welcome. With a booking you get a token number and a shorter wait.</p></details>
+      <details class="faq"><summary>Can I get reports on my phone?</summary><p>Yes. Lab and X-ray reports are sent on WhatsApp and email as soon as they are ready.</p></details>
+      <details class="faq"><summary>Do you accept health insurance?</summary><p>Our front desk helps with cashless claims for listed insurers and gives you the papers for others.</p></details>
+      <details class="faq"><summary>Is there parking?</summary><p>Yes, for cars and two-wheelers, with a ramp and a lift to every floor.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p><b>Arogika Multispeciality Clinic</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The clinic name, doctors' roles, timings, prices, address and contact details are placeholders, and the health notes are sample text. The clinic, the department models and the equipment are drawn in 3D in the browser.</p>
+      <ul class="soc" aria-label="Social media (links go here)">
+        <li><span title="Instagram link goes here">Instagram</span></li><li><span title="Facebook link goes here">Facebook</span></li><li><span title="YouTube link goes here">YouTube</span></li><li><span title="WhatsApp link goes here">WhatsApp</span></li>
+      </ul>
+    </div>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>

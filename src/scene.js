@@ -799,6 +799,42 @@ function hotelBell() {
   return holder;
 }
 
+function clinicHeart() {
+  // A glossy red heart with a teal stethoscope looped round it, for the clinic site card.
+  const g = new THREE.Group();
+  const sh = new THREE.Shape();
+  sh.moveTo(0, -0.62);
+  sh.bezierCurveTo(-0.25, -0.38, -0.7, -0.12, -0.7, 0.22);
+  sh.bezierCurveTo(-0.7, 0.5, -0.48, 0.66, -0.3, 0.66);
+  sh.bezierCurveTo(-0.14, 0.66, -0.04, 0.56, 0, 0.44);
+  sh.bezierCurveTo(0.04, 0.56, 0.14, 0.66, 0.3, 0.66);
+  sh.bezierCurveTo(0.48, 0.66, 0.7, 0.5, 0.7, 0.22);
+  sh.bezierCurveTo(0.7, -0.12, 0.25, -0.38, 0, -0.62);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 6, curveSegments: 24 });
+  geo.center();
+  const heart = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xe0464c, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
+  g.add(heart);
+  const tealM = std(0x0e8a7e, { roughness: 0.35 });
+  const steel = std(0xe6ecef, { metalness: 1, roughness: 0.15 });
+  const curve = new THREE.CatmullRomCurve3([[-0.32, 1.0, 0.1], [-0.6, 0.85, 0.25], [-0.85, 0.3, 0.3], [-0.75, -0.35, 0.3], [-0.3, -0.75, 0.32], [0.25, -0.78, 0.32], [0.62, -0.55, 0.3], [0.78, -0.2, 0.32]].map((p) => new THREE.Vector3(...p)));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.045, 10, false), tealM));
+  [[-0.32, 1.0, 0.1, -0.55, 1.15], [-0.32, 1.0, 0.1, -0.1, 1.15]].forEach(([x, y, z, x2, y2]) => {
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(x, y, z), new THREE.Vector3((x + x2) / 2, y + 0.12, z), new THREE.Vector3(x2, y2 + 0.05, z)]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(c, 20, 0.025, 8, false), steel));
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), std(0x24333a, { roughness: 0.5 }));
+    tip.position.set(x2, y2 + 0.06, z); g.add(tip);
+  });
+  const chest = new THREE.Group();
+  chest.add(new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.07, 32), steel));
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.075, 32), std(0x24333a, { roughness: 0.4 }));
+  chest.add(face);
+  chest.rotation.x = Math.PI / 2; chest.position.set(0.82, -0.12, 0.34);
+  g.add(chest);
+  g.scale.setScalar(0.8);
+  g.position.y = -0.1;
+  return g;
+}
+
 function combineHarvester() {
   // A small red combine harvester with its wide header and reel, for the wheat growers site card.
   const g = new THREE.Group();
@@ -1027,9 +1063,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1044,7 +1080,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
