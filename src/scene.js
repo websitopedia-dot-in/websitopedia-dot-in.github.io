@@ -744,6 +744,82 @@ function sodaCan() {
   return holder;
 }
 
+function combineHarvester() {
+  // A small red combine harvester with its wide header and reel, for the wheat growers site card.
+  const g = new THREE.Group();
+  const red = std(0xd8323c, { roughness: 0.35 });
+  const yellow = std(0xffc83d, { roughness: 0.4 });
+  const dark = std(0x2a2735, { roughness: 0.5 });
+  const tyre = std(0x1f1d24, { roughness: 0.85 });
+  const glass = std(0xbfe6ff, { transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0 });
+  const body = new THREE.Mesh(new RoundedBoxGeometry(1.0, 0.5, 0.62, 3, 0.07), red);
+  body.position.set(-0.05, 0.52, 0);
+  const tank = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.26, 0.58, 2, 0.04), red);
+  tank.position.set(-0.2, 0.88, 0);
+  const grain = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(0xe9b949, { roughness: 0.45 }));
+  grain.scale.set(0.95, 0.45, 1.1); grain.position.set(-0.2, 1.0, 0);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.44), glass);
+  cab.position.set(0.32, 0.93, 0);
+  const roof = new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.06, 0.52, 2, 0.02), std(0xfdfbf7));
+  roof.position.set(0.32, 1.13, 0);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.05, 0.64), yellow);
+  stripe.position.set(-0.05, 0.45, 0);
+  const feeder = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.2, 0.36), red);
+  feeder.position.set(0.58, 0.34, 0); feeder.rotation.z = -0.38;
+  g.add(body, tank, grain, cab, roof, stripe, feeder);
+  [[0.2, 0.27, 0.36, 0.16], [-0.4, 0.18, 0.3, 0.12]].forEach(([x, r, z, w]) => {
+    [-1, 1].forEach((sd) => {
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 24), tyre);
+      t.rotation.x = Math.PI / 2; t.position.set(x, r, z * sd);
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r * 0.55, w * 1.05, 16), yellow);
+      h.rotation.x = Math.PI / 2; h.position.set(x, r, z * sd);
+      g.add(t, h);
+    });
+  });
+  const head = new THREE.Group();
+  head.position.set(0.86, 0, 0);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 1.6), yellow);
+  floor.position.y = 0.08;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 1.6), red);
+  back.position.set(-0.15, 0.2, 0);
+  head.add(floor, back);
+  [-1, 1].forEach((sd) => {
+    const end = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.04), red);
+    end.position.set(0, 0.19, sd * 0.8);
+    head.add(end);
+  });
+  const reel = new THREE.Group();
+  reel.position.set(0.05, 0.42, 0);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const bat = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.52, 6), yellow);
+    bat.rotation.x = Math.PI / 2; bat.position.set(Math.cos(a) * 0.16, Math.sin(a) * 0.16, 0);
+    reel.add(bat);
+  }
+  [-1, 1].forEach((sd) => {
+    const hub = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.014, 6, 24), red);
+    hub.position.z = sd * 0.76; reel.add(hub);
+  });
+  head.add(reel);
+  g.add(head);
+  // A few golden wheat ears in front of the header.
+  const ear = std(0xe2a443, { roughness: 0.5 });
+  [-0.55, -0.2, 0.15, 0.5].forEach((z, i) => {
+    const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 4, 8), ear);
+    e.position.set(1.22 + (i % 2) * 0.06, 0.2, z);
+    e.rotation.z = -0.15;
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.18, 5), std(0xd9ba62));
+    st.position.set(1.22 + (i % 2) * 0.06, 0.04, z);
+    g.add(e, st);
+  });
+  g.position.set(-0.25, -0.55, 0);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.rotation.set(0.18, 0, 0);
+  holder.scale.setScalar(1.05);
+  return holder;
+}
+
 function plusSign() {
   const g = new THREE.Group();
   const m = std(0xe2f1f5, { metalness: 0.2, roughness: 0.3 });
@@ -896,9 +972,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -913,7 +989,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
