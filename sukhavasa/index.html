@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukhavasa Hotel &amp; Banquets · Lakeside rooms, dining and events</title>
+<meta name="description" content="A concept site for a hotel and hospitality business: rooms and suites, restaurants, banquet halls for weddings and conferences, amenities and online booking, shown in interactive 3D.">
+<meta name="theme-color" content="#b9532f">
+<meta property="og:title" content="Sukhavasa Hotel &amp; Banquets">
+<meta property="og:description" content="Stay by the lake. Watch the hotel go from day to night, walk through the rooms, set up the banquet hall and check room prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/sukhavasa/">
+<link rel="canonical" href="https://websitopedia.in/sukhavasa/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Sukhavasa Hotel and Banquets, home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="22" fill="#b9532f"/>
+        <path d="M14 34 V22 a10 10 0 0 1 20 0 V34" fill="none" stroke="#fbf3e4" stroke-width="2.4"/>
+        <path d="M19 34 V24 a5 5 0 0 1 10 0 V34" fill="none" stroke="#fbf3e4" stroke-width="1.6"/>
+        <path d="M11 34 H37" stroke="#fbf3e4" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="12.5" r="2" fill="#ffd98f"/>
+      </svg>
+      <span class="logo-txt">Sukhavasa<small>hotel &amp; banquets</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#rooms">Rooms</a>
+      <a href="#dining">Dining</a>
+      <a href="#events">Weddings &amp; events</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a class="btn sm" href="#book">Book a stay</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top" data-time="0">
+  <div class="sky" aria-hidden="true">
+    <i class="sky-day"></i><i class="sky-dusk"></i><i class="sky-night"></i>
+    <i class="sun"></i><i class="moon"></i><i class="stars"></i>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span lang="sa">सुखवास</span> · a happy stay</p>
+      <h1>Wake up to the lake. <em>Stay for the people.</em></h1>
+      <p class="lead">Sukhavasa is a lakeside hotel with rooms and suites, three places to eat, a pool, a spa and two banquet halls for weddings and conferences.</p>
+      <div class="time" role="group" aria-label="See the hotel at another time of day">
+        <span class="time-lbl">See it at</span>
+        <button type="button" data-time="0" aria-pressed="true">Day</button>
+        <button type="button" data-time="1" aria-pressed="false">Sunset</button>
+        <button type="button" data-time="2" aria-pressed="false">Night</button>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-time="0" aria-hidden="true">
+      <svg viewBox="0 0 400 260"><rect x="20" y="200" width="360" height="40" fill="#5aa5b9"/><rect x="20" y="180" width="360" height="22" fill="#8faa6b"/><rect x="90" y="70" width="170" height="112" fill="#f3e7d3"/><rect x="86" y="64" width="178" height="8" fill="#b9532f"/><rect x="260" y="128" width="80" height="54" fill="#ead3b4"/><g fill="#9fbccb"><rect x="104" y="84" width="14" height="18" rx="7"/><rect x="134" y="84" width="14" height="18" rx="7"/><rect x="164" y="84" width="14" height="18" rx="7"/><rect x="194" y="84" width="14" height="18" rx="7"/><rect x="224" y="84" width="14" height="18" rx="7"/><rect x="104" y="116" width="14" height="18" rx="7"/><rect x="134" y="116" width="14" height="18" rx="7"/><rect x="164" y="116" width="14" height="18" rx="7"/><rect x="194" y="116" width="14" height="18" rx="7"/><rect x="224" y="116" width="14" height="18" rx="7"/></g><path d="M50 182 q4-40 0-70" stroke="#8d6b4a" stroke-width="4" fill="none"/><circle cx="50" cy="108" r="18" fill="#4f7a3c"/></svg>
+    </div>
+  </div>
+
+  <form class="wrap bar" id="bar" aria-label="Check room availability">
+    <div><label for="b-in">Check in</label><input id="b-in" type="date" required></div>
+    <div><label for="b-out">Check out</label><input id="b-out" type="date" required></div>
+    <div><label for="b-guests">Guests</label>
+      <select id="b-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    <div><label for="b-room">Room</label>
+      <select id="b-room"><option value="deluxe">Deluxe room</option><option value="premier">Premier lake view</option><option value="suite">Family suite</option></select></div>
+    <button class="btn" type="submit">Check availability</button>
+  </form>
+</section>
+
+<ul class="stats wrap" aria-label="The hotel in numbers (sample figures)">
+  <li><b>48</b>rooms and suites</li>
+  <li><b>3</b>restaurants and a bar</li>
+  <li><b>2</b>banquet halls, up to 700 guests</li>
+  <li><b>24 h</b>front desk and room service</li>
+</ul>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Rooms &amp; suites</p>
+      <h2>Rooms that feel <em>like a home</em> with a view.</h2>
+      <p>Every room has a king or twin bed, a rain shower, fast Wi-Fi, a smart TV and a tea and coffee tray. Pick a room to see it furnished.</p>
+    </div>
+    <div class="room-grid">
+      <div class="v room-art" data-view="room" data-room="deluxe" aria-hidden="true">
+        <svg viewBox="0 0 400 300"><path d="M40 220 L200 280 L360 220 L200 160 Z" fill="#d9b48a"/><path d="M40 220 V90 L200 30 V160 Z" fill="#efe2cf"/><path d="M200 160 V30 L360 90 V220 Z" fill="#c9d3c0"/><path d="M110 200 L190 230 L250 205 L170 175 Z" fill="#fbf8f2"/><rect x="250" y="80" width="70" height="60" fill="#8ec2e4"/></svg>
+      </div>
+      <div class="room-info">
+        <div class="tabs" role="tablist" aria-label="Room type">
+          <button type="button" role="tab" data-room="deluxe" aria-selected="true">Deluxe room</button>
+          <button type="button" role="tab" data-room="premier" aria-selected="false">Premier lake view</button>
+          <button type="button" role="tab" data-room="suite" aria-selected="false">Family suite</button>
+        </div>
+        <div class="room-card" aria-live="polite">
+          <h3 id="r-name">Deluxe room</h3>
+          <p id="r-text">A calm room facing the garden, with a king bed, a work desk and a reading chair. Good for couples and business trips.</p>
+          <ul class="facts">
+            <li><span>Size</span><b id="r-size">28 m²</b></li>
+            <li><span>Guests</span><b id="r-guests">2 adults</b></li>
+            <li><span>Bed</span><b id="r-bed">King</b></li>
+            <li><span>From</span><b id="r-price">₹4,200 a night</b></li>
+          </ul>
+          <ul class="perks" id="r-perks">
+            <li>Breakfast included</li><li>Garden view</li><li>Work desk</li><li>Free cancellation up to 48 hours</li>
+          </ul>
+          <a class="btn" href="#book" id="r-book">Book this room</a>
+          <p class="note">Sample prices. Drag the room to look around it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dining" id="dining">
+  <div class="wrap dining-in">
+    <div class="v dinner-art" data-view="dinner" aria-hidden="true">
+      <svg viewBox="0 0 300 220"><ellipse cx="150" cy="120" rx="120" ry="50" fill="#f7f2e8"/><path d="M30 120 v40 q120 40 240 0 v-40" fill="#efe6d6"/><ellipse cx="85" cy="118" rx="34" ry="14" fill="#d9dde2"/><ellipse cx="215" cy="118" rx="34" ry="14" fill="#d9dde2"/><path d="M125 112 q25-50 50 0 z" fill="#e9ecef"/></svg>
+    </div>
+    <div class="dining-copy">
+      <p class="eyebrow light">Dining</p>
+      <h2>Three kitchens, <em>one warm table.</em></h2>
+      <p class="muted">From a full thali at lunch to a slow dinner by the lake, our chefs cook fresh every day. Lift the lid on today's biryani.</p>
+      <div class="venues">
+        <article>
+          <h3>Rasoi</h3>
+          <p>Thalis, biryanis and regional dishes from across India. Lunch and dinner.</p>
+          <span>12:30 to 3:30 PM · 7:30 to 11 PM</span>
+        </article>
+        <article>
+          <h3>Lakeside Café</h3>
+          <p>Breakfast buffet, all-day snacks, filter coffee and fresh juices on the terrace.</p>
+          <span>7 AM to 11 PM</span>
+        </article>
+        <article>
+          <h3>Rooftop Grill</h3>
+          <p>Tandoor and grills under the stars, with mocktails and live music on weekends.</p>
+          <span>7 PM to midnight</span>
+        </article>
+      </div>
+      <p class="note light">Sample timings. Outside guests welcome. Table bookings on the phone or at the front desk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Weddings, meetings &amp; parties</p>
+      <h2>One hall, <em>set your way.</em></h2>
+      <p>Our Grand Hall takes a 400-guest wedding dinner one day and a 600-seat conference the next. Choose a seating plan and watch the hall change.</p>
+    </div>
+    <div class="hall-grid">
+      <div class="v hall-art" data-view="hall" data-layout="banquet" aria-hidden="true">
+        <svg viewBox="0 0 400 280"><path d="M30 200 L200 270 L370 200 L200 130 Z" fill="#c8945e"/><path d="M30 200 V110 L200 40 V130 Z" fill="#efe2cf"/><path d="M200 130 V40 L370 110 V200 Z" fill="#e6d6bf"/><rect x="240" y="80" width="90" height="45" fill="#8e2635"/><g fill="#f7f2e8"><ellipse cx="150" cy="190" rx="22" ry="10"/><ellipse cx="210" cy="175" rx="22" ry="10"/><ellipse cx="200" cy="215" rx="22" ry="10"/><ellipse cx="260" cy="200" rx="22" ry="10"/></g></svg>
+      </div>
+      <div class="hall-info">
+        <div class="layouts" role="group" aria-label="Seating plan">
+          <button type="button" data-layout="banquet" aria-pressed="true"><b>Round tables</b><span>400 guests</span></button>
+          <button type="button" data-layout="theatre" aria-pressed="false"><b>Theatre</b><span>600 seats</span></button>
+          <button type="button" data-layout="classroom" aria-pressed="false"><b>Classroom</b><span>300 seats</span></button>
+          <button type="button" data-layout="cocktail" aria-pressed="false"><b>Standing party</b><span>700 guests</span></button>
+        </div>
+        <p class="layout-text" id="l-text" aria-live="polite">Round tables of eight for wedding dinners, receptions and award nights, with a stage for the couple or the speakers.</p>
+        <ul class="event-list">
+          <li><b>Weddings</b> mehendi, sangeet, wedding and reception, with rooms for family</li>
+          <li><b>Conferences</b> projector, sound, stage, Wi-Fi and working lunches</li>
+          <li><b>Parties</b> birthdays, anniversaries and naming ceremonies</li>
+          <li><b>Lawn by the lake</b> for up to 300 guests in the open air</li>
+        </ul>
+        <a class="btn" href="#book" data-ask="event">Ask about a date</a>
+        <p class="note">Sample capacities. The model shows a smaller hall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Amenities</p>
+      <h2>Everything you need, <em>nothing you have to ask for twice.</em></h2>
+    </div>
+    <div class="am-grid">
+      <article class="am">
+        <div class="v am-art" data-view="spa" aria-hidden="true"><svg viewBox="0 0 200 150"><ellipse cx="100" cy="120" rx="80" ry="16" fill="#8a5a36"/><ellipse cx="80" cy="100" rx="30" ry="12" fill="#2c2e30"/><ellipse cx="80" cy="84" rx="24" ry="10" fill="#2c2e30"/><ellipse cx="80" cy="70" rx="18" ry="8" fill="#2c2e30"/></svg></div>
+        <h3>Spa &amp; massage</h3>
+        <p>Ayurvedic and aromatherapy massages, steam room and a quiet garden lounge.</p>
+      </article>
+      <article class="am">
+        <div class="v am-art" data-view="pool" aria-hidden="true"><svg viewBox="0 0 200 150"><rect x="20" y="70" width="160" height="50" fill="#efe4d1"/><rect x="20" y="110" width="160" height="20" fill="#4fc3d4"/><path d="M120 40 l40 14 h-80 z" fill="#d47a52"/></svg></div>
+        <h3>Pool deck</h3>
+        <p>An outdoor pool with loungers, a kids' corner and drinks from the café.</p>
+      </article>
+      <article class="am">
+        <div class="v am-art" data-view="car" aria-hidden="true"><svg viewBox="0 0 200 150"><path d="M30 100 h140 v-18 l-30-4 l-18-22 h-50 l-18 22 l-24 4 z" fill="#f4f1ea" stroke="#ccc"/><circle cx="62" cy="102" r="12" fill="#1c1d1f"/><circle cx="140" cy="102" r="12" fill="#1c1d1f"/></svg></div>
+        <h3>Airport &amp; station pickup</h3>
+        <p>Our car meets you at arrivals. Tell us your flight or train when you book.</p>
+      </article>
+      <article class="am">
+        <div class="v am-art" data-view="gym" aria-hidden="true"><svg viewBox="0 0 200 150"><rect x="60" y="80" width="80" height="8" fill="#d9dde2"/><rect x="46" y="66" width="16" height="36" fill="#22252b"/><rect x="138" y="66" width="16" height="36" fill="#22252b"/></svg></div>
+        <h3>Fitness room</h3>
+        <p>Open from 6 AM, with free weights, cardio machines and yoga mats.</p>
+      </article>
+    </div>
+    <ul class="also" aria-label="Also at the hotel">
+      <li>Free Wi-Fi everywhere</li><li>Free parking</li><li>Power backup</li><li>Laundry and ironing</li><li>Kids' play area</li><li>Doctor on call</li><li>Lift to every floor</li><li>Wheelchair-friendly rooms</li>
+    </ul>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Packages</p>
+      <h2>Plans that <em>take care of the details.</em></h2>
+    </div>
+    <div class="pk-grid">
+      <article class="pk">
+        <span class="pk-tag">Weekend</span>
+        <h3>Lake weekend for two</h3>
+        <p>Two nights in a Premier lake-view room, breakfast, one dinner at the Rooftop Grill and a sunset boat ride.</p>
+        <p class="pk-price">from <b>₹12,900</b></p>
+        <a class="btn ghost" href="#book" data-pick="premier">Plan this stay</a>
+      </article>
+      <article class="pk pk-hot">
+        <span class="pk-tag">Weddings</span>
+        <h3>Wedding with family stay</h3>
+        <p>The Grand Hall and the lawn, decor and catering for your guest count, and rooms for the family at a group rate.</p>
+        <p class="pk-price">priced <b>on your guest list</b></p>
+        <a class="btn" href="#book" data-ask="event">Get a quote</a>
+      </article>
+      <article class="pk">
+        <span class="pk-tag">Business</span>
+        <h3>Work trip</h3>
+        <p>Deluxe room, breakfast, laundry for two items a day, airport pickup and late check-out until 2 PM.</p>
+        <p class="pk-price">from <b>₹5,400</b> a night</p>
+        <a class="btn ghost" href="#book" data-pick="deluxe">Plan this stay</a>
+      </article>
+    </div>
+    <p class="note">Sample packages and prices, plus taxes as applicable.</p>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap loc-in">
+    <div>
+      <p class="eyebrow">Getting here</p>
+      <h2>On the lake road, <em>close to everything.</em></h2>
+      <p>Sukhavasa Hotel &amp; Banquets, Lake Road, Sample City 000 000</p>
+      <ul class="dist">
+        <li><span>Railway station</span><b>10 min</b></li>
+        <li><span>Airport</span><b>35 min</b></li>
+        <li><span>Old city market</span><b>15 min</b></li>
+        <li><span>Bus stand</span><b>8 min</b></li>
+      </ul>
+      <p class="contact">Front desk <b>+91 00000 00000</b> · <b>stay@sukhavasa.example</b></p>
+    </div>
+    <svg class="map" viewBox="0 0 420 300" role="img" aria-label="A simple map showing the hotel on the lake road">
+      <rect width="420" height="300" rx="18" fill="#efe4d1"/>
+      <path d="M0 210 C90 190 150 250 250 230 S380 170 420 190 V300 H0 Z" fill="#9fcbd6"/>
+      <path d="M-10 170 C100 150 180 200 280 180 S400 130 430 140" stroke="#fbf8f2" stroke-width="16" fill="none"/>
+      <path d="M140 -10 C150 60 120 120 160 175" stroke="#fbf8f2" stroke-width="10" fill="none"/>
+      <path d="M330 -10 C320 60 340 110 300 172" stroke="#fbf8f2" stroke-width="10" fill="none"/>
+      <g fill="#cdbb9d"><rect x="40" y="40" width="60" height="40" rx="6"/><rect x="190" y="60" width="80" height="50" rx="6"/><rect x="350" y="40" width="50" height="60" rx="6"/></g>
+      <circle cx="232" cy="182" r="14" fill="#b9532f"/><circle cx="232" cy="182" r="5" fill="#fbf8f2"/>
+      <text x="232" y="160" text-anchor="middle" font-family="Albert Sans, sans-serif" font-size="14" font-weight="700" fill="#1f2430">Sukhavasa</text>
+      <text x="60" y="270" font-family="Albert Sans, sans-serif" font-size="13" fill="#2f6476">Lake</text>
+      <text x="152" y="30" font-family="Albert Sans, sans-serif" font-size="12" fill="#6d6253">to station</text>
+      <text x="318" y="30" font-family="Albert Sans, sans-serif" font-size="12" fill="#6d6253">to airport</text>
+    </svg>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-in">
+    <div class="book-side">
+      <p class="eyebrow light">Book a stay</p>
+      <h2>Your room is <em>one tap away.</em></h2>
+      <p class="muted">Choose your dates and room. We will call you back within the hour to confirm.</p>
+      <div class="v book-art" data-view="book" data-ring="0" aria-hidden="true">
+        <svg viewBox="0 0 260 160"><ellipse cx="90" cy="130" rx="60" ry="10" fill="#2b2622"/><path d="M40 128 q50-90 100 0 z" fill="#c79a4a"/><rect x="160" y="70" width="80" height="52" rx="6" fill="#b9532f" transform="rotate(-8 200 96)"/></svg>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div><label for="f-in">Check in</label><input id="f-in" name="checkin" type="date" required></div>
+        <div><label for="f-out">Check out</label><input id="f-out" name="checkout" type="date" required></div>
+      </div>
+      <div class="row">
+        <div><label for="f-room">Room</label>
+          <select id="f-room" name="room"><option value="deluxe">Deluxe room</option><option value="premier">Premier lake view</option><option value="suite">Family suite</option></select></div>
+        <div><label for="f-guests">Guests</label>
+          <select id="f-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      </div>
+      <div class="summary" id="sum" aria-live="polite">Pick your dates to see the price.</div>
+      <div class="row">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+      </div>
+      <label class="check"><input type="checkbox" name="pickup" id="f-pickup"> I need an airport or station pickup</label>
+      <label class="check"><input type="checkbox" name="event" id="f-event"> I am also planning an event (wedding, meeting or party)</label>
+      <label for="f-msg">Anything we should know?</label>
+      <textarea id="f-msg" name="message" rows="3" placeholder="For example: arriving late, a cot for a child, or a room on a high floor"></textarea>
+      <button class="btn" type="submit">Request booking</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Sukhavasa Hotel &amp; Banquets</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The hotel name, prices, timings, capacities, address and contact details are placeholders. The hotel, rooms, table, hall and everything else are drawn in 3D in the browser, with no photos.</p>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
