@@ -835,6 +835,40 @@ function clinicHeart() {
   return g;
 }
 
+function coffeeCup() {
+  // A cup of filter coffee with crema on a saucer and two roasted beans, for the coffee works site card.
+  const g = new THREE.Group();
+  const cer = std(0xfbf6ee, { roughness: 0.25 });
+  const pts = [[0, 0], [0.3, 0], [0.33, 0.03], [0.44, 0.55], [0.46, 0.6], [0.43, 0.6], [0.41, 0.55], [0.3, 0.07], [0, 0.07]].map(([x, y]) => new THREE.Vector2(x, y));
+  const cup = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), cer);
+  cup.position.y = 0.06;
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.415, 40), std(0x9a5a30, { roughness: 0.6 }));
+  coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.6;
+  const dot = new THREE.Mesh(new THREE.CircleGeometry(0.2, 32), std(0xd9a877, { roughness: 0.7 }));
+  dot.rotation.x = -Math.PI / 2; dot.position.y = 0.603;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 12, 28, Math.PI * 1.25), cer);
+  handle.position.set(0.44, 0.38, 0); handle.rotation.z = -Math.PI * 0.62;
+  const saucer = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.62, 0.06], [0.66, 0.1], [0.62, 0.09], [0.4, 0.04], [0, 0.04]].map(([x, y]) => new THREE.Vector2(x, y)), 48), cer);
+  g.add(cup, coffee, dot, handle, saucer);
+  const beanGeo = new THREE.SphereGeometry(0.1, 20, 14);
+  beanGeo.scale(0.75, 0.5, 1.05);
+  const beanM = std(0x4a2614, { roughness: 0.35 });
+  const lineM = std(0x1e0e07, { roughness: 0.6 });
+  [[-0.55, 0.06, 0.42, 0.5], [-0.32, 0.06, 0.58, -0.3]].forEach(([x, y, z, r]) => {
+    const b = new THREE.Group();
+    b.add(new THREE.Mesh(beanGeo, beanM));
+    const groove = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.17), lineM);
+    groove.position.y = 0.05; b.add(groove);
+    b.position.set(x, y, z); b.rotation.y = r; g.add(b);
+  });
+  const holder = new THREE.Group();
+  g.position.y = -0.33;
+  holder.add(g);
+  holder.scale.setScalar(1.75);
+  holder.position.y = -0.1;
+  return holder;
+}
+
 function combineHarvester() {
   // A small red combine harvester with its wide header and reel, for the wheat growers site card.
   const g = new THREE.Group();
@@ -1063,9 +1097,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1080,10 +1114,11 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
+    if (kind === 'cup') { cam.position.set(0, dist * 0.42, dist * 0.92); cam.lookAt(0, 0, 0); }
     const host = el.closest('.card, .price-card') || el;
     const slot = { el, kind, scene: s, cam, pivot, phase: i * 1.7, spin: 0, spinTarget: 0, seen: false, top: 0, left: 0, w: 0, h: 0, aspect: 0 };
     host.addEventListener('pointerenter', () => { if (!reduce) slot.spinTarget += Math.PI * 2; });

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaapivana Coffee Works · Coffee curing, roasting, grinding and blending</title>
+<meta name="description" content="A concept site for a coffee works: curing estate coffee, roasting, grinding, blending and packing filter coffee, whole beans, ground coffee and instant coffee, shown in interactive 3D.">
+<meta name="theme-color" content="#2b1810">
+<meta property="og:title" content="Kaapivana Coffee Works">
+<meta property="og:description" content="Watch beans roast in a 3D drum roaster, mix your own filter coffee blend and see every step from cherry to cup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/kaapivana/">
+<link rel="canonical" href="https://websitopedia.in/kaapivana/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<div class="topline">
+  <div class="wrap topline-in">
+    <span class="hide-sm">Fresh roasted <b>every weekday</b></span>
+    <span>Trade enquiries <b>+91 00000 00000</b></span>
+    <span class="hide-sm">Shipping across India</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Kaapivana Coffee Works, home">
+      <img class="logo-mark" src="favicon.svg" width="44" height="44" alt="">
+      <span class="logo-txt">Kaapivana<small>coffee works</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#process">Cherry to cup</a>
+      <a href="#curing">Curing</a>
+      <a href="#blends">Blend lab</a>
+      <a href="#products">Products</a>
+      <a href="#business">For business</a>
+      <a class="btn sm" href="#contact">Trade enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Curing works &amp; roastery</p>
+      <h1>From estate cherry to <em>a cup worth waking up for.</em></h1>
+      <p class="lead">Kaapivana cures coffee from hill estates, then roasts, grinds, blends and packs it under one roof. Filter coffee, whole beans, ground coffee and instant coffee, for homes, cafés and brands.</p>
+      <div class="cta">
+        <a class="btn" href="#products">See our coffee</a>
+        <a class="btn ghost" href="#contact">Bulk and private label</a>
+      </div>
+      <div class="roast">
+        <p class="roast-lbl">Pick a roast and watch the beans change</p>
+        <div class="roast-btns" role="group" aria-label="Roast level">
+          <button type="button" data-roast="green" aria-pressed="false"><i style="--c:#97a061"></i>Green</button>
+          <button type="button" data-roast="light" aria-pressed="false"><i style="--c:#b47740"></i>Light</button>
+          <button type="button" data-roast="medium" aria-pressed="true"><i style="--c:#7a4322"></i>Medium</button>
+          <button type="button" data-roast="dark" aria-pressed="false"><i style="--c:#3a1d11"></i>Dark</button>
+        </div>
+        <p class="roast-text" id="roast-text" aria-live="polite"><b>Medium roast.</b> Caramel sweetness and a round body. The roast most of our filter coffee blends start from.</p>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-roast="medium" aria-hidden="true">
+      <svg viewBox="0 0 420 340"><ellipse cx="210" cy="310" rx="190" ry="26" fill="#d9d1c3"/><rect x="90" y="150" width="190" height="130" rx="8" fill="#a3241f"/><circle cx="185" cy="120" r="70" fill="#2b2622"/><circle cx="185" cy="120" r="44" fill="#d4a64a"/><circle cx="185" cy="120" r="34" fill="#7a4322"/><path d="M150 40 h70 l-20 30 h-30 z" fill="#cfd3d6"/><ellipse cx="200" cy="270" rx="100" ry="22" fill="#b8693c"/><ellipse cx="200" cy="266" rx="88" ry="16" fill="#7a4322"/></svg>
+    </div>
+  </div>
+</section>
+
+<ul class="stats wrap" aria-label="The works in numbers (sample figures)">
+  <li><b>3</b>hill estates we cure for</li>
+  <li><b>6 t</b>roasted every week</li>
+  <li><b>4</b>roast levels, done to order</li>
+  <li><b>50 g to 30 kg</b>pack sizes</li>
+</ul>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cherry to cup</p>
+      <h2>Five steps, <em>one roof.</em></h2>
+      <p>Every bag we send out has passed through our own curing yard, roasters, grinders and packing line, so we know exactly what is inside.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="v step-art" data-view="cherry" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 190 V40" stroke="#7a5a3d" stroke-width="6"/><ellipse cx="70" cy="90" rx="30" ry="10" fill="#2f6b3a"/><ellipse cx="130" cy="120" rx="30" ry="10" fill="#2f6b3a"/><circle cx="92" cy="100" r="8" fill="#c8242b"/><circle cx="108" cy="130" r="8" fill="#c8242b"/></svg></div>
+        <span class="n">01</span><h3>Pick</h3><p>Ripe red cherries come in from partner estates in the hills, picked by hand when the season is right.</p></li>
+      <li><div class="v step-art" data-view="cure" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M20 130 L100 170 L180 130 L100 90Z" fill="#d9d1c3"/><circle cx="80" cy="130" r="6" fill="#5e2a1d"/><circle cx="120" cy="135" r="6" fill="#d9c79c"/></svg></div>
+        <span class="n">02</span><h3>Cure</h3><p>Pulped, washed and sun dried on the yard, then hulled, graded and sorted into clean green beans.</p></li>
+      <li><div class="v step-art" data-view="roast" aria-hidden="true"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="40" ry="56" fill="#7a4322"/><path d="M100 50 C115 90 85 110 100 150" stroke="#3a1d11" stroke-width="5" fill="none"/></svg></div>
+        <span class="n">03</span><h3>Roast</h3><p>Small batches in drum roasters, watched by the minute from green to light, medium or dark.</p></li>
+      <li><div class="v step-art" data-view="grind" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="80" y="70" width="40" height="80" fill="#a3241f"/><path d="M70 30 h60 l-20 40 h-20z" fill="#cfd3d6"/><rect x="85" y="160" width="30" height="20" fill="#4a2a18"/></svg></div>
+        <span class="n">04</span><h3>Grind</h3><p>Steel burr grinders set for filter, espresso, French press or extra fine, so every grind is even.</p></li>
+      <li><div class="v step-art" data-view="pack" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="20" y="150" width="160" height="12" fill="#5b5f63"/><path d="M75 150 V95 l10 -15 h30 l10 15 V150z" fill="#c99c69"/></svg></div>
+        <span class="n">05</span><h3>Blend &amp; pack</h3><p>Blended to recipe, packed in valve pouches, tins and jars, and sealed fresh on the same day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="curing" id="curing">
+  <div class="wrap curing-in">
+    <div class="curing-copy">
+      <p class="eyebrow">Curing works</p>
+      <h2>Clean beans start <em>at the curing yard.</em></h2>
+      <p>Growers bring us their cherry or parchment coffee. We cure it, grade it by bean size and hand it back ready to sell, or buy it for our own blends.</p>
+      <ul class="ticks">
+        <li><b>Pulping and washing</b> for washed (plantation) coffee</li>
+        <li><b>Sun drying</b> on open yards and raised beds</li>
+        <li><b>Hulling and polishing</b> to take off the parchment</li>
+        <li><b>Grading and sorting</b> by size, weight and colour</li>
+      </ul>
+      <p class="grade-lbl">Bean grades, from screen sieves</p>
+      <div class="chips" role="tablist" aria-label="Bean grade">
+        <button type="button" role="tab" data-grade="aa" aria-selected="false">AA</button>
+        <button type="button" role="tab" data-grade="a" aria-selected="true">A</button>
+        <button type="button" role="tab" data-grade="b" aria-selected="false">B</button>
+        <button type="button" role="tab" data-grade="pb" aria-selected="false">PB</button>
+        <button type="button" role="tab" data-grade="c" aria-selected="false">C</button>
+      </div>
+      <p class="grade-text" id="grade-text" aria-live="polite"><b>Grade A.</b> Large, even beans and the usual choice for quality filter coffee and roasting.</p>
+    </div>
+    <div class="v grade-art" data-view="grade" data-grade="a" aria-hidden="true">
+      <svg viewBox="0 0 300 220"><ellipse cx="150" cy="130" rx="130" ry="60" fill="#a8723f"/><ellipse cx="150" cy="122" rx="118" ry="50" fill="#6d6a63"/><g fill="#96a062"><ellipse cx="120" cy="120" rx="10" ry="14"/><ellipse cx="160" cy="110" rx="10" ry="14"/><ellipse cx="180" cy="130" rx="10" ry="14"/><ellipse cx="140" cy="135" rx="10" ry="14"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="blends" id="blends">
+  <div class="wrap blends-in">
+    <div class="v blend-art" data-view="blend" data-a="56" data-r="24" data-c="20" aria-hidden="true">
+      <svg viewBox="0 0 300 240"><rect x="40" y="40" width="100" height="170" rx="12" fill="#e8d5b5" opacity=".6"/><rect x="46" y="170" width="88" height="34" fill="#7a4126"/><rect x="46" y="130" width="88" height="40" fill="#2c160c"/><rect x="46" y="70" width="88" height="60" fill="#6b3c1e"/><path d="M190 120 h50 l-6 80 h-38z" fill="#cfd3d6"/></svg>
+    </div>
+    <div class="blend-copy">
+      <p class="eyebrow">Blend lab</p>
+      <h2>Mix your <em>own filter coffee.</em></h2>
+      <p>Arabica for aroma, Robusta for strength and body, chicory for that thick South Indian decoction. Move the sliders and watch the jar fill.</p>
+      <div class="presets" role="group" aria-label="Ready blends">
+        <button type="button" data-preset="80,70">Classic 80 : 20</button>
+        <button type="button" data-preset="100,100">Pure Arabica</button>
+        <button type="button" data-preset="70,30">Strong 70 : 30</button>
+        <button type="button" data-preset="100,50">No chicory</button>
+      </div>
+      <label class="slider" for="s-coffee"><span>Coffee <output id="o-coffee">80%</output></span>
+        <input id="s-coffee" type="range" min="50" max="100" step="5" value="80"></label>
+      <label class="slider" for="s-arabica"><span>Arabica share of the coffee <output id="o-arabica">70%</output></span>
+        <input id="s-arabica" type="range" min="0" max="100" step="10" value="70"></label>
+      <div class="mix" aria-live="polite">
+        <p><i class="sw a"></i>Arabica <b id="m-a">56%</b></p>
+        <p><i class="sw r"></i>Robusta <b id="m-r">24%</b></p>
+        <p><i class="sw c"></i>Chicory <b id="m-c">20%</b></p>
+      </div>
+      <p class="taste" id="taste"><b>Strong and smooth.</b> A thick decoction that stands up to milk and sugar.</p>
+      <a class="btn" href="#contact" id="blend-ask">Ask for this blend</a>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Our coffee</p>
+      <h2>Roasted this week, <em>packed fresh.</em></h2>
+      <p>Retail packs for shops and homes. Bulk and private-label sizes on request.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="v p-art" data-view="p1" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M60 180 V70 l15-25 h50 l15 25 V180z" fill="#2f1a12"/><rect x="72" y="95" width="56" height="60" fill="#f4e9d8"/></svg></div>
+        <h3>Whole bean Arabica</h3><p>Medium roast estate Arabica with a one-way valve, for grinding at home or in the café.</p><p class="price"><b>₹420</b> · 250 g</p></article>
+      <article class="card"><div class="v p-art" data-view="p2" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M60 180 V70 l15-25 h50 l15 25 V180z" fill="#c99c69"/><rect x="72" y="95" width="56" height="60" fill="#fff7ea"/></svg></div>
+        <h3>Filter ground coffee</h3><p>Pure coffee, medium grind, made for the steel filter or a drip machine.</p><p class="price"><b>₹360</b> · 250 g</p></article>
+      <article class="card"><div class="v p-art" data-view="p3" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="60" y="50" width="80" height="130" rx="6" fill="#a3241f"/><rect x="58" y="42" width="84" height="16" fill="#cfd3d6"/></svg></div>
+        <h3>Filter coffee with chicory</h3><p>Our classic 80 : 20 blend in a resealable tin. Thick, strong decoction.</p><p class="price"><b>₹295</b> · 500 g tin</p></article>
+      <article class="card"><div class="v p-art" data-view="p4" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="65" y="60" width="70" height="120" rx="10" fill="#5a2f17"/><rect x="68" y="40" width="64" height="22" fill="#a3241f"/></svg></div>
+        <h3>Instant coffee</h3><p>Spray-dried pure coffee granules that dissolve in seconds, hot or cold.</p><p class="price"><b>₹240</b> · 100 g jar</p></article>
+      <article class="card"><div class="v p-art" data-view="p5" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="50" y="60" width="80" height="110" fill="#e8d5b5"/><rect x="110" y="120" width="40" height="50" fill="#f4efe6"/></svg></div>
+        <h3>Drip bags</h3><p>Single-cup filter bags that hang on any mug. Good for travel and offices.</p><p class="price"><b>₹299</b> · box of 10</p></article>
+      <article class="card"><div class="v p-art" data-view="p6" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="40" y="70" width="60" height="110" fill="#cfd3d6"/><path d="M120 180 h60 l-8-80 h-44z" fill="#d4a64a"/></svg></div>
+        <h3>Filter coffee kit</h3><p>Steel filter, brass tumbler and dabara, with 250 g of our classic blend.</p><p class="price"><b>₹1,150</b> · kit</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="business" id="business">
+  <div class="wrap">
+    <div class="head light">
+      <p class="eyebrow">For business</p>
+      <h2>Your coffee, <em>roasted our way.</em></h2>
+      <p>We work with growers, cafés, hotels, offices, shops and brands that want their own label.</p>
+    </div>
+    <div class="biz">
+      <div class="biz-list">
+        <article><h3>Curing for growers</h3><p>Bring cherry or parchment. We cure, hull and grade it, and return clean green coffee with an outturn report.</p></article>
+        <article><h3>Private label</h3><p>Your blend, your brand. We roast, grind, pack and print, from 100 kg a month.</p></article>
+        <article><h3>Cafés and hotels</h3><p>Espresso and filter blends roasted to your taste, delivered fresh every week.</p></article>
+        <article><h3>Shops and distributors</h3><p>Retail packs, instant coffee and chicory blends at trade prices, with display boxes.</p></article>
+      </div>
+      <div class="cup-wrap">
+        <div class="v cup-art" data-view="cup" aria-hidden="true"><svg viewBox="0 0 400 180"><rect x="10" y="110" width="380" height="20" fill="#a8723f"/><g fill="#f7f3ec"><ellipse cx="60" cy="100" rx="30" ry="14"/><ellipse cx="130" cy="100" rx="30" ry="14"/><ellipse cx="200" cy="100" rx="30" ry="14"/><ellipse cx="270" cy="100" rx="30" ry="14"/><ellipse cx="340" cy="100" rx="30" ry="14"/></g></svg></div>
+        <p class="cup-cap"><b>Every batch is cupped.</b> We taste each roast against a sample from the last one before it is packed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="info">
+      <p class="eyebrow">Visit or write</p>
+      <h2>Come for a <em>cup at the works.</em></h2>
+      <p>Tastings and factory visits by appointment. Tell us what you need and we send samples.</p>
+      <table class="hours">
+        <tr><th scope="row">Roastery and office</th><td>Mon to Sat, 9 AM to 6 PM</td></tr>
+        <tr><th scope="row">Curing yard</th><td>Nov to Mar, during the harvest</td></tr>
+        <tr><th scope="row">Factory shop</th><td>Mon to Sat, 10 AM to 7 PM</td></tr>
+      </table>
+      <p class="contact-line">Plot 00, Sample Industrial Area, Sample City</p>
+      <p class="contact-line"><b>+91 00000 00000</b> · <b>hello@kaapivana.example</b></p>
+    </div>
+    <form class="enq" id="enq" novalidate>
+      <h3>Trade enquiry</h3>
+      <div class="two">
+        <div><label for="e-name">Your name</label><input id="e-name" autocomplete="name" required></div>
+        <div><label for="e-co">Business name</label><input id="e-co" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div><label for="e-phone">Mobile number</label><input id="e-phone" inputmode="tel" autocomplete="tel" required placeholder="10 digits"></div>
+        <div><label for="e-type">I am looking for</label>
+          <select id="e-type">
+            <option>Filter coffee and blends</option>
+            <option>Whole beans or ground coffee</option>
+            <option>Instant coffee</option>
+            <option>Private label</option>
+            <option>Curing my estate coffee</option>
+            <option>Green coffee</option>
+          </select></div>
+      </div>
+      <label for="e-qty">Quantity a month</label>
+      <select id="e-qty"><option>Up to 25 kg</option><option>25 to 100 kg</option><option>100 to 500 kg</option><option>More than 500 kg</option></select>
+      <label for="e-msg">Message</label><textarea id="e-msg" rows="3"></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-msg" id="enq-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p><b>Kaapivana Coffee Works</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The company name, figures, prices, address and contact details are placeholders. The roaster, the coffee plant, the curing yard, the products and everything else you see in 3D are drawn in the browser.</p>
+      <ul class="soc" aria-label="Social media (links go here)">
+        <li><span title="Instagram link goes here">Instagram</span></li><li><span title="Facebook link goes here">Facebook</span></li><li><span title="YouTube link goes here">YouTube</span></li><li><span title="WhatsApp link goes here">WhatsApp</span></li>
+      </ul>
+    </div>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
