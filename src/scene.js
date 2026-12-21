@@ -773,6 +773,46 @@ function diamondRing() {
   return holder;
 }
 
+function castingTree() {
+  // A gold casting tree with rings and a small stone, for the jewellery maker site card.
+  const g = new THREE.Group();
+  const gold = std(0xefbf5a, { metalness: 1, roughness: 0.15 });
+  const rubber = std(0x1d2b4a, { roughness: 0.5 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.54, 0.08, 40), rubber);
+  base.position.y = 0.04;
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.3, 0.2, 32), gold);
+  cone.position.y = 0.18;
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 1.4, 16), gold);
+  stem.position.y = 0.98;
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), gold);
+  cap.position.y = 1.68;
+  g.add(base, cone, stem, cap);
+  const up = new THREE.Vector3(0, 1, 0), zA = new THREE.Vector3(0, 0, 1);
+  for (let t = 0; t < 4; t++) {
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + t * 0.6, e = 0.55;
+      const d = new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e));
+      const L = 0.3 - t * 0.03;
+      const s = new THREE.Vector3(0, 0.45 + t * 0.3, 0);
+      const br = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, L, 8), gold);
+      br.position.copy(s).addScaledVector(d, L / 2);
+      br.quaternion.setFromUnitVectors(up, d);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.022, 10, 28), gold);
+      ring.position.copy(s).addScaledVector(d, L + 0.07);
+      ring.quaternion.setFromUnitVectors(zA, new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)));
+      g.add(br, ring);
+    }
+  }
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.08), std(0xe8f0ff, { metalness: 1, roughness: 0, flatShading: true }));
+  gem.position.y = 1.8;
+  g.add(gem);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.y = -0.9;
+  holder.scale.setScalar(1.05);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1097,9 +1137,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1114,7 +1154,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
