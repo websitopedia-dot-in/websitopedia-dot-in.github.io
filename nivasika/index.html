@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivasika Developers · Apartments, villas and commercial spaces</title>
+<meta name="description" content="A concept site for a residential and commercial building developer: apartments, gated villas and shops, a layout plan and furnished flat plans, shown in interactive 3D.">
+<meta name="theme-color" content="#1b2428">
+<meta property="og:title" content="Nivasika Developers">
+<meta property="og:description" content="Watch a tower rise floor by floor, walk the layout plan and look inside every flat, all in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/nivasika/">
+<link rel="canonical" href="https://websitopedia.in/nivasika/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<div class="topline">
+  <div class="wrap topline-in">
+    <span>Site office open <b>9 AM to 7 PM</b>, all days</span>
+    <span class="hide-sm">RERA number shown here once issued</span>
+    <span>Call <b>+91 00000 00000</b></span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Nivasika Developers, home">
+      <img class="logo-mark" src="favicon.svg" width="42" height="42" alt="">
+      <span class="logo-txt">NIVASIKA<small>developers</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#layout">Layout</a>
+      <a href="#homes">Homes</a>
+      <a href="#build">How we build</a>
+      <a href="#emi">EMI</a>
+      <a class="btn sm" href="#visit">Book a site visit</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top" data-stage="1">
+  <div class="sky" aria-hidden="true"><span class="sun"></span></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Apartments · Villas · Commercial</p>
+      <h1>Homes that rise <em>on a promise.</em></h1>
+      <p class="lead">Nivasika builds apartments, gated villas and shopping spaces with clear titles, approved plans and a build schedule you can follow floor by floor, right up to the day we hand you the keys.</p>
+      <div class="cta">
+        <a class="btn" href="#visit">Book a site visit</a>
+        <a class="btn ghost" href="#homes">See floor plans</a>
+      </div>
+      <div class="stage">
+        <p class="stage-lbl">Watch Crest Residency rise</p>
+        <div class="stage-btns" role="group" aria-label="Construction stage">
+          <button type="button" data-stage="1" aria-pressed="true"><span>01</span>Foundation</button>
+          <button type="button" data-stage="2" aria-pressed="false"><span>02</span>Structure</button>
+          <button type="button" data-stage="3" aria-pressed="false"><span>03</span>Finishing</button>
+          <button type="button" data-stage="4" aria-pressed="false"><span>04</span>Handover</button>
+        </div>
+        <div class="stage-bar" aria-hidden="true"><i></i></div>
+        <p class="stage-text" id="stage-text" aria-live="polite"><b>Foundation.</b> Soil test, piling and a reinforced raft come first, checked by an outside engineer before a single column goes up.</p>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-stage="1" aria-hidden="true">
+      <svg viewBox="0 0 420 420"><rect x="20" y="370" width="380" height="16" fill="#8c6c4b"/><rect x="110" y="80" width="200" height="290" fill="#efe6d6"/><g fill="#34515c"><rect x="128" y="100" width="30" height="24"/><rect x="178" y="100" width="30" height="24"/><rect x="228" y="100" width="30" height="24"/><rect x="128" y="150" width="30" height="24"/><rect x="178" y="150" width="30" height="24"/><rect x="228" y="150" width="30" height="24"/><rect x="128" y="200" width="30" height="24"/><rect x="178" y="200" width="30" height="24"/><rect x="228" y="200" width="30" height="24"/><rect x="128" y="250" width="30" height="24"/><rect x="178" y="250" width="30" height="24"/><rect x="228" y="250" width="30" height="24"/></g><rect x="104" y="80" width="8" height="290" fill="#e8902c"/><rect x="350" y="30" width="8" height="340" fill="#f2b705"/><rect x="190" y="30" width="200" height="8" fill="#f2b705"/></svg>
+    </div>
+  </div>
+</section>
+
+<ul class="stats wrap" aria-label="The company in numbers (sample figures)">
+  <li><b>3</b>projects, one launching soon</li>
+  <li><b>212</b>homes planned</li>
+  <li><b>6.5</b>acres under development</li>
+  <li><b>100%</b>legal papers shared before booking</li>
+</ul>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Our projects</p>
+      <h2>Three addresses, <em>one standard.</em></h2>
+      <p>Each project is planned for light, air and Vastu, and built with the same materials list. Drag any model to turn it.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="v card-art" data-view="pr1" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="20" y="130" width="160" height="10" fill="#86a85d"/><rect x="50" y="30" width="44" height="100" fill="#efe6d6"/><rect x="108" y="46" width="44" height="84" fill="#efe6d6"/><rect x="46" y="30" width="4" height="100" fill="#e8902c"/></svg></div>
+        <div class="card-body"><p class="tag live">Under construction</p><h3>Nivasika Crest Residency</h3><p>Twin towers of 2 and 3 BHK flats with stilt parking, a clubhouse, a pool and a landscaped podium.</p><p class="meta">G+12 · 2 &amp; 3 BHK · from ₹42 lakh</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="pr2" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="10" y="130" width="180" height="10" fill="#86a85d"/><g fill="#efe6d6"><rect x="22" y="84" width="44" height="46"/><rect x="78" y="84" width="44" height="46"/><rect x="134" y="84" width="44" height="46"/></g><g fill="#2e6475"><path d="M18 86 L44 62 L70 86Z"/><path d="M130 86 L156 62 L182 86Z"/></g><path d="M74 86 L100 62 L126 86Z" fill="#e8902c"/></svg></div>
+        <div class="card-body"><p class="tag soon">Launching soon</p><h3>Nivasika Green Villas</h3><p>Gated duplex villas with private gardens, a pooja room on every ground floor and a park at the centre.</p><p class="meta">40 villas · 4 BHK duplex · from ₹1.35 crore</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="pr3" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="10" y="130" width="180" height="10" fill="#d8cfbf"/><rect x="40" y="100" width="120" height="30" fill="#24343b"/><rect x="44" y="30" width="112" height="70" fill="#8fb6c8"/><rect x="60" y="20" width="80" height="14" fill="#24343b"/></svg></div>
+        <div class="card-body"><p class="tag done">Ready to move in</p><h3>Nivasika Square</h3><p>Shops at street level and offices above, with lift access, power backup and parking in front.</p><p class="meta">32 shops &amp; offices · lease or buy</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="layout" id="layout">
+  <div class="wrap layout-in">
+    <div class="layout-copy">
+      <p class="eyebrow">Layout plan</p>
+      <h2>Walk the whole site <em>before it's built.</em></h2>
+      <p>This is how a Nivasika community fits together: towers, villas, a clubhouse, a big central park and one guarded gate. Tap a part to lift it out of the plan.</p>
+      <div class="chips" role="group" aria-label="Parts of the layout">
+        <button type="button" data-zone="towers" aria-pressed="false">Towers</button>
+        <button type="button" data-zone="villas" aria-pressed="false">Villas</button>
+        <button type="button" data-zone="club" aria-pressed="false">Clubhouse &amp; pool</button>
+        <button type="button" data-zone="park" aria-pressed="false">Central park</button>
+        <button type="button" data-zone="gate" aria-pressed="false">Gate &amp; security</button>
+      </div>
+      <p class="zone-text" id="zone-text" aria-live="polite">A 30 ft ring road runs round the inside of the wall, so no car ever needs to cross the park.</p>
+    </div>
+    <div class="v plan-art" data-view="plan" data-zone="" aria-hidden="true">
+      <svg viewBox="0 0 400 300"><rect x="10" y="10" width="380" height="280" fill="#86a85d"/><rect x="30" y="30" width="340" height="240" fill="none" stroke="#4b5056" stroke-width="16"/><rect x="50" y="50" width="110" height="90" fill="#efe6d6"/><rect x="170" y="50" width="80" height="80" fill="#45b2cc"/><rect x="270" y="50" width="80" height="200" fill="#5f8642"/><rect x="50" y="160" width="200" height="90" fill="#5f8642"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="homes" id="homes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Floor plans</p>
+      <h2>Look inside <em>every home.</em></h2>
+      <p>The walls are cut at waist height so you can see each room furnished. Pick a home type, then drag to turn it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Home type">
+      <button type="button" role="tab" data-unit="2bhk" aria-selected="true">2 BHK flat</button>
+      <button type="button" role="tab" data-unit="3bhk" aria-selected="false">3 BHK flat</button>
+      <button type="button" role="tab" data-unit="villa" aria-selected="false">Villa, ground floor</button>
+    </div>
+    <div class="homes-in">
+      <div class="v unit-art" data-view="unit" data-unit="2bhk" aria-hidden="true">
+        <svg viewBox="0 0 400 320"><rect x="20" y="20" width="360" height="280" fill="#efebe4" stroke="#f1ebdf" stroke-width="8"/><line x1="200" y1="20" x2="200" y2="300" stroke="#f1ebdf" stroke-width="8"/><line x1="20" y1="160" x2="380" y2="160" stroke="#f1ebdf" stroke-width="8"/><rect x="220" y="40" width="120" height="90" fill="#c99a69"/><rect x="60" y="200" width="110" height="40" fill="#5f8592"/></svg>
+      </div>
+      <div class="unit-info" id="unit-info" aria-live="polite">
+        <h3 data-f="name">2 BHK flat</h3>
+        <p data-f="note">Two bedrooms on the quiet side, a living and dining room that opens to a full-width balcony.</p>
+        <dl>
+          <div><dt>Carpet area</dt><dd data-f="area">about 770 sq ft</dd></div>
+          <div><dt>Balcony</dt><dd data-f="extra">128 sq ft</dd></div>
+          <div><dt>Facing</dt><dd data-f="face">East or west</dd></div>
+          <div><dt>Price from</dt><dd data-f="price">₹42 lakh</dd></div>
+        </dl>
+        <p class="fine">Room sizes shown on the plan are for this sample. Prices are placeholders and leave out registration and GST.</p>
+        <a class="btn" href="#visit">Ask for the brochure</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How we build</p>
+      <h2>What goes into <em>the walls.</em></h2>
+      <p>The same specification sheet is attached to every sale agreement, so what you see here is what you get.</p>
+    </div>
+    <ol class="spec">
+      <li><b>Structure</b>RCC framed structure designed for the local seismic zone, with M25 grade concrete and branded steel.</li>
+      <li><b>Walls</b>Solid block walls with double-coat plaster outside and smooth putty finish inside.</li>
+      <li><b>Flooring</b>Vitrified tiles in living and bedrooms, anti-skid tiles in baths and balconies, granite steps.</li>
+      <li><b>Kitchen</b>Granite platform with a steel sink, dado tiles up to two feet, and points for chimney and purifier.</li>
+      <li><b>Doors &amp; windows</b>Teak frame main door, flush inner doors, and UPVC windows with mosquito mesh.</li>
+      <li><b>Electrical</b>Concealed copper wiring, modular switches, AC points in all bedrooms and full power backup for common areas.</li>
+      <li><b>Water</b>Borewell and municipal supply, an underground sump, overhead tank and rainwater harvesting pits.</li>
+      <li><b>Safety</b>Gated entry with CCTV, intercom to every home, fire hydrants and two lifts per tower.</li>
+    </ol>
+    <div class="trust">
+      <p><b>Clear title</b>Title search and legal opinion shared with every buyer.</p>
+      <p><b>Approved plans</b>Building plan approval number printed on the brochure.</p>
+      <p><b>Bank loans</b>Project approved with leading banks for home loans.</p>
+      <p><b>Monthly updates</b>Photos of your tower on WhatsApp every month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="emi" id="emi">
+  <div class="wrap emi-in">
+    <div class="emi-copy">
+      <p class="eyebrow">Plan your budget</p>
+      <h2>Your monthly EMI, <em>worked out.</em></h2>
+      <p>Move the sliders to see a rough monthly payment. Your bank will give you the exact figure.</p>
+    </div>
+    <form class="emi-box" id="emi-form" onsubmit="return false">
+      <label>Home price <output data-o="price">₹62,00,000</output><input type="range" name="price" min="2000000" max="20000000" step="100000" value="6200000"></label>
+      <label>Down payment <output data-o="down">20%</output><input type="range" name="down" min="10" max="50" step="5" value="20"></label>
+      <label>Interest rate, a year <output data-o="rate">8.5%</output><input type="range" name="rate" min="7" max="12" step="0.1" value="8.5"></label>
+      <label>Loan term <output data-o="years">20 years</output><input type="range" name="years" min="5" max="30" step="1" value="20"></label>
+      <div class="emi-out">
+        <p>Monthly EMI <b id="emi-val">₹43,000</b></p>
+        <p class="small">Loan <span id="emi-loan">₹49,60,000</span> · Total interest <span id="emi-int">₹53,70,000</span></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="where" id="location">
+  <div class="wrap where-in">
+    <div>
+      <p class="eyebrow">Location</p>
+      <h2>Close to everything <em>you need.</em></h2>
+      <p>Crest Residency sits off the main road on Sample Nagar, a short ride from the bus stand and the railway station.</p>
+    </div>
+    <ul class="dist">
+      <li><b>2 min</b>National highway</li>
+      <li><b>8 min</b>Railway station</li>
+      <li><b>5 min</b>Schools and colleges</li>
+      <li><b>10 min</b>Hospitals</li>
+      <li><b>6 min</b>Market and malls</li>
+      <li><b>40 min</b>Nearest airport</li>
+    </ul>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div class="v key-art" data-view="key" data-done="0" aria-hidden="true">
+      <svg viewBox="0 0 260 300"><path d="M40 260 L40 140 L110 80 L180 140 L180 260Z" fill="#e8902c"/><rect x="66" y="150" width="88" height="88" fill="#24343b"/><text x="110" y="208" fill="#f7f2e8" font-size="54" text-anchor="middle" font-family="Arial Black, sans-serif">N</text><circle cx="200" cy="80" r="22" fill="none" stroke="#c9a04a" stroke-width="10"/><rect x="194" y="100" width="12" height="120" fill="#c9a04a"/></svg>
+    </div>
+    <div class="visit-copy">
+      <p class="eyebrow">Site visit</p>
+      <h2>Come see it <em>for yourself.</em></h2>
+      <p>Pick a day and we'll pick you up, walk you through the site and the sample flat, and share every legal paper.</p>
+      <form class="visit-form" id="visit-form" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>Interested in
+          <select name="type"><option>2 BHK flat</option><option>3 BHK flat</option><option>Villa</option><option>Shop or office</option></select>
+        </label>
+        <label>Visit date<input name="date" type="date" required></label>
+        <label class="check"><input type="checkbox" name="pickup" checked> Pick me up from home</label>
+        <button class="btn" type="submit">Book my visit</button>
+        <p class="form-msg" id="visit-msg" aria-live="polite">This is a demo form. Nothing is sent anywhere.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="logo-txt light">NIVASIKA<small>developers</small></p>
+      <p>Site office: Sample Nagar, Main Road, Your City<br>+91 00000 00000 · hello@nivasika.example</p>
+    </div>
+    <div>
+      <p>Nivasika Developers is a made-up company. This is a concept website by Websitopedia, and every name, figure, price, plan and contact on it is a placeholder.</p>
+      <p><a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js" defer></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
