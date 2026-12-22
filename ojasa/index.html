@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ojasa Fitness Club · Gym, CrossFit, yoga and personal training</title>
+<meta name="description" content="A concept site for a neighbourhood gym: weight training, CrossFit and HIIT, indoor cycling, yoga, aerobics, personal training and nutrition coaching, shown in interactive 3D.">
+<meta name="theme-color" content="#111315">
+<meta property="og:title" content="Ojasa Fitness Club">
+<meta property="og:description" content="Load the bar, walk the gym floor and pick a membership card, all in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/ojasa/">
+<link rel="canonical" href="https://websitopedia.in/ojasa/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<div class="topline">
+  <div class="wrap topline-in">
+    <span>Open <b>5:30 AM to 10 PM</b>, Mon to Sat</span>
+    <span class="hide-sm">Separate <b>women's batches</b> every day</span>
+    <span>Call <b>+91 00000 00000</b></span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Ojasa Fitness Club, home">
+      <img class="logo-mark" src="favicon.svg" width="42" height="42" alt="">
+      <span class="logo-txt">OJASA<small>fitness club</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#programs">Programs</a>
+      <a href="#floor">The floor</a>
+      <a href="#schedule">Classes</a>
+      <a href="#plans">Plans</a>
+      <a href="#coaching">Coaching</a>
+      <a class="btn sm" href="#contact">Free trial</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Gym &amp; fitness studio</p>
+      <h1>Stronger <em>every</em> single day.</h1>
+      <p class="lead">Ojasa is a full gym and class studio: free weights and machines, CrossFit and HIIT, indoor cycling, yoga and aerobics, with certified coaches on the floor from early morning to late night.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Book a free trial</a>
+        <a class="btn ghost" href="#plans">See plans</a>
+      </div>
+      <div class="load">
+        <p class="load-lbl">Load the bar</p>
+        <div class="load-btns" role="group" aria-label="Weight on the bar">
+          <button type="button" data-load="20" aria-pressed="true">20 kg</button>
+          <button type="button" data-load="60" aria-pressed="false">60 kg</button>
+          <button type="button" data-load="100" aria-pressed="false">100 kg</button>
+          <button type="button" data-load="140" aria-pressed="false">140 kg</button>
+        </div>
+        <p class="load-text" id="load-text" aria-live="polite"><b>Day one: the empty bar.</b> Every lifter starts here. Your coach teaches the squat, press and deadlift with just the 20 kg bar.</p>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="hero" data-load="20" aria-hidden="true">
+      <svg viewBox="0 0 420 380"><rect x="20" y="330" width="380" height="14" fill="#25282c"/><rect x="118" y="40" width="14" height="290" fill="#2c3035"/><rect x="288" y="40" width="14" height="290" fill="#2c3035"/><rect x="118" y="34" width="184" height="14" fill="#2c3035"/><rect x="40" y="128" width="340" height="6" fill="#c9cdd2"/><rect x="60" y="96" width="18" height="70" rx="4" fill="#2a6fdb"/><rect x="342" y="96" width="18" height="70" rx="4" fill="#2a6fdb"/><rect x="180" y="46" width="60" height="20" fill="#07090a"/><text x="210" y="61" fill="#c6f432" font-size="13" text-anchor="middle" font-family="Impact, sans-serif">20 KG</text></svg>
+    </div>
+  </div>
+</section>
+
+<ul class="stats wrap" aria-label="The gym in numbers (sample figures)">
+  <li><b>6,000</b>sq ft training floor</li>
+  <li><b>10</b>class types a week</li>
+  <li><b>8</b>certified coaches</li>
+  <li><b>16.5</b>hours open a day</li>
+</ul>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Programs</p>
+      <h2>Train the way <em>you like.</em></h2>
+      <p>Lift on your own, join a class or work one to one with a coach. Drag any picture to turn it.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="v card-art" data-view="p1" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="40" y="80" width="120" height="12" fill="#141518"/><rect x="60" y="92" width="6" height="40" fill="#1b1e22"/><rect x="134" y="92" width="6" height="40" fill="#1b1e22"/><rect x="30" y="130" width="40" height="8" fill="#16181b"/></svg></div>
+        <div class="card-body"><p class="tag">Strength</p><h3>Weight training</h3><p>Dumbbells up to 50 kg, barbells, racks and plate-loaded machines, with a coach to set your plan.</p><p class="meta">Open gym, all day</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="p2" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="40" y="70" width="60" height="60" fill="#b9864f"/><circle cx="70" cy="56" r="14" fill="#16181b"/><path d="M110 130 q20 -20 40 0 t40 0" stroke="#2b2f35" stroke-width="6" fill="none"/></svg></div>
+        <div class="card-body"><p class="tag">Burn</p><h3>CrossFit &amp; HIIT</h3><p>Short, hard group workouts with kettlebells, boxes, ropes and bodyweight moves, scaled to your level.</p><p class="meta">45 minutes · 3 batches a day</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="p3" aria-hidden="true"><svg viewBox="0 0 200 160"><circle cx="130" cy="110" r="24" fill="#c9cdd2"/><path d="M60 130 L100 80 L130 110 M100 80 L90 50 M120 90 L140 50" stroke="#1b1e22" stroke-width="7" fill="none"/></svg></div>
+        <div class="card-body"><p class="tag">Cardio</p><h3>Indoor cycling</h3><p>Music-led spin classes on studio bikes. Climb, sprint and sweat, and set your own resistance.</p><p class="meta">40 minutes · morning and evening</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="p4" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="50" y="110" width="100" height="10" fill="#1fa6a0" transform="skewX(-30)"/><rect x="140" y="80" width="40" height="18" rx="9" fill="#c6f432"/></svg></div>
+        <div class="card-body"><p class="tag">Mobility</p><h3>Yoga</h3><p>Hatha and power yoga for flexibility, balance and recovery, with mats, blocks and straps provided.</p><p class="meta">60 minutes · daily at 6:30 AM</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="p5" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="30" y="100" width="110" height="14" fill="#2b2e33"/><rect x="36" y="114" width="20" height="12" fill="#c6f432"/><rect x="114" y="114" width="20" height="12" fill="#c6f432"/><rect x="150" y="60" width="34" height="60" fill="#1b1e22"/><circle cx="167" cy="96" r="11" fill="#2b2e33"/></svg></div>
+        <div class="card-body"><p class="tag">Dance &amp; cardio</p><h3>Aerobics &amp; Zumba</h3><p>Step, dance and toning sessions to upbeat music. A happy way to keep fit, no experience needed.</p><p class="meta">50 minutes · women's batch at 11 AM</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="p6" aria-hidden="true"><svg viewBox="0 0 200 160"><rect x="60" y="30" width="44" height="60" fill="#1b1e22"/><rect x="80" y="90" width="4" height="40" fill="#c9cdd2"/><circle cx="140" cy="112" r="20" fill="#16181b"/></svg></div>
+        <div class="card-body"><p class="tag">One to one</p><h3>Personal training</h3><p>A coach who plans every session, tracks your numbers and keeps you on time, at the hour you choose.</p><p class="meta">12 or 24 sessions a month</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="floor" id="floor">
+  <div class="wrap">
+    <div class="head light">
+      <p class="eyebrow">Walk the floor</p>
+      <h2>Everything you need, <em>under one roof.</em></h2>
+      <p>Five zones, laid out so you never wait long for a machine. Pick a zone to see what is there.</p>
+    </div>
+    <div class="chips dark" role="tablist" aria-label="Zones">
+      <button type="button" role="tab" data-zone="cardio" aria-selected="true">Cardio</button>
+      <button type="button" role="tab" data-zone="weights" aria-selected="false">Free weights</button>
+      <button type="button" role="tab" data-zone="machines" aria-selected="false">Machines</button>
+      <button type="button" role="tab" data-zone="functional" aria-selected="false">Functional</button>
+      <button type="button" role="tab" data-zone="studio" aria-selected="false">Studio</button>
+    </div>
+    <div class="v floor-art" data-view="floor" data-zone="cardio" aria-hidden="true">
+      <svg viewBox="0 0 600 300"><rect x="20" y="30" width="560" height="250" fill="#16181b"/><rect x="30" y="40" width="190" height="110" fill="#3a4515"/><rect x="230" y="40" width="190" height="110" fill="#30343a"/><rect x="430" y="40" width="140" height="110" fill="#30343a"/><rect x="30" y="160" width="290" height="110" fill="#30343a"/><rect x="330" y="160" width="240" height="110" fill="#30343a"/></svg>
+    </div>
+    <p class="zone-text" id="zone-text" aria-live="polite"><b>Cardio.</b> Treadmills, cross trainers, rowers and bikes, each with its own screen and fan, facing the windows.</p>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Class timetable</p>
+      <h2>Find a class <em>that fits your day.</em></h2>
+      <p>Classes are included in every plan. Pick a day to see its classes. Timings are samples.</p>
+    </div>
+    <div class="days" role="tablist" aria-label="Day of the week">
+      <button type="button" role="tab" data-day="0" aria-selected="true">Mon</button>
+      <button type="button" role="tab" data-day="1" aria-selected="false">Tue</button>
+      <button type="button" role="tab" data-day="2" aria-selected="false">Wed</button>
+      <button type="button" role="tab" data-day="3" aria-selected="false">Thu</button>
+      <button type="button" role="tab" data-day="4" aria-selected="false">Fri</button>
+      <button type="button" role="tab" data-day="5" aria-selected="false">Sat</button>
+      <button type="button" role="tab" data-day="6" aria-selected="false">Sun</button>
+    </div>
+    <ul class="slots" id="slots" aria-live="polite"></ul>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap plans-in">
+    <div class="plans-copy">
+      <p class="eyebrow">Membership plans</p>
+      <h2>One card. <em>Every class.</em></h2>
+      <p>Every plan gets the full gym, all group classes, a fitness check on day one and a starter plan from a coach. Prices are samples.</p>
+      <div class="plan-list" role="radiogroup" aria-label="Plan">
+        <button type="button" role="radio" data-plan="month" aria-checked="true"><span>Monthly</span><b>&#8377;1,500</b><small>a month</small></button>
+        <button type="button" role="radio" data-plan="quarter" aria-checked="false"><span>Quarterly</span><b>&#8377;4,000</b><small>3 months</small></button>
+        <button type="button" role="radio" data-plan="half" aria-checked="false"><span>Half yearly</span><b>&#8377;7,000</b><small>6 months</small><i>Popular</i></button>
+        <button type="button" role="radio" data-plan="year" aria-checked="false"><span>Yearly</span><b>&#8377;12,000</b><small>12 months</small><i>Best value</i></button>
+      </div>
+      <p class="plan-text" id="plan-text" aria-live="polite"><b>Monthly.</b> Try us out with no long commitment. Freeze up to 5 days if you travel.</p>
+      <a class="btn" href="#contact" id="plan-ask">Join with this plan</a>
+    </div>
+    <div class="v card3d-art" data-view="card" data-plan="month" aria-hidden="true">
+      <svg viewBox="0 0 400 320"><rect x="80" y="40" width="240" height="150" rx="12" fill="#2a2f35"/><text x="110" y="100" fill="#c6f432" font-size="40" font-family="Impact, sans-serif">OJASA</text><rect x="180" y="210" width="40" height="90" fill="#2c3035"/><ellipse cx="200" cy="210" rx="34" ry="8" fill="#c6f432"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="coaching" id="coaching">
+  <div class="wrap coach-in">
+    <div class="v meal-art" data-view="meal" aria-hidden="true">
+      <svg viewBox="0 0 400 300"><rect x="60" y="120" width="220" height="120" rx="10" fill="#c9cdd2"/><rect x="70" y="130" width="110" height="100" fill="#f6f3ea"/><circle cx="230" cy="160" r="26" fill="#e9a72c"/><rect x="300" y="110" width="40" height="110" rx="8" fill="#f4f6f3"/></svg>
+    </div>
+    <div class="coach-copy">
+      <p class="eyebrow">Coaching &amp; nutrition</p>
+      <h2>Real food. <em>Real results.</em></h2>
+      <p>Training is half the work. Our coaches build an eating plan around home food you already like, with no costly powders needed.</p>
+      <div class="offers">
+        <div><h3>Nutrition consulting</h3><p>A simple meal plan for fat loss, muscle gain or energy, checked every two weeks.</p></div>
+        <div><h3>Women-only batches</h3><p>Morning and afternoon slots with women coaches, for weights and classes.</p></div>
+        <div><h3>Private lessons</h3><p>Learn a skill one to one: Olympic lifts, first pull-up, mobility or posture.</p></div>
+        <div><h3>Sports conditioning</h3><p>Speed, strength and stamina plans for cricket, kabaddi, football and running.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coaches" id="coaches">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Your coaches</p>
+      <h2>People who <em>show up for you.</em></h2>
+      <p>Certified trainers who know your name and your numbers. Photos and names go here.</p>
+    </div>
+    <ul class="team">
+      <li><span class="ph" aria-hidden="true">01</span><h3>Coach name</h3><p>Head coach · strength and conditioning</p></li>
+      <li><span class="ph" aria-hidden="true">02</span><h3>Coach name</h3><p>Personal training · fat loss</p></li>
+      <li><span class="ph" aria-hidden="true">03</span><h3>Coach name</h3><p>Yoga and mobility · women's batch</p></li>
+      <li><span class="ph" aria-hidden="true">04</span><h3>Coach name</h3><p>CrossFit, HIIT and cycling</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="contact-copy">
+      <p class="eyebrow">Free trial</p>
+      <h2>Your first workout <em>is on us.</em></h2>
+      <p>Book a free day pass. A coach will show you around, check your fitness and help you pick a plan.</p>
+      <table class="hours">
+        <tr><th scope="row">Mon to Sat</th><td>5:30 AM to 10 PM</td></tr>
+        <tr><th scope="row">Sunday</th><td>7 AM to 12 noon</td></tr>
+      </table>
+      <p class="contact-line">First floor, Sample Building, Sample Road, Sample City</p>
+      <p class="contact-line"><b>+91 00000 00000</b> · <b>hello@ojasa.example</b></p>
+    </div>
+    <form class="enq" id="enq" novalidate>
+      <h3>Book a free trial</h3>
+      <div class="two">
+        <div><label for="e-name">Your name</label><input id="e-name" autocomplete="name" required></div>
+        <div><label for="e-phone">Mobile number</label><input id="e-phone" inputmode="tel" autocomplete="tel" required placeholder="10 digits"></div>
+      </div>
+      <div class="two">
+        <div><label for="e-goal">Your goal</label>
+          <select id="e-goal">
+            <option>Lose weight</option>
+            <option>Build muscle</option>
+            <option>Get stronger</option>
+            <option>Feel fit and flexible</option>
+            <option>Train for a sport</option>
+          </select></div>
+        <div><label for="e-time">Best time</label>
+          <select id="e-time">
+            <option>Early morning (5:30 to 8 AM)</option>
+            <option>Morning (8 AM to 12 noon)</option>
+            <option>Afternoon (12 to 5 PM)</option>
+            <option>Evening (5 to 10 PM)</option>
+          </select></div>
+      </div>
+      <label for="e-plan">Plan you are looking at</label>
+      <select id="e-plan">
+        <option value="month">Monthly</option>
+        <option value="quarter">Quarterly</option>
+        <option value="half">Half yearly</option>
+        <option value="year">Yearly</option>
+        <option value="pt">Personal training</option>
+      </select>
+      <button class="btn" type="submit">Book my free trial</button>
+      <p class="form-msg" id="enq-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p><b>Ojasa Fitness Club</b> is a concept website made by <a href="https://websitopedia.in/">Websitopedia</a>. The gym name, figures, prices, class times, coaches, address and contact details are placeholders. The rack, weights, bikes, gym floor and card you see in 3D are drawn in the browser.</p>
+      <ul class="soc" aria-label="Social media (links go here)">
+        <li><span title="Instagram link goes here">Instagram</span></li><li><span title="Facebook link goes here">Facebook</span></li><li><span title="YouTube link goes here">YouTube</span></li><li><span title="WhatsApp link goes here">WhatsApp</span></li>
+      </ul>
+    </div>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
