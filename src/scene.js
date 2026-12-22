@@ -885,6 +885,45 @@ function towerCrane() {
   return holder;
 }
 
+function containerShip() {
+  // A small container ship with stacked boxes and a bridge at the stern, for the trading site card.
+  const g = new THREE.Group();
+  const navy = std(0x17324a, { roughness: 0.45 });
+  const red = std(0x8f2d24, { roughness: 0.6 });
+  const white = std(0xf3f1ec, { roughness: 0.5 });
+  const L = 2.2, B = 0.56;
+  const s = new THREE.Shape();
+  s.moveTo(-L / 2, -B / 2); s.lineTo(L / 2 - 0.4, -B / 2);
+  s.quadraticCurveTo(L / 2 - 0.08, -B / 2, L / 2, 0);
+  s.quadraticCurveTo(L / 2 - 0.08, B / 2, L / 2 - 0.4, B / 2);
+  s.lineTo(-L / 2, B / 2); s.lineTo(-L / 2, -B / 2);
+  const hull = (d, mat, y) => {
+    const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 10 });
+    geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, mat); m.position.y = y; g.add(m);
+  };
+  hull(0.1, red, 0);
+  hull(0.24, navy, 0.1);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.36, 0.5), white);
+  bridge.position.set(-0.92, 0.52, 0); g.add(bridge);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, 0.44), std(0x23404f, { roughness: 0.1, metalness: 0.3 }));
+  win.position.set(-0.78, 0.62, 0); g.add(win);
+  const funnel = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 0.14), std(0xd24e2a, { roughness: 0.45 }));
+  funnel.position.set(-0.98, 0.78, 0); g.add(funnel);
+  const cols = [0xc4522b, 0x2c5d8a, 0x3f7d4e, 0x1f7a8c, 0xd9a636, 0x8d9399, 0xe4e1da, 0x7b2e3b];
+  let k = 0;
+  for (let tier = 0; tier < 2; tier++) for (const x of [-0.5, -0.1, 0.3]) for (const z of [-0.13, 0.13]) {
+    if (tier === 1 && x > 0.2 && z > 0) continue;
+    const c = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.17, 0.24), std(cols[(k++ * 3) % cols.length], { roughness: 0.6, metalness: 0.2 }));
+    c.position.set(x, 0.34 + 0.085 + tier * 0.17, z); g.add(c);
+  }
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0.05, -0.45, 0);
+  holder.scale.setScalar(1.25);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1209,9 +1248,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1226,7 +1265,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
