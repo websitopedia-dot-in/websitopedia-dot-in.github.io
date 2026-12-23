@@ -1004,6 +1004,45 @@ function plotFlag() {
   return holder;
 }
 
+function bookSprout() {
+  // An open book with a seedling growing from its pages, for the learning centre card.
+  const g = new THREE.Group();
+  const cover = std(0x1d3fa8, { roughness: 0.6 });
+  const paper = std(0xfbf8f0, { roughness: 0.85 });
+  for (const s of [-1, 1]) {
+    const c = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.05, 1.1), cover);
+    c.position.set(s * 0.41, 0.025, 0); c.rotation.z = s * 0.08; g.add(c);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.08, 1.02), paper);
+    p.position.set(s * 0.4, 0.1, 0); p.rotation.z = s * 0.1; g.add(p);
+    for (let i = 0; i < 4; i++) {
+      const l = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.005, 0.02), std(0x7aa0e0, { roughness: 0.8 }));
+      l.position.set(s * 0.42, 0.15 + s * 0, -0.3 + i * 0.18); l.rotation.z = s * 0.1; g.add(l);
+    }
+  }
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.55, 8), std(0x4c9a4f, { roughness: 0.6 }));
+  stem.position.set(0, 0.4, 0); g.add(stem);
+  const leafShape = new THREE.Shape();
+  leafShape.moveTo(0, 0); leafShape.bezierCurveTo(0.12, 0.08, 0.3, 0.1, 0.45, 0); leafShape.bezierCurveTo(0.3, -0.1, 0.12, -0.08, 0, 0);
+  const leafGeo = new THREE.ShapeGeometry(leafShape, 10);
+  leafGeo.scale(1.3, 1.6, 1);
+  for (const [s, y, col, r] of [[1, 0.55, 0x3aa76d, 0.5], [-1, 0.66, 0x7ccf8f, 0.45]]) {
+    const lf = new THREE.Mesh(leafGeo, std(col, { roughness: 0.6, side: THREE.DoubleSide }));
+    lf.position.set(0, y, 0); lf.rotation.set(0, s > 0 ? 0 : Math.PI, r); g.add(lf);
+  }
+  const bud = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), std(0xffd23f, { roughness: 0.5 }));
+  bud.position.set(0, 0.7, 0); g.add(bud);
+  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.8, 6), std(0xffd23f, { roughness: 0.5 }));
+  pencil.rotation.z = Math.PI / 2; pencil.rotation.y = 0.3; pencil.position.set(0.15, 0.05, 0.7); g.add(pencil);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.12, 6), std(0xe7c69a, { roughness: 0.8 }));
+  tip.rotation.z = -Math.PI / 2; tip.rotation.y = 0.3; tip.position.set(0.15 + Math.cos(0.3) * 0.46, 0.05, 0.7 - Math.sin(0.3) * 0.46); g.add(tip);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.5, 0);
+  holder.rotation.set(0.45, 0, 0);
+  holder.scale.setScalar(1.45);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1328,9 +1367,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1345,7 +1384,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
