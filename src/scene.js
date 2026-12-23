@@ -924,6 +924,52 @@ function containerShip() {
   return holder;
 }
 
+function beachHut() {
+  // A thatched beach cottage with a palm on a sand island and a ring of surf, for the beach resort card.
+  const g = new THREE.Group();
+  const sand = std(0xecd5a4, { roughness: 0.95 });
+  const sea = std(0x1fa4b3, { roughness: 0.15, metalness: 0.05 });
+  const foam = std(0xffffff, { roughness: 0.5 });
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.08, 48), sea);
+  water.position.y = 0.04; g.add(water);
+  const surf = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.025, 8, 48), foam);
+  surf.rotation.x = -Math.PI / 2; surf.position.y = 0.09; g.add(surf);
+  const isle = new THREE.Mesh(new THREE.SphereGeometry(0.85, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), sand);
+  isle.scale.y = 0.2; isle.position.y = 0.06; g.add(isle);
+  const hut = new THREE.Group(); hut.position.set(-0.12, 0.2, 0.05); g.add(hut);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.5), std(0xf7f1e3, { roughness: 0.85 }));
+  wall.position.y = 0.18; hut.add(wall);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.02), std(0x5e3a22, { roughness: 0.7 }));
+  door.position.set(0, 0.12, 0.255); hut.add(door);
+  const roofGeo = new THREE.ConeGeometry(0.58, 0.42, 4, 1); roofGeo.rotateY(Math.PI / 4);
+  const roof = new THREE.Mesh(roofGeo, std(0xb8894c, { roughness: 0.95 }));
+  roof.scale.set(1, 1, 0.85); roof.position.y = 0.57; hut.add(roof);
+  const trunkCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.08, 0.45, 0), new THREE.Vector3(0.22, 0.9, 0.02)]);
+  const palm = new THREE.Group(); palm.position.set(0.48, 0.18, -0.12); g.add(palm);
+  palm.add(new THREE.Mesh(new THREE.TubeGeometry(trunkCurve, 12, 0.035, 8, false), std(0x8f6c48, { roughness: 0.9 })));
+  const frondGeo = new THREE.PlaneGeometry(0.7, 0.16, 8, 1);
+  frondGeo.translate(0.35, 0, 0);
+  const fp = frondGeo.attributes.position;
+  for (let i = 0; i < fp.count; i++) { const x = fp.getX(i), y = fp.getY(i); fp.setXYZ(i, x, -0.5 * x * x, y * Math.sin(Math.PI * (0.1 + x / 0.7 * 0.9))); }
+  frondGeo.computeVertexNormals();
+  const leaf = std(0x3e9a4a, { roughness: 0.7, side: THREE.DoubleSide });
+  for (let i = 0; i < 7; i++) {
+    const f = new THREE.Mesh(frondGeo, leaf);
+    f.position.set(0.22, 0.9, 0.02); f.rotation.set(0, (i / 7) * Math.PI * 2, 0.2);
+    palm.add(f);
+  }
+  const umb = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.1, 12, 1, true), std(0xff7b54, { roughness: 0.6, side: THREE.DoubleSide }));
+  umb.position.set(0.32, 0.5, 0.48); g.add(umb);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.36, 6), std(0xc99a66));
+  pole.position.set(0.32, 0.3, 0.48); g.add(pole);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.55, 0);
+  holder.rotation.set(0.3, 0, 0);
+  holder.scale.setScalar(1.2);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1248,9 +1294,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1265,7 +1311,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

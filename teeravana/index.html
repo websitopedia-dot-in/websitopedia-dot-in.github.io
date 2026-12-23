@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teeravana Beach Resort · Cottages by the sea near Chirala</title>
+<meta name="description" content="A concept site for a beach resort near Chirala, Andhra Pradesh: thatched cottages, a pool, coastal food and handloom village walks, shown in interactive 3D.">
+<meta name="theme-color" content="#0b3d4a">
+<meta property="og:title" content="Teeravana Beach Resort">
+<meta property="og:description" content="Walk the beach, peek inside a cottage, see the meal on the leaf and send a booking request in a bottle, all in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websitopedia.in/teeravana/">
+<link rel="canonical" href="https://websitopedia.in/teeravana/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Teeravana Beach Resort, home">
+      <img class="logo-mark" src="favicon.svg" width="42" height="42" alt="">
+      <span class="logo-txt">Teeravana<small>beach resort &middot; Chirala</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#stays">Stays</a>
+      <a href="#dine">Food</a>
+      <a href="#do">Things to do</a>
+      <a href="#events">Events</a>
+      <a href="#reach">Getting here</a>
+      <a class="btn sm" href="#book">Book a stay</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top" data-zone="beach">
+  <div class="sky" aria-hidden="true"><span class="sun"></span><span class="moon"></span></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Beach cottages on the Bay of Bengal</p>
+      <h1>Wake up to the sea, <em>sleep under thatch.</em></h1>
+      <p class="lead">Teeravana is a small resort of lime-washed, thatched cottages a short walk from the sand near Chirala. Swim, eat fresh coastal food, sit by the fire at night, and go home with a handloom saree from the weavers' lanes in town.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Check dates</a>
+        <a class="btn ghost" href="#stays">See the cottages</a>
+      </div>
+      <div class="zones">
+        <p class="zones-lbl">Walk around the resort</p>
+        <div class="zone-btns" role="group" aria-label="Part of the resort">
+          <button type="button" data-zone="beach" aria-pressed="true">Beach</button>
+          <button type="button" data-zone="pool" aria-pressed="false">Pool</button>
+          <button type="button" data-zone="dine" aria-pressed="false">Sunset deck</button>
+          <button type="button" data-zone="bonfire" aria-pressed="false">Bonfire</button>
+        </div>
+        <p class="zone-text" id="zone-text" aria-live="polite"><b>The beach.</b> Umbrellas and loungers are set out on the sand every morning, and the catamaran goes out when the sea is calm.</p>
+      </div>
+    </div>
+    <div class="v hero-art" data-view="resort" data-zone="beach" aria-hidden="true">
+      <svg viewBox="0 0 440 300"><rect x="0" y="40" width="440" height="80" fill="#1fa4b3"/><rect x="0" y="110" width="440" height="60" fill="#ecd5a4"/><rect x="0" y="165" width="440" height="135" fill="#83b25d"/><g fill="#f7f1e3"><rect x="40" y="150" width="50" height="34"/><rect x="120" y="150" width="50" height="34"/><rect x="270" y="150" width="50" height="34"/><rect x="350" y="150" width="50" height="34"/></g><g fill="#b8894c"><path d="M30 152 L65 125 L100 152Z"/><path d="M110 152 L145 125 L180 152Z"/><path d="M260 152 L295 125 L330 152Z"/><path d="M340 152 L375 125 L410 152Z"/></g><rect x="170" y="220" width="100" height="44" rx="6" fill="#49d3dc"/><g fill="#ff7b54"><path d="M60 118 q20 -16 40 0z"/><path d="M150 118 q20 -16 40 0z"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<ul class="stats wrap" aria-label="The resort in numbers (sample figures)">
+  <li><b>18</b>thatched cottages and villas</li>
+  <li><b>3 min</b>walk from your door to the sand</li>
+  <li><b>2</b>places to eat, indoors and on the deck</li>
+  <li><b>24 h</b>front desk and room service</li>
+</ul>
+
+<section class="stays" id="stays">
+  <div class="wrap stays-in">
+    <div class="v cottage-art" data-view="cottage" data-stay="sea" data-roof="1" aria-hidden="true">
+      <svg viewBox="0 0 320 260"><rect x="40" y="110" width="240" height="110" fill="#f7f1e3"/><path d="M20 115 L160 30 L300 115Z" fill="#b8894c"/><rect x="70" y="150" width="90" height="50" rx="6" fill="#fbf8f1"/><rect x="70" y="150" width="90" height="16" fill="#ff9b74"/><rect x="190" y="160" width="60" height="40" fill="#9a6a3e"/></svg>
+    </div>
+    <div class="stays-copy">
+      <p class="eyebrow">Stays</p>
+      <h2>Three kinds of cottage, <em>all a short walk from the sea.</em></h2>
+      <p>Pick a stay to see inside. We have lifted the roof off so you can look around; drag to turn the cottage.</p>
+      <div class="tabs" role="tablist" aria-label="Type of stay">
+        <button type="button" role="tab" data-stay="sea" aria-selected="true">Sea Cottage</button>
+        <button type="button" role="tab" data-stay="family" aria-selected="false">Family Villa</button>
+        <button type="button" role="tab" data-stay="suite" aria-selected="false">Pool Suite</button>
+      </div>
+      <div class="stay-card" id="stay-card" aria-live="polite">
+        <h3 data-f="name">Sea Cottage</h3>
+        <p data-f="text">A cosy room for two with a queen bed, a reading corner and a veranda with two cane chairs, facing the palms and the sea breeze.</p>
+        <dl>
+          <div><dt>Sleeps</dt><dd data-f="sleeps">2 adults</dd></div>
+          <div><dt>Size</dt><dd data-f="size">320 sq ft + veranda</dd></div>
+          <div><dt>From</dt><dd data-f="price">₹4,800 a night</dd></div>
+        </dl>
+        <ul class="ticks" data-f="has"><li>Air conditioning</li><li>Rain shower</li><li>Breakfast included</li></ul>
+      </div>
+      <button class="link-btn" type="button" id="roof-btn" aria-pressed="true">Put the roof back on</button>
+      <p class="fine">Rates are sample figures, before taxes. Real rates change with the season.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dine" id="dine">
+  <div class="wrap dine-in">
+    <div class="dine-copy">
+      <p class="eyebrow">Food</p>
+      <h2>Andhra meals on a banana leaf, <em>and the catch of the day.</em></h2>
+      <p>Our kitchen cooks the food of coastal Andhra the way families here eat it at home. Pick a meal to see it served.</p>
+      <div class="tabs" role="tablist" aria-label="Meal">
+        <button type="button" role="tab" data-meal="andhra" aria-selected="true">Andhra meals</button>
+        <button type="button" role="tab" data-meal="seafood" aria-selected="false">Coastal catch</button>
+        <button type="button" role="tab" data-meal="tiffin" aria-selected="false">Morning tiffin</button>
+      </div>
+      <div class="menu-card" id="menu-card" aria-live="polite">
+        <p class="mc-time" data-f="time">Lunch, 12:30 to 3 PM</p>
+        <ul data-f="list"><li>Rice with ghee</li><li>Pappu (dal) and sambar</li><li>Rasam and curd</li><li>Beans poriyal</li><li>Gongura chutney and mango pickle</li><li>Papad and a sweet</li></ul>
+      </div>
+      <p class="fine">Sample menu. Veg and non-veg kitchens are kept apart.</p>
+    </div>
+    <div class="v leaf-art" data-view="leaf" data-meal="andhra" aria-hidden="true">
+      <svg viewBox="0 0 320 220"><ellipse cx="160" cy="120" rx="150" ry="80" fill="#9a6a3e"/><ellipse cx="160" cy="116" rx="130" ry="55" fill="#4fa046"/><circle cx="140" cy="116" r="26" fill="#fbf8f1"/><g fill="#d4d8dc"><circle cx="210" cy="96" r="14"/><circle cx="232" cy="124" r="14"/><circle cx="200" cy="140" r="14"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="do" id="do">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Things to do</p>
+      <h2>Days by the sea, <em>and a little of Chirala.</em></h2>
+      <p>The desk can set these up for you. Drag any model to turn it.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="v card-art" data-view="loom" aria-hidden="true"><svg viewBox="0 0 200 150"><g stroke="#9a6a3e" stroke-width="6"><path d="M40 130 V30 M160 130 V30 M40 30 H160"/></g><rect x="50" y="80" width="100" height="40" fill="#c2324a"/><rect x="50" y="80" width="14" height="40" fill="#123f4a"/><rect x="136" y="80" width="14" height="40" fill="#123f4a"/></svg></div>
+        <div class="card-body"><p class="tag">Half day</p><h3>Weavers' lanes walk</h3><p>Chirala is known for its cotton handloom. Visit a weaver's home, watch the shuttle fly and buy a saree or dupatta straight from the loom.</p><p class="meta">Guided walk with a local host</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="boat" aria-hidden="true"><svg viewBox="0 0 200 150"><circle cx="130" cy="70" r="26" fill="#ffb27a"/><rect x="0" y="100" width="200" height="50" fill="#1fa4b3"/><path d="M40 96 H160 L145 112 H55Z" fill="#2c7fb8"/><path d="M96 96 V30 L140 94Z" fill="#fff1d6"/></svg></div>
+        <div class="card-body"><p class="tag">Early morning</p><h3>Sunrise boat ride</h3><p>Go out with a fishing family from the nearby harbour as the sun comes up, then come back for breakfast on the deck.</p><p class="meta">Life jackets given · weather allowing</p></div>
+      </article>
+      <article class="card">
+        <div class="v card-art" data-view="games" aria-hidden="true"><svg viewBox="0 0 200 150"><ellipse cx="100" cy="120" rx="90" ry="22" fill="#ecd5a4"/><path d="M40 118 V50 M160 118 V50" stroke="#9a6a3e" stroke-width="4"/><rect x="40" y="52" width="120" height="22" fill="none" stroke="#0b3d4a" stroke-width="2"/><circle cx="120" cy="34" r="10" fill="#f5c04a"/></svg></div>
+        <div class="card-body"><p class="tag">Any time</p><h3>Beach games</h3><p>Volleyball, cricket, frisbee and sandcastles on the sand. Ask the desk for balls, buckets and spades for the children.</p><p class="meta">Free for guests</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap events-in">
+    <div>
+      <p class="eyebrow">Events</p>
+      <h2>Weddings, family functions <em>and team trips.</em></h2>
+      <p>Hold your sangeet on the lawn, your reception by the pool or a team outing with the whole resort to yourselves. Our team handles the stay, food, decor and music.</p>
+    </div>
+    <ul class="ev-list">
+      <li><b>Garden lawn</b>up to 250 guests</li>
+      <li><b>Poolside</b>up to 120 guests</li>
+      <li><b>Sunset deck</b>up to 40 guests</li>
+      <li><b>Full resort</b>18 cottages for your group</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reach" id="reach">
+  <div class="wrap reach-in">
+    <div>
+      <p class="eyebrow">Getting here</p>
+      <h2>On the coast, <em>close to town.</em></h2>
+      <p>Teeravana is on the beach road outside Chirala in Prakasam district. We can pick you up from the railway station or the airport.</p>
+    </div>
+    <ul class="dist">
+      <li><span>Chirala railway station</span><b>about 20 min</b></li>
+      <li><span>Weavers' lanes, Chirala town</span><b>about 20 min</b></li>
+      <li><span>Bapatla</span><b>about 40 min</b></li>
+      <li><span>Vijayawada airport</span><b>about 2.5 h</b></li>
+    </ul>
+    <p class="fine">Sample travel times by road. Your actual time depends on traffic.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-in">
+    <div class="book-copy">
+      <p class="eyebrow">Book a stay</p>
+      <h2>Send us your dates, <em>we'll send the bottle back.</em></h2>
+      <p>Pick your dates and stay. We reply on WhatsApp or by email to confirm. This is a demo form: nothing is sent.</p>
+      <form class="form" id="book-form" novalidate>
+        <div class="row">
+          <label>Check-in<input type="date" name="in" required></label>
+          <label>Check-out<input type="date" name="out" required></label>
+        </div>
+        <div class="row">
+          <label>Guests
+            <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select>
+          </label>
+          <label>Stay
+            <select name="stay"><option value="sea">Sea Cottage</option><option value="family">Family Villa</option><option value="suite">Pool Suite</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="sum" id="sum" aria-live="polite">Pick your dates to see a sample total.</div>
+        <button class="btn" type="submit">Send booking request</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="v bottle-art" data-view="bottle" data-done="0" aria-hidden="true">
+      <svg viewBox="0 0 320 240"><rect x="0" y="0" width="320" height="110" fill="#1fa4b3"/><rect x="0" y="110" width="320" height="130" fill="#ecd5a4"/><g transform="rotate(-12 160 140)"><rect x="110" y="128" width="90" height="30" rx="14" fill="#7cc7a8" opacity=".8"/><rect x="200" y="135" width="26" height="16" fill="#7cc7a8"/><rect x="224" y="136" width="10" height="14" fill="#b08455"/></g></svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="logo-txt">Teeravana<small>beach resort &middot; Chirala</small></p>
+      <p>Beach Road, Sample Nagar, Chirala, Prakasam district, Andhra Pradesh<br>Phone and WhatsApp +91 00000 00000 · stay@teeravana.example</p>
+    </div>
+    <div class="foot-note">
+      <p>Teeravana is a made-up name. Rates, figures, distances, address and contacts on this page are placeholders for a concept website.</p>
+      <p><a href="https://websitopedia.in/">Designed by Websitopedia &rarr; websitopedia.in</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js" defer></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
