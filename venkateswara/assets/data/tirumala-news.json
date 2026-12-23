@@ -2,8 +2,25 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-22T13:35:22.074Z",
+ "fetchedAt": "2026-12-23T03:14:16.708Z",
  "items": [
+  {
+   "id": 341970,
+   "date": "2026-12-23",
+   "title": "Total pilgrims who had darshan on 22.12.2026: 88,961",
+   "summary": "Tonsures: 27,148 · Hundi kanukalu: 5.93 CR · Laddu sale… 4.21 Lac · Annaprasadam… 3.72 Lac · Ashwini hospital … 4,705 · Present Situation on 22-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
+   "lines": [
+    "Tonsures: 27,148",
+    "Hundi kanukalu: 5.93 CR",
+    "Laddu sale… 4.21 Lac",
+    "Annaprasadam… 3.72 Lac",
+    "Ashwini hospital … 4,705",
+    "Present Situation on 22-12-2026:",
+    "Waiting Compartments..Outside line at Silathoranam.",
+    "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…20 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-22-12-2026-88961/"
+  },
   {
    "id": 341943,
    "date": "2026-12-22",
@@ -121,23 +138,6 @@
     "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…12-16H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-15-12-2026-71869/"
-  },
-  {
-   "id": 341435,
-   "date": "2026-12-15",
-   "title": "Total pilgrims who had darshan on 14.12.2026: 71,869",
-   "summary": "Tonsures : 34,575 · Hundi kanukalu: 4.26 CR · Laddu sale..3.59 Lac · Annaprasadam…3.04 Lac · Ashwini Hospital…3,252 · Present Situation on 15-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
-   "lines": [
-    "Tonsures : 34,575",
-    "Hundi kanukalu: 4.26 CR",
-    "Laddu sale..3.59 Lac",
-    "Annaprasadam…3.04 Lac",
-    "Ashwini Hospital…3,252",
-    "Present Situation on 15-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…18 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-14-12-2026-71869/"
   }
  ]
 }
