@@ -970,6 +970,40 @@ function beachHut() {
   return holder;
 }
 
+function plotFlag() {
+  // A plot of red soil with chalk lines, corner stones and a survey flag, for the plots and lease real estate card.
+  const g = new THREE.Group();
+  const grass = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 1.5), std(0x7ea24a, { roughness: 0.92 }));
+  grass.position.y = 0.04; g.add(grass);
+  const plot = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.08, 1.0), std(0xb5643c, { roughness: 0.95 }));
+  plot.position.y = 0.09; g.add(plot);
+  const chalk = std(0xfbf6ea, { roughness: 0.8 });
+  for (const [w, d, x, z] of [[1.22, 0.025, 0, 0.46], [1.22, 0.025, 0, -0.46], [0.025, 0.94, 0.6, 0], [0.025, 0.94, -0.6, 0]]) {
+    const l = new THREE.Mesh(new THREE.BoxGeometry(w, 0.01, d), chalk); l.position.set(x, 0.135, z); g.add(l);
+  }
+  const stone = std(0xe8e2d4, { roughness: 0.8 });
+  for (const [x, z] of [[-0.6, -0.46], [0.6, -0.46], [-0.6, 0.46], [0.6, 0.46]]) {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.14, 0.07), stone); s.position.set(x, 0.18, z); g.add(s);
+  }
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.95, 8), std(0xd4d8dc, { metalness: 0.6, roughness: 0.3 }));
+  pole.position.set(0.1, 0.6, 0); g.add(pole);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.24, 6, 1), std(0xd99a2b, { roughness: 0.7, side: THREE.DoubleSide }));
+  const fp = flag.geometry.attributes.position;
+  for (let i = 0; i < fp.count; i++) fp.setZ(i, Math.sin((fp.getX(i) + 0.21) * 9) * 0.025);
+  flag.geometry.computeVertexNormals();
+  flag.position.set(0.31, 0.95, 0); g.add(flag);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.3, 7), std(0x6e4f36, { roughness: 0.9 }));
+  trunk.position.set(-0.78, 0.23, -0.55); g.add(trunk);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), std(0x3f7a34, { roughness: 0.75 }));
+  crown.position.set(-0.78, 0.47, -0.55); g.add(crown);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.45, 0);
+  holder.rotation.set(0.5, 0, 0);
+  holder.scale.setScalar(1.3);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1294,9 +1328,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1311,7 +1345,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
