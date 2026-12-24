@@ -2,8 +2,27 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-23T03:14:16.708Z",
+ "fetchedAt": "2026-12-24T13:33:44.550Z",
  "items": [
+  {
+   "id": 342007,
+   "date": "2026-12-24",
+   "title": "Total pilgrims who had darshan on 23.12.2026: 89,195",
+   "summary": "Vaikunta Dwara Darshan on Day 4 · Tonsures: 29,030 · Hundi kanukalu: 4.01 CR · Laddu sale… 4.51 Lac · Annaprasadam… 3.96 Lac · Ashwini hospital… 4,355 · Present Situation on 24-12-2026: · Waiting Compartments… Outside…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 4",
+    "Tonsures: 29,030",
+    "Hundi kanukalu: 4.01 CR",
+    "Laddu sale… 4.51 Lac",
+    "Annaprasadam… 3.96 Lac",
+    "Ashwini hospital… 4,355",
+    "Present Situation on 24-12-2026:",
+    "Waiting Compartments… Outside line",
+    "Silathoranam Gate No.65 to Free hall: 8 to 9 Hours (approx),",
+    "Sitting time in compartments: 6 to 7 Hours (approx),"
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-23-12-2026-89195/"
+  },
   {
    "id": 341970,
    "date": "2026-12-23",
@@ -121,23 +140,6 @@
     "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…18 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-16-12-2026-64897/"
-  },
-  {
-   "id": 341528,
-   "date": "2026-12-16",
-   "title": "Total pilgrims who had darshan on 15.12.2026: 74,531",
-   "summary": "Tonsures: 28,660 · Hundi kanukalu: 5.66 CR · Laddu sale..3.15 Lac · Annaprasadam…2.66 Lac · Ashwini Hospital…3,470 · Present Situation on 16-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
-   "lines": [
-    "Tonsures: 28,660",
-    "Hundi kanukalu: 5.66 CR",
-    "Laddu sale..3.15 Lac",
-    "Annaprasadam…2.66 Lac",
-    "Ashwini Hospital…3,470",
-    "Present Situation on 16-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan time for Sarvadarshanam (without SSD Tokens)…12-16H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-15-12-2026-71869/"
   }
  ]
 }
