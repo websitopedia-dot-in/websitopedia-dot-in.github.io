@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nijama · Surprise planner 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up surprise planner in Hyderabad: type a name, light it up on the mall's big screen, follow the secret plan and write the booking message.">
+<meta name="theme-color" content="#c8005a">
+<meta property="og:title" content="Nijama · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up surprise planner in Hyderabad: type a name, light it up on the mall's big screen, follow the secret plan and write the booking message.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://websitopedia.in/nijama/">
+<link rel="canonical" href="https://websitopedia.in/nijama/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Baloo+Tammudu+2:wght@600;700&family=Noto+Nastaliq+Urdu:wght@700&family=Reddit+Sans:wght@400;500;600;700&family=Rowdies:wght@700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Nijama, home"><b>Nijama?</b><span lang="te">నిజమా?</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#evening">The secret plan</a>
+    <a href="#excuse">Excuses</a>
+    <a href="#film">The film</a>
+    <a href="#places">Places</a>
+    <a href="#worries">Questions</a>
+    <a class="go" href="#book">Plan one</a>
+  </nav>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>They think it is a shopping trip</h1>
+    <p>Then the big screen lights up with their name. We plan birthday, anniversary and proposal surprises in Hyderabad, and film them looking up.</p>
+  </div>
+  <div class="v hero-art" data-view="mall" data-wish='{"on":1,"occ":"bday","top":"Happy Birthday","name":"Amma","lang":"en","n":1}' role="img" aria-label="A mall in the evening. A family stands at the railing, facing a big screen.">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ead9d8" d="M0 0h800v600H0z"/><path fill="#f8f1ef" d="M0 380h800v40H0z"/><path fill="#d8c5c4" d="M0 420h800v180H0z"/><path fill="#2a2527" d="M100 90h600v230H100z"/><path fill="#d9005f" d="M112 102h576v206H112z"/><text id="fb1" x="400" y="170" text-anchor="middle" font-size="46" font-weight="700" fill="#ffd976" font-family="Rowdies,sans-serif">Happy Birthday</text><text id="fb2" x="400" y="264" text-anchor="middle" font-size="84" font-weight="700" fill="#fff" font-family="Rowdies,sans-serif">Amma</text><g fill="#1c1416"><circle cx="290" cy="410" r="30"/><circle cx="380" cy="420" r="28"/><circle cx="460" cy="480" r="26"/><circle cx="560" cy="414" r="28"/></g><path fill="#eef2f4" d="M250 440h80v160h-80z"/><path fill="#0a7a63" d="M344 448h76v152h-76z"/><path fill="#ff7a2f" d="M432 506h58v94h-58z"/><path fill="#d9005f" d="M524 442h76v158h-76z"/></svg>
+  </div>
+  <form class="wish" id="wish" autocomplete="off">
+    <label class="field">Whose surprise is it?
+      <input type="text" id="w-name" maxlength="22" value="Amma" autocomplete="off" spellcheck="false">
+    </label>
+    <fieldset><legend>What for?</legend>
+      <div class="chips" id="w-occ">
+        <button type="button" data-v="bday" aria-pressed="true">Birthday</button><button type="button" data-v="anni" aria-pressed="false">Anniversary</button><button type="button" data-v="prop" aria-pressed="false">Proposal</button><button type="button" data-v="thank" aria-pressed="false">Thank you</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>In which language?</legend>
+      <div class="chips" id="w-lang">
+        <button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="te" aria-pressed="false" lang="te">తెలుగు</button><button type="button" data-v="hi" aria-pressed="false" lang="hi">हिन्दी</button><button type="button" data-v="ur" aria-pressed="false" lang="ur">اردو</button>
+      </div>
+    </fieldset>
+    <button class="btn" type="submit" id="w-go">Light it up</button>
+  </form>
+</section>
+
+<section class="evening" id="evening">
+  <div class="head">
+    <h2>One evening, two stories</h2>
+    <p>Move along the road from home to the mall. The orange car is your family. The pink van is us, and we left first.</p>
+  </div>
+  <div class="v city-art" data-view="city" data-t="0" role="img" aria-label="A small model of Hyderabad with Charminar, Hussain Sagar, a cable bridge and a mall. Two cars drive along the road.">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#c39a78" d="M60 110H1140L1190 400H10z"/><path fill="none" stroke="#3b3a40" stroke-width="34" d="M90 330C260 320 300 230 460 290S760 330 860 250s160 40 230 60"/><ellipse cx="560" cy="180" rx="140" ry="50" fill="#2f6f86"/><path fill="#ead9b8" d="M250 110h110v120h-30v-46a25 25 0 0 0-50 0v46h-30zM238 60h16v170h-16zM356 60h16v170h-16z"/><path fill="#466a86" d="M900 40h60v160h-60zM970 10h50v190h-50z"/><path fill="#f3eceb" d="M1020 210h120v80h-120z"/><path fill="#d9005f" d="M1034 222h92v36h-92z"/></svg>
+  </div>
+  <div class="trip">
+    <div class="stops" id="stops" role="group" aria-label="Times of the evening"></div>
+    <label class="sr" for="trip-t">Move through the evening</label>
+    <input type="range" id="trip-t" min="0" max="1000" value="0">
+    <div class="two" aria-live="polite">
+      <div class="they"><h3>What they hear</h3><p id="t-they"></p></div>
+      <div class="us"><h3>What we are doing</h3><p id="t-us"></p></div>
+    </div>
+    <button type="button" class="btn alt" id="trip-play">Play the evening</button>
+  </div>
+</section>
+
+<section class="excuse" id="excuse">
+  <div class="excuse-in">
+    <h2>You need a good excuse</h2>
+    <div class="chips big" id="x-who" role="group" aria-label="Who are you bringing?">
+      <button type="button" data-v="amma" aria-pressed="true">For Amma</button><button type="button" data-v="nanna" aria-pressed="false">For Nanna</button><button type="button" data-v="wife" aria-pressed="false">For your wife</button><button type="button" data-v="husband" aria-pressed="false">For your husband</button><button type="button" data-v="friend" aria-pressed="false">For a friend</button>
+    </div>
+    <blockquote aria-live="polite"><p id="x-en"></p><p id="x-te" lang="te"></p></blockquote>
+    <div class="x-foot">
+      <p><b>We make it true.</b> <span id="x-do"></span></p>
+      <button type="button" class="btn dark" id="x-next">Give me another</button>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film-head">
+    <h2>We plan for weeks to film this face</h2>
+    <p>Drag through the seconds before and after the screen changes.</p>
+  </div>
+  <div class="finder" id="finder">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="v face-art" data-view="face" data-s="-3" data-cam="rail" role="img" aria-label="A smiling cartoon mother in a pink and green saree whose face changes from bored to surprised to laughing.">
+      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#0a7a63" d="M100 600q20-130 200-130t200 130z"/><path fill="#1d1517" d="M150 260q0-190 150-190t150 190v80H150z"/><path fill="#bd8660" d="M170 250q20-100 130-120 110 20 130 120 0 210-130 220-130-10-130-220z"/><circle cx="300" cy="196" r="11" fill="#c8102e"/><g fill="none" stroke="#1a1012" stroke-width="10" stroke-linecap="round"><path d="M205 282q32-32 64 0M331 282q32-32 64 0"/></g><path fill="#4a0d1a" d="M240 366q60 22 120 0-10 62-60 62t-60-62z"/></svg>
+    </div>
+    <p class="rec" aria-hidden="true"><i></i><span id="f-time">00:00</span></p>
+    <div class="cams" id="f-cam" role="group" aria-label="Camera">
+      <button type="button" data-v="rail" aria-pressed="true">At the rail</button><button type="button" data-v="tourist" aria-pressed="false">The “tourist”</button><button type="button" data-v="phone" aria-pressed="false">Held low</button>
+    </div>
+  </div>
+  <div class="scrub">
+    <button type="button" class="btn" id="f-play">Play</button>
+    <label class="sr" for="f-s">Seconds from the moment the screen changes</label>
+    <input type="range" id="f-s" min="-30" max="80" value="-30">
+  </div>
+  <div class="film-foot">
+    <div class="cap" aria-live="polite"><h3 id="f-h"></h3><p id="f-p"></p></div>
+    <ul>
+      <li><b>Same night</b> A 30-second reel for the family group.</li>
+      <li><b>In two days</b> The full film, with sound, from both cameras.</li>
+      <li><b>Private</b> We post nothing unless you both say yes.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="places" id="places">
+  <div class="v box-art" data-view="box" data-kind="theatre" role="img" aria-label="A gift box that opens into a small room set up for a surprise.">
+    <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#ffc23f" d="M40 330l130-60h260l130 60-90 130H130z"/><path fill="#ffd3e1" d="M170 270h260l40 110H130z"/><path fill="#7d1030" d="M160 90h280v210H160z"/><path fill="#ff6f6f" d="M190 116h220v110H190z"/><path fill="#0a7a63" d="M210 290h180v60H210z"/><g fill="#d9005f"><circle cx="140" cy="180" r="28"/><circle cx="462" cy="170" r="28"/></g></svg>
+  </div>
+  <div class="places-in">
+    <h2>Not a mall person?</h2>
+    <p>Some people would hate a crowd. For them, we bring the room.</p>
+    <div class="kinds" id="p-kind" role="group" aria-label="Kinds of place">
+      <button type="button" data-v="theatre" aria-pressed="true"><b>Private theatre</b><span>from ₹4,500</span></button>
+      <button type="button" data-v="home" aria-pressed="false"><b>Your home</b><span>from ₹5,500</span></button>
+      <button type="button" data-v="roof" aria-pressed="false"><b>A rooftop</b><span>from ₹14,000</span></button>
+      <button type="button" data-v="boot" aria-pressed="false"><b>The car boot</b><span>from ₹3,500</span></button>
+    </div>
+    <div class="kind" aria-live="polite"><p id="p-text"></p><p class="when" id="p-when"></p><a class="link" href="#book" id="p-pick">Plan this one</a></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <h2>Who, where and when</h2>
+  <form id="form" novalidate>
+    <div class="col">
+      <fieldset class="where"><legend>Where</legend><div id="b-where"></div></fieldset>
+      <fieldset class="extra"><legend>Add</legend><div id="b-extra"></div></fieldset>
+    </div>
+    <div class="col">
+      <div class="pair">
+        <label class="field">The surprise is for<input type="text" id="b-name" maxlength="22" value="Amma" autocomplete="off"></label>
+        <label class="field">Occasion<select id="b-occ"><option value="bday">Birthday</option><option value="anni">Anniversary</option><option value="prop">Proposal</option><option value="thank">Thank you</option></select></label>
+      </div>
+      <label class="field">Date<input type="date" id="b-date"></label>
+      <p class="verdict" id="b-verdict" aria-live="polite"></p>
+      <div class="pair">
+        <label class="field">Your name<input type="text" id="b-you" autocomplete="name"></label>
+        <label class="field">Your WhatsApp number<input type="tel" id="b-tel" autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <div class="pair">
+        <label class="field">Safe time to call<select id="b-call"><option>While I am at work</option><option>After 10 PM</option><option>Never call, only message</option></select></label>
+        <label class="field">Save our number as<select id="b-as"><option>Gas agency</option><option>Plumber Raju</option><option>Office transport</option><option>Water tanker</option></select></label>
+      </div>
+    </div>
+    <div class="col out">
+      <p class="total" aria-live="polite"><span>About</span><b id="b-total">₹6,500</b></p>
+      <div class="msg"><p class="msg-top">Your message to us</p><p id="b-msg" aria-live="polite"></p></div>
+      <button class="btn alt" type="submit">Send on WhatsApp</button>
+      <p class="form-msg" id="b-note" role="status">This is a demo. Nothing is sent.</p>
+    </div>
+  </form>
+</section>
+
+<section class="worries" id="worries">
+  <h2>What people ask us at 11 PM</h2>
+  <dl>
+    <div><dt>Will the mall allow it?</dt><dd>We ask the mall and the screen operator in writing. You see their yes before you pay the balance. If they say no, your advance comes back.</dd></div>
+    <div><dt>What if we get stuck in traffic?</dt><dd>You share your live location. The screen is held for 40 minutes, and the slot moves with you.</dd></div>
+    <div><dt>What if they find out?</dt><dd>Tell us the same day. We change the date or the story once, for free.</dd></div>
+    <div><dt>What if the answer is no?</dt><dd>The screen goes back to office shoes in two seconds. Nobody else in the mall will know.</dd></div>
+    <div><dt>What if it rains on the rooftop?</dt><dd>A covered room at the same place is already held for you.</dd></div>
+    <div><dt>What if I cancel?</dt><dd>Seven days before, the full advance comes back. Two days before, half. After that the venue has been paid.</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name"><span lang="te">నిజమా?</span> Really.</p>
+  <div>
+    <p>Sample Road, Hyderabad<br>Phone and WhatsApp +91 00000 00000<br>hello@nijama.example</p>
+    <p>Nijama is a made-up name. Prices, times, promises, address and contacts on this page are placeholders for a concept website. The shops and the mall are drawn, not real.</p>
+    <p><a href="https://websitopedia.in/">Designed by Websitopedia &rarr; websitopedia.in</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1" defer></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>
