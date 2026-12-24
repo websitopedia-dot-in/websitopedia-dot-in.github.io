@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parat Bakers · Bakery 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up neighbourhood bakery in South Delhi: a live oven timetable, a dough you can fold, a box you can fill and a cake you can design.">
+<meta name="theme-color" content="#c4281a">
+<meta property="og:title" content="Parat Bakers · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up neighbourhood bakery in South Delhi: a live oven timetable, a dough you can fold, a box you can fill and a cake you can design.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://websitopedia.in/parat/">
+<link rel="canonical" href="https://websitopedia.in/parat/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Modak&family=Palanquin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Parat Bakers, home"><b>Parat</b><span lang="hi">परत</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#oven">Oven times</a>
+    <a href="#layers">The layers</a>
+    <a href="#box">Snack box</a>
+    <a href="#cake">Cakes</a>
+    <a href="#tin">Your own tin</a>
+    <a class="go" href="#order">Order</a>
+  </nav>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top" data-mood="day">
+  <div class="sky day" aria-hidden="true"></div>
+  <div class="sky night" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>Hot patties at half past four</h1>
+    <p><span lang="hi">परत</span> (<i>parat</i>) is Hindi for a layer. Ours are in the puff of a patty and under the cream of a birthday cake.</p>
+  </div>
+  <div class="v hero-art" data-view="market" data-mood="day" aria-hidden="true">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice"><path d="M0 400H1200V520H0Z" fill="#8f9d8b"/><path d="M0 130H1200V400H0Z" fill="#b9d8b0"/><path d="M400 150H800V230H400Z" fill="#c4281a"/><path d="M420 260H780V400H420Z" fill="#ffe9b8"/><path d="M400 230H800L824 268H376Z" fill="#ffdf86"/><path d="M440 320H760V404H440Z" fill="#dfeee6" stroke="#8b9693" stroke-width="5"/><g fill="#c4281a"><circle cx="490" cy="360" r="11"/><circle cx="590" cy="360" r="11"/><circle cx="690" cy="360" r="11"/></g><g fill="#fff8ea"><path d="M462 364h56v28h-56zM562 364h56v28h-56zM662 364h56v28h-56z"/></g><path d="M60 230H300V400H60zM900 230H1140V400H900z" fill="#7a8f8c"/><text x="600" y="208" text-anchor="middle" font-size="52" font-weight="700" fill="#ffdf86" font-family="Modak,sans-serif">Parat Bakers</text></svg>
+  </div>
+  <div class="live">
+    <div class="live-in">
+      <p class="live-clock"><span>In Delhi now</span><b id="now-time">4:30 PM</b></p>
+      <p class="live-next" id="now-next">Next out of the oven: <b>patties and cream rolls, 4:30 PM</b></p>
+      <button type="button" id="mood" aria-pressed="false">See the shop after dark</button>
+    </div>
+  </div>
+</section>
+
+<section class="oven" id="oven">
+  <div class="oven-head">
+    <h2>Six times a day, something comes out</h2>
+    <p>Come when it is warm. Every tray carries the time it left the oven, and the card stays with it on the counter.</p>
+  </div>
+  <div class="rail" role="group" aria-label="Oven times">
+    <button type="button" data-b="bread" aria-pressed="false"><b>7:00</b><small>AM</small><span>Bread and pav</span></button>
+    <button type="button" data-b="rusk" aria-pressed="false"><b>9:30</b><small>AM</small><span>Rusks, atta biscuits</span></button>
+    <button type="button" data-b="patty" aria-pressed="false"><b>11:30</b><small>AM</small><span>Patties</span></button>
+    <button type="button" data-b="roll" aria-pressed="true"><b>4:30</b><small>PM</small><span>Patties, cream rolls</span></button>
+    <button type="button" data-b="nan" aria-pressed="false"><b>6:30</b><small>PM</small><span>Nankhatai, cookies</span></button>
+    <button type="button" data-b="tin" aria-pressed="false"><b>9:00</b><small>PM</small><span>Your own tins</span></button>
+  </div>
+  <div class="oven-body">
+    <div class="v oven-art" data-view="oven" data-batch="roll" data-time="4:30 PM" aria-hidden="true">
+      <svg viewBox="0 0 700 460"><rect x="90" y="60" width="520" height="300" rx="8" fill="#8d9693"/><rect x="140" y="160" width="420" height="130" fill="#ff8a2b"/><rect x="110" y="290" width="480" height="70" fill="#2b2a29"/><g fill="#dd9a3c"><rect x="140" y="270" width="80" height="44" rx="8"/><rect x="240" y="270" width="80" height="44" rx="8"/><rect x="340" y="270" width="80" height="44" rx="8"/><rect x="440" y="270" width="80" height="44" rx="8"/></g></svg>
+    </div>
+    <div class="batch" aria-live="polite">
+      <h3 id="b-name">Patties and cream rolls</h3>
+      <p id="b-text">The tea-time tray. Paneer, vegetable and chicken patties, and cream rolls filled once they are cool.</p>
+      <dl>
+        <div><dt>From</dt><dd id="b-price">₹20 each</dd></div>
+        <div><dt>On the counter</dt><dd id="b-keep">until closing, the same day</dd></div>
+      </dl>
+      <p class="fine" id="b-left">What is left at 10 PM goes at half price, with its card still on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="layers" id="layers">
+  <b class="big" id="big" aria-hidden="true">1</b>
+  <div class="layers-head">
+    <h2>Now you fold it</h2>
+    <p>Dough, butter, dough. Fold it in three, roll it out, and do it again. Stop when you think it is ready, then bake it.</p>
+  </div>
+  <div class="v fold-art" data-view="fold" data-folds="0" data-bake="0" aria-hidden="true">
+    <svg viewBox="0 0 800 420"><path d="M120 300 L560 300 L700 200 L260 200Z" fill="#f7e8c4"/><path d="M120 300H560V336H120Z" fill="#e6cf9d"/><path d="M120 316H560" stroke="#ffc52e" stroke-width="9"/><path d="M560 300L700 200V236L560 336Z" fill="#d8bd86"/></svg>
+  </div>
+  <div class="fold-bar">
+    <div class="fold-btns">
+      <button type="button" class="btn" id="fold">Fold it in three</button>
+      <button type="button" class="btn alt" id="bake">Bake it</button>
+      <button type="button" class="plain" id="refold" hidden>Start again</button>
+    </div>
+    <p id="fold-text" aria-live="polite"><b>1 layer of butter.</b> A slab of dough with butter in the middle.</p>
+  </div>
+</section>
+
+<section class="boxed" id="box">
+  <div class="box-in">
+    <div class="list">
+      <h2>Fill a box</h2>
+      <p>Twelve places, any mix. For tea at home, an office birthday or a train to catch.</p>
+      <ul id="items"></ul>
+      <p class="marks"><span><i class="mk v1"></i>Vegetarian, no egg</span><span><i class="mk n1"></i>Has egg or chicken</span></p>
+    </div>
+    <div class="box-side">
+      <div class="v box-art" data-view="box" data-items="" data-shut="0" aria-hidden="true">
+        <svg viewBox="0 0 600 480"><path d="M100 190H500V380H100Z" fill="#fdfcf5"/><path d="M100 340H500V380H100Z" fill="#c4281a"/><path d="M100 190L150 60H450L500 190Z" fill="#ffe9a6"/><g fill="#dd9a3c"><rect x="130" y="170" width="70" height="36" rx="6"/><rect x="220" y="170" width="70" height="36" rx="6"/><rect x="310" y="170" width="70" height="36" rx="6"/><rect x="400" y="170" width="70" height="36" rx="6"/></g></svg>
+      </div>
+      <div class="box-bar">
+        <p aria-live="polite"><b id="box-n">0 of 12</b><span id="box-t">Pick something to start</span></p>
+        <button type="button" class="btn" id="tie" disabled>Tie it up</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cakes" id="cake">
+  <h2>Whose cake is it?</h2>
+  <div class="cake-in">
+    <div class="ctl left">
+      <label class="field name">Name on the cake
+        <input type="text" id="c-msg" maxlength="22" value="Happy Birthday Tara" autocomplete="off">
+        <small>Up to 22 letters. Hindi works too.</small>
+      </label>
+      <fieldset><legend>Flavour</legend>
+        <div class="flavs" id="c-flav">
+          <button type="button" data-v="pine" aria-pressed="true"><i style="--a:#ffcb2e;--b:#fff8ea"></i>Pineapple</button>
+          <button type="button" data-v="butter" aria-pressed="false"><i style="--a:#eeb765;--b:#f7d49a"></i>Butterscotch</button>
+          <button type="button" data-v="forest" aria-pressed="false"><i style="--a:#43241a;--b:#fff8ea"></i>Black forest</button>
+          <button type="button" data-v="truffle" aria-pressed="false"><i style="--a:#2a140b;--b:#7a4629"></i>Chocolate truffle</button>
+          <button type="button" data-v="ras" aria-pressed="false"><i style="--a:#ffe28a;--b:#d95577"></i>Rasmalai</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="v cake-art" data-view="cake" data-cake='{"size":"one","shape":"round","flav":"pine","msg":"Happy Birthday Tara","cand":5,"cut":0,"lit":1}' aria-hidden="true">
+      <svg viewBox="0 0 600 520"><ellipse cx="300" cy="430" rx="240" ry="52" fill="#cdd2d0"/><path d="M110 230V400Q110 450 300 450T490 400V230Z" fill="#fff8ea"/><ellipse cx="300" cy="230" rx="190" ry="76" fill="#fff8ea"/><ellipse cx="300" cy="230" rx="140" ry="52" fill="#ffcb2e"/><g fill="#c4281a"><circle cx="150" cy="222" r="13"/><circle cx="450" cy="222" r="13"/><circle cx="300" cy="298" r="13"/><circle cx="300" cy="162" r="13"/></g></svg>
+    </div>
+    <div class="ctl right">
+      <fieldset><legend>Size</legend>
+        <div class="seg" id="c-size"><button type="button" data-v="half" aria-pressed="false">Half kg</button><button type="button" data-v="one" aria-pressed="true">1 kg</button><button type="button" data-v="two" aria-pressed="false">2 kg</button></div>
+      </fieldset>
+      <fieldset><legend>Shape</legend>
+        <div class="seg" id="c-shape"><button type="button" data-v="round" aria-pressed="true">Round</button><button type="button" data-v="square" aria-pressed="false">Square</button><button type="button" data-v="heart" aria-pressed="false">Heart</button></div>
+      </fieldset>
+      <fieldset><legend>Sponge</legend>
+        <div class="seg" id="c-egg"><button type="button" data-v="no" aria-pressed="true"><i class="mk v1"></i>Eggless</button><button type="button" data-v="yes" aria-pressed="false"><i class="mk n1"></i>With egg</button></div>
+      </fieldset>
+      <label class="field slide">Candles <output id="c-cand-n">5</output>
+        <input type="range" id="c-cand" min="0" max="12" value="5"></label>
+      <div class="acts"><button type="button" class="btn alt" id="c-cut" aria-pressed="false">Cut a slice</button><button type="button" class="plain" id="c-blow">Blow out the candles</button></div>
+    </div>
+  </div>
+  <div class="cake-bar">
+    <p aria-live="polite"><b id="c-price">₹720</b><span id="c-sum">1 kg round pineapple cake, eggless. Feeds 8 to 10. Ready in 3 hours.</span></p>
+    <a class="btn alt" href="#order" id="c-add">Order this cake</a>
+  </div>
+</section>
+
+<section class="tin" id="tin">
+  <div class="tin-in">
+    <h2>Bring your own tin</h2>
+    <p class="tin-lead">In Delhi, families still carry their own fruit, ghee and recipe to the neighbourhood bakery. We mix it, bake it at nine at night, and give it back with your name on it.</p>
+    <ol>
+      <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 40H106L96 80H24Z" fill="#c9cfcc"/><path d="M8 34H112V42H8Z" fill="#e6eae8"/><circle cx="44" cy="28" r="9" fill="#c4281a"/><circle cx="62" cy="22" r="9" fill="#e2a94e"/><circle cx="80" cy="29" r="8" fill="#6f9a3a"/></svg><h3>Christmas plum cake</h3><p>Your soaked fruit, nuts and ghee. Bring them by 6 PM, collect the next morning.</p><b>₹120 a kilo to bake</b></li>
+      <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M36 14H84L94 80H26Z" fill="#ead9b4"/><path d="M36 14H84L82 26H38Z" fill="#d3bd8c"/><circle cx="60" cy="54" r="15" fill="#d9a055"/><path d="M50 54H70M60 44V64" stroke="#8a5320" stroke-width="3"/></svg><h3>Atta biscuits</h3><p>Two kilos of your atta, a kilo of sugar, a kilo of ghee. You go home with a full tin.</p><b>₹90 a kilo to bake</b></li>
+      <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 36H100V80H20Z" fill="#b9d8b0"/><path d="M16 28H104V38H16Z" fill="#8fbf86"/><path d="M34 50H86V70H34Z" fill="#fffdf2"/><path d="M42 60H78" stroke="#24201d" stroke-width="4"/></svg><h3>A label, always</h3><p>Name, flat number and weight, written in front of you, so your tin stays yours.</p><b>Free</b></li>
+    </ol>
+    <p class="fine">Sample charges. December slots fill early, so a real page would show how many are left.</p>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="order-in">
+    <div class="order-l">
+      <h2>Order on WhatsApp</h2>
+      <p>What you picked above is already in the message. Add your name and a time.</p>
+      <form id="form" novalidate>
+        <div class="seg how" role="radiogroup" aria-label="How you want it">
+          <label><input type="radio" name="how" value="pick" checked><span>I will pick it up</span></label>
+          <label><input type="radio" name="how" value="send"><span>Send it to me</span></label>
+        </div>
+        <label class="field">Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="field">Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+        <div class="two">
+          <label class="field">Day<select name="day"><option>Today</option><option>Tomorrow</option><option>In two days</option></select></label>
+          <label class="field">Time<select name="slot"><option>10 AM to 1 PM</option><option>1 to 4 PM</option><option selected>4 to 7 PM</option><option>7 to 10 PM</option></select></label>
+        </div>
+        <button class="btn" type="submit">Make the message</button>
+        <p class="form-msg" id="form-msg" role="status">This is a demo. Nothing is sent.</p>
+      </form>
+    </div>
+    <div class="phone">
+      <p class="phone-top"><b>Parat Bakers</b><span>+91 00000 00000</span></p>
+      <div class="bubble" id="bubble" aria-live="polite"></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Open</dt><dd>7 AM to 11 PM, every day</dd></div>
+      <div><dt>Delivery</dt><dd>Within 4 km. Free above ₹300, otherwise ₹30</dd></div>
+      <div><dt>Late cake</dt><dd>11 PM to midnight, ₹100, if you order by 8 PM</dd></div>
+      <div><dt>Find us</dt><dd>Sample Market, South Delhi. The shop with the pink bougainvillea</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name"><span lang="hi">परत</span> Parat</p>
+  <div>
+    <p>Sample Market, South Delhi, New Delhi<br>Phone and WhatsApp +91 00000 00000<br>hello@parat.example</p>
+    <p>Parat Bakers is a made-up name. Prices, times, address and contacts on this page are placeholders for a concept website. A real shop's FSSAI licence number goes here.</p>
+    <p><a href="https://websitopedia.in/">Designed by Websitopedia &rarr; websitopedia.in</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js" defer></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>
