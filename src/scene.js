@@ -1167,6 +1167,37 @@ function giftScreen() {
   return holder;
 }
 
+function netHouse() {
+  // A small net house over crop beds, inside a year ring with a marker, for the 4D farm card.
+  const g = new THREE.Group();
+  const soil = std(0x8b4a2b, { roughness: 1 }), bed = std(0xb0643a, { roughness: 1 }), steel = std(0xdfe5e3, { roughness: 0.3, metalness: 0.7 }), leaf = std(0x4f9a35, { roughness: 0.7 }), red = std(0xd8310f, { roughness: 0.3 }), gold = std(0xffc53d, { roughness: 0.35, metalness: 0.3 });
+  const net = std(0x1fa878, { roughness: 0.8, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
+  add(new RoundedBoxGeometry(1.7, 0.16, 1.24, 2, 0.04), soil, 0, 0.08, 0);
+  for (let i = 0; i < 5; i++) {
+    const x = -0.62 + i * 0.31; add(new THREE.BoxGeometry(0.2, 0.06, 1.1), bed, x, 0.18, 0);
+    for (let k = 0; k < 5; k++) { const z = -0.44 + k * 0.22, h = i > 2 ? 0.12 : 0.1; const b = add(new THREE.IcosahedronGeometry(h, 1), leaf, x, 0.26, z); b.scale.y = 1.15; b.rotation.y = i + k; for (let q = 0; q < 3; q++) { const a = q * 2.1 + i + k; add(new THREE.SphereGeometry(0.026, 10, 8), red, x + Math.cos(a) * h * 0.92, 0.27 + (q - 1) * 0.045, z + Math.sin(a) * h * 0.92); } }
+  }
+  const W = 1.0, H = 0.5;
+  for (const z of [-0.56, 0, 0.56]) {
+    for (const x of [-0.78, 0.22]) add(new THREE.CylinderGeometry(0.018, 0.018, H, 8), steel, x, 0.16 + H / 2, z);
+    const arch = add(new THREE.TorusGeometry(W / 2, 0.018, 8, 28, Math.PI), steel, -0.28, 0.16 + H, z); arch.scale.y = 0.55;
+  }
+  const roof = new THREE.CylinderGeometry(W / 2, W / 2, 1.12, 26, 1, true, -Math.PI / 2, Math.PI); roof.rotateX(-Math.PI / 2);
+  const r = add(roof, net, -0.28, 0.16 + H, 0); r.scale.y = 0.55;
+  for (const x of [-0.78, 0.22]) add(new THREE.PlaneGeometry(1.12, H), net, x, 0.16 + H / 2, 0).rotation.y = Math.PI / 2;
+  // the year ring: twelve months, one marked
+  const ring = new THREE.Group(); ring.add(new THREE.Mesh(new THREE.TorusGeometry(1.14, 0.024, 10, 72), gold));
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, m = new THREE.Mesh(new THREE.SphereGeometry(i === 1 ? 0.1 : 0.045, 16, 12), i === 1 ? red : gold); m.position.set(Math.cos(a) * 1.14, Math.sin(a) * 1.14, 0); ring.add(m); }
+  ring.position.set(0, 0.42, 0); ring.rotation.set(1.25, 0.16, 0); g.add(ring);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.42, 0);
+  holder.rotation.set(0.3, 0, 0);
+  holder.scale.setScalar(0.98);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1491,9 +1522,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1508,7 +1539,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
