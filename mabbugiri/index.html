@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mabbugiri Coffee Growers' Cluster · Coffee 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up coffee growers' cluster: a valley above the clouds, a shade garden, a coffee branch through the year and a shared processing centre.">
+<meta name="theme-color" content="#14263f">
+<meta property="og:title" content="Mabbugiri Coffee Growers' Cluster · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up coffee growers' cluster: a valley above the clouds, a shade garden, a coffee branch through the year and a shared processing centre.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://websitopedia.in/mabbugiri/">
+<link rel="canonical" href="https://websitopedia.in/mabbugiri/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <div class="wrap by-in">
+    <span>A concept website by Websitopedia</span>
+    <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Mabbugiri Coffee Growers' Cluster, home">
+      <img src="favicon.svg" width="42" height="42" alt="">
+      <span class="logo-txt">Mabbugiri<small>Coffee Growers' Cluster</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#garden">The garden</a>
+      <a href="#year">The year</a>
+      <a href="#centre">Shared centre</a>
+      <a href="#lot">One lot</a>
+      <a href="#visit">Visit</a>
+      <a class="btn sm" href="#join">Join or buy</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="altim" id="altim" aria-hidden="true"><i></i><b>1,100 m</b></div>
+
+<main id="main">
+
+<section class="hero" id="top" data-alt="1100">
+  <div class="v hero-art" data-view="valley" data-hour="6.2" aria-hidden="true">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice"><circle cx="690" cy="250" r="46" fill="#fff0cd"/><path d="M0 400 L140 330 L300 380 L470 300 L640 370 L820 290 L1000 360 L1200 300 V700 H0Z" fill="#5d6f8c"/><path d="M0 470 L200 400 L380 450 L560 390 L760 450 L960 380 L1200 430 V700 H0Z" fill="#2f5a5f"/><g fill="#ffe4d0"><ellipse cx="180" cy="540" rx="260" ry="50"/><ellipse cx="520" cy="560" rx="300" ry="54"/><ellipse cx="860" cy="545" rx="240" ry="46"/></g><path d="M560 700 Q760 600 900 400 Q1010 270 1200 250 V700Z" fill="#1f5638"/><g stroke="#3b8a4a" stroke-width="7" fill="none" stroke-dasharray="2 13" stroke-linecap="round"><path d="M800 560 Q960 500 1200 480"/><path d="M850 500 Q1000 430 1200 410"/><path d="M900 430 Q1040 360 1200 340"/><path d="M740 620 Q940 570 1200 555"/></g><path d="M0 700 Q300 600 640 700Z" fill="#183f2e"/></svg>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="te" lang="te">మబ్బుగిరి</p>
+      <h1>Coffee grown above the clouds</h1>
+      <p class="lead">On winter mornings, mist fills the Araku Valley and our gardens stand clear of it. Mabbugiri is a cluster of small growers on these hills who pick, process and sell their coffee together.</p>
+      <div class="cta">
+        <a class="btn" href="#join" data-who="grow">Join as a grower</a>
+        <a class="btn line" href="#join" data-who="buy">Buy from the cluster</a>
+      </div>
+    </div>
+  </div>
+  <div class="sunbar">
+    <div class="wrap sunbar-in">
+      <p id="hour-text" aria-live="polite"><b>Sunrise.</b> The sun comes up over a white sea. Only the hilltops show.</p>
+      <label><span>Move the sun</span><output id="hour-out">6:12 AM</output>
+        <input type="range" id="hour" min="5" max="18.5" step="0.05" value="6.2" aria-describedby="hour-text"></label>
+    </div>
+  </div>
+</section>
+
+<section class="garden" id="garden" data-alt="1050">
+  <div class="garden-in">
+    <div class="garden-copy">
+      <p class="alt">1,050 m</p>
+      <h2>Four crops share one piece of hillside</h2>
+      <p>Coffee here grows under trees, not in open fields. Tap a layer to pick it out of the garden.</p>
+      <div class="layers" role="group" aria-label="Garden layer">
+        <button type="button" data-layer="all" aria-pressed="true">Whole garden</button>
+        <button type="button" data-layer="canopy" aria-pressed="false">Shade trees</button>
+        <button type="button" data-layer="pepper" aria-pressed="false">Pepper vines</button>
+        <button type="button" data-layer="coffee" aria-pressed="false">Coffee</button>
+        <button type="button" data-layer="ground" aria-pressed="false">Turmeric and soil</button>
+      </div>
+      <div class="layer-text" id="layer-text" aria-live="polite"><h3>A garden in four layers</h3><p>Tall trees above, pepper on their trunks, coffee in the shade below, and roots and leaves on the ground. If one crop has a poor year, the others still bring something in.</p></div>
+    </div>
+    <div class="v garden-art" data-view="garden" data-layer="all" aria-hidden="true">
+      <svg viewBox="0 0 520 440"><path d="M40 330 L480 290 V400 L40 420Z" fill="#a8452c"/><path d="M40 330 L480 290 V306 L40 346Z" fill="#4a2c1e"/><g fill="#6b5140"><rect x="140" y="150" width="14" height="172"/><rect x="360" y="130" width="13" height="172"/></g><g fill="#3f8f4b"><circle cx="110" cy="130" r="52"/><circle cx="170" cy="110" r="60"/><circle cx="330" cy="110" r="54"/><circle cx="395" cy="100" r="60"/></g><g fill="#7dbb4e"><circle cx="148" cy="210" r="13"/><circle cx="146" cy="240" r="13"/><circle cx="366" cy="200" r="13"/><circle cx="367" cy="232" r="13"/></g><g fill="#25663a"><circle cx="90" cy="300" r="26"/><circle cx="215" cy="288" r="30"/><circle cx="290" cy="280" r="28"/><circle cx="440" cy="266" r="28"/></g><g fill="#c61f35"><circle cx="205" cy="290" r="5"/><circle cx="224" cy="280" r="5"/><circle cx="285" cy="284" r="5"/><circle cx="298" cy="272" r="5"/><circle cx="446" cy="262" r="5"/><circle cx="86" cy="296" r="5"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="year" id="year" data-alt="1000" data-season="pick">
+  <div class="wrap">
+    <div class="year-head">
+      <p class="alt">1,000 m</p>
+      <h2>One branch, twelve months</h2>
+      <p>Pick a month to see the same branch change, from white flowers to red cherries in the basket.</p>
+    </div>
+  </div>
+  <div class="v branch-art" data-view="branch" data-month="12" aria-hidden="true">
+    <svg viewBox="0 0 900 420"><path d="M40 150 Q420 60 860 210" fill="none" stroke="#7d6a50" stroke-width="14" stroke-linecap="round"/><g fill="#2c7a43"><ellipse cx="180" cy="60" rx="86" ry="26" transform="rotate(-24 180 60)"/><ellipse cx="400" cy="40" rx="86" ry="26" transform="rotate(-10 400 40)"/><ellipse cx="620" cy="74" rx="80" ry="24" transform="rotate(12 620 74)"/><ellipse cx="260" cy="190" rx="84" ry="25" transform="rotate(28 260 190)"/><ellipse cx="520" cy="190" rx="80" ry="24" transform="rotate(30 520 190)"/></g><g fill="#c61f35"><circle cx="150" cy="130" r="17"/><circle cx="182" cy="138" r="17"/><circle cx="330" cy="108" r="17"/><circle cx="362" cy="116" r="17"/><circle cx="560" cy="118" r="16"/><circle cx="590" cy="126" r="16"/></g><path d="M390 300 H570 L548 392 H412Z" fill="#c79a5e"/><ellipse cx="480" cy="300" rx="90" ry="18" fill="#a3152c"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="months" role="group" aria-label="Month">
+      <button type="button" data-month="1">Jan</button><button type="button" data-month="2">Feb</button><button type="button" data-month="3">Mar</button><button type="button" data-month="4">Apr</button><button type="button" data-month="5">May</button><button type="button" data-month="6">Jun</button><button type="button" data-month="7">Jul</button><button type="button" data-month="8">Aug</button><button type="button" data-month="9">Sep</button><button type="button" data-month="10">Oct</button><button type="button" data-month="11">Nov</button><button type="button" data-month="12" aria-pressed="true">Dec</button>
+    </div>
+    <div class="month-text" id="month-text" aria-live="polite">
+      <h3>December: the big picking</h3>
+      <p><b>In the garden</b>Families pick by hand and come back to the same bush several times, taking only the red cherries.</p>
+      <p><b>In the cluster</b>The shared centre runs every evening, so no cherry waits overnight.</p>
+    </div>
+  </div>
+</section>
+
+<section class="centre" id="centre" data-alt="950">
+  <div class="wrap centre-head">
+    <p class="alt">950 m</p>
+    <h2>The shared centre does what one family can't</h2>
+    <p>A pulper, clean water and drying beds cost too much for one small garden. Together, they are within reach. The centre is built down a slope, so the hill does half the work.</p>
+  </div>
+  <div class="v centre-art" data-view="centre" data-step="0" aria-hidden="true">
+    <svg viewBox="0 0 1000 380"><g fill="#8f8a80"><rect x="40" y="130" width="150" height="230"/><rect x="200" y="165" width="150" height="195"/><rect x="360" y="200" width="150" height="160"/><rect x="520" y="235" width="150" height="125"/><rect x="680" y="265" width="150" height="95"/><rect x="840" y="285" width="140" height="75"/></g><rect x="80" y="100" width="70" height="30" fill="#c61f35"/><rect x="235" y="95" width="80" height="70" fill="#2f7a55"/><rect x="380" y="160" width="110" height="40" fill="#e6cf9c"/><rect x="535" y="220" width="120" height="15" fill="#7cc4d4"/><path d="M690 262 Q755 170 820 262" fill="none" stroke="#e9f6f8" stroke-width="5"/><rect x="695" y="242" width="120" height="12" fill="#e6cf9c"/><rect x="855" y="220" width="110" height="65" fill="#f0e6d2"/><path d="M845 222 L910 180 L975 222Z" fill="#e07a55"/></svg>
+  </div>
+  <div class="wrap">
+    <ol class="stations">
+      <li><button type="button" data-step="1" aria-pressed="false"><b>Weigh and float</b><span>Each grower's cherries are weighed and written in the book. In water, unripe and damaged cherries float up and are taken out.</span></button></li>
+      <li><button type="button" data-step="2" aria-pressed="false"><b>Pulp</b><span>The same evening, the pulper takes off the red skin. The skins go back to the gardens as compost.</span></button></li>
+      <li><button type="button" data-step="3" aria-pressed="false"><b>Ferment</b><span>The beans rest in tanks until the sticky layer around them comes loose.</span></button></li>
+      <li><button type="button" data-step="4" aria-pressed="false"><b>Wash</b><span>Clean water carries them down the channel. Heavy, good beans sink and light ones float off.</span></button></li>
+      <li><button type="button" data-step="5" aria-pressed="false"><b>Dry</b><span>They dry on raised beds, off the soil, and are raked through the day so they dry evenly.</span></button></li>
+      <li><button type="button" data-step="6" aria-pressed="false"><b>Store</b><span>Dry coffee goes into fresh sacks. A tag on each one says whose garden it came from.</span></button></li>
+    </ol>
+    <button type="button" class="whole" id="whole" hidden>See the whole centre</button>
+  </div>
+</section>
+
+<section class="lot" id="lot" data-alt="900">
+  <div class="wrap lot-in">
+    <div class="lot-copy">
+      <p class="alt">900 m</p>
+      <h2>Three sacks are hard to sell. A lorry full is not.</h2>
+      <p>Alone, a grower takes the price at the roadside. When growers put their coffee together, buyers come to them. Add growers and watch the lot fill up.</p>
+      <label class="big-range"><span>Growers in this lot</span><output id="grow-out">40</output>
+        <input type="range" id="growers" min="5" max="100" step="1" value="40"></label>
+      <dl class="lot-nums" id="lot-nums" aria-live="polite">
+        <div><dt>Dry coffee</dt><dd data-f="kg">4,800 kg</dd></div>
+        <div><dt>Sacks of 40 kg</dt><dd data-f="sacks">120</dd></div>
+        <div><dt>Goes down in</dt><dd data-f="veh">one small truck</dd></div>
+      </dl>
+      <p class="fine">Each sack in the picture stands for one grower. We used 120 kg of dry coffee per grower as a sample figure.</p>
+    </div>
+    <div class="v lot-art" data-view="lot" data-growers="40" aria-hidden="true">
+      <svg viewBox="0 0 520 320"><ellipse cx="260" cy="250" rx="250" ry="56" fill="#5c6f8f"/><g fill="#c79a5e" stroke="#8d6230" stroke-width="2"><rect x="60" y="210" width="60" height="26" rx="11"/><rect x="124" y="210" width="60" height="26" rx="11"/><rect x="188" y="210" width="60" height="26" rx="11"/><rect x="60" y="182" width="60" height="26" rx="11"/><rect x="124" y="182" width="60" height="26" rx="11"/><rect x="188" y="182" width="60" height="26" rx="11"/><rect x="92" y="154" width="60" height="26" rx="11"/><rect x="156" y="154" width="60" height="26" rx="11"/></g><rect x="330" y="170" width="120" height="50" fill="#e9e1cf"/><rect x="290" y="150" width="50" height="70" rx="6" fill="#f3b800"/><circle cx="315" cy="228" r="16" fill="#1c2224"/><circle cx="425" cy="228" r="16" fill="#1c2224"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join" data-alt="900">
+  <div class="wrap join-in">
+    <div class="join-copy">
+      <p class="te" lang="te">రైతులకు స్వాగతం</p>
+      <h2>Growers, buyers and visitors, come and talk to us</h2>
+      <div class="deal">
+        <div><h3>A member brings</h3><ul><li>A coffee garden on these hills, of any size</li><li>Red cherries only, on picking days</li><li>One vote at the members' meeting</li></ul></div>
+        <div><h3>A member gets</h3><ul><li>Use of the shared centre in the season</li><li>A price fixed at the meeting and written down</li><li>Seedlings, training and help with tools</li></ul></div>
+      </div>
+      <p class="fine">This is a sample of how a cluster could work. A real site would show the association's own rules, office bearers, registration and membership fee here.</p>
+    </div>
+    <form class="form" id="join-form" novalidate>
+      <fieldset class="who"><legend>I want to</legend>
+        <label><input type="radio" name="who" value="grow" checked><span>Join as a grower</span></label>
+        <label><input type="radio" name="who" value="buy"><span>Buy coffee</span></label>
+        <label><input type="radio" name="who" value="visit"><span>Visit</span></label>
+      </fieldset>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+      <div class="extra" data-for="grow">
+        <label>Your village<input type="text" name="village"></label>
+        <label>Coffee garden, in acres<input type="number" name="acres" min="0" step="0.5" inputmode="decimal"></label>
+      </div>
+      <div class="extra" data-for="buy" hidden>
+        <label>How much, in kg<input type="number" name="kg" min="1" step="1" inputmode="numeric"></label>
+        <label>What you need<select name="kind"><option>Washed coffee, green beans</option><option>Dry parchment coffee</option><option>Pepper</option><option>Turmeric</option></select></label>
+      </div>
+      <div class="extra" data-for="visit" hidden>
+        <label>When<input type="date" name="day"></label>
+        <label>How many people<input type="number" name="people" min="1" step="1" inputmode="numeric" value="2"></label>
+      </div>
+      <button class="btn dark" type="submit" id="send">Send my request to join</button>
+      <p class="form-msg" id="form-msg" role="status">This is a demo form. Nothing is sent.</p>
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-alt="0">
+  <div class="wrap visit-head">
+    <p class="alt">900 m to sea level</p>
+    <h2>Down the ghat to the sea</h2>
+    <p>The coffee leaves the hills by the same road you take to come up: about 110 km between the Araku Valley and the port city of Visakhapatnam.</p>
+  </div>
+  <div class="profile" role="img" aria-label="Height of the road from the Araku Valley at about 900 metres down to Visakhapatnam at sea level, about 110 kilometres">
+    <svg viewBox="0 0 1200 330" preserveAspectRatio="none"><path class="hill" d="M0 330 V70 C40 60 70 84 110 74 C150 62 190 40 235 48 C275 56 300 84 335 82 C372 80 388 118 420 132 C452 146 470 142 500 176 C528 206 552 206 590 226 C650 252 700 244 770 262 C850 280 960 282 1050 292 L1100 300 L1140 330Z"/><path class="sea" d="M1082 303 Q1096 299 1110 303 T1140 303 T1170 303 T1200 303 V330 H1112Z"/><path class="road" d="M0 70 C40 60 70 84 110 74 C150 62 190 40 235 48 C275 56 300 84 335 82 C372 80 388 118 420 132 C452 146 470 142 500 176 C528 206 552 206 590 226 C650 252 700 244 770 262 C850 280 960 282 1050 292 L1092 298"/></svg>
+    <ul>
+      <li class="p1"><b>Araku Valley</b><span>about 900 m</span><span>gardens, shared centre, station</span></li>
+      <li class="p2"><b>The ghat road</b><span>bends, coffee and forest on both sides</span></li>
+      <li class="p3"><b>Visakhapatnam</b><span>sea level</span><span>port, airport, railway junction</span></li>
+    </ul>
+  </div>
+  <div class="wrap come">
+    <div><h3>Best months</h3><p>November to January: clouds in the valley at dawn, yellow niger flowers in the fields early in the season, and coffee picking all day.</p></div>
+    <div><h3>By train</h3><p>The hill line from Visakhapatnam climbs through tunnels and over bridges to Araku. Take a window seat.</p></div>
+    <div><h3>What to bring</h3><p>Something warm for the morning, shoes that grip on red soil, and time for a second cup.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-name">Mabbugiri <span lang="te">మబ్బుగిరి</span></p>
+      <p>Sample Road, Araku Valley, Andhra Pradesh<br>Phone and WhatsApp +91 00000 00000<br>hello@mabbugiri.example</p>
+    </div>
+    <div class="foot-note">
+      <p>Mabbugiri Coffee Growers' Cluster is a made-up name. Membership terms, quantities, heights, address and contacts on this page are placeholders for a concept website.</p>
+      <p><a href="https://websitopedia.in/">Designed by Websitopedia &rarr; websitopedia.in</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js" defer></script>
+<script type="module" src="assets/js/scene.min.js"></script>
+</body>
+</html>

@@ -1043,6 +1043,44 @@ function bookSprout() {
   return holder;
 }
 
+function cloudHill() {
+  // A green hill with coffee rows and red cherries above a ring of clouds, the sun behind, for the coffee growers card.
+  const g = new THREE.Group();
+  const top = (r) => 0.95 * Math.exp(-r * r * 2.6);
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const r = i / 24 * 1.05; pts.push(new THREE.Vector2(r, top(r))); }
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 48), std(0x9a5a3a, { roughness: 0.95, side: THREE.DoubleSide })));
+  const bush = new THREE.SphereGeometry(0.066, 10, 8), berry = new THREE.SphereGeometry(0.019, 8, 6);
+  const greens = [std(0x2f7a45, { roughness: 0.8 }), std(0x3f9150, { roughness: 0.8 })], red = std(0xd6243a, { roughness: 0.35 });
+  [0.13, 0.27, 0.41, 0.55, 0.69].forEach((r, k) => {
+    const n = Math.round(r * 46);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2 + k, x = Math.cos(a) * r, z = Math.sin(a) * r, y = top(r) + 0.035;
+      const b = new THREE.Mesh(bush, greens[(i + k) % 2]); b.position.set(x, y, z); g.add(b);
+      if (i % 2 === 0) { const c = new THREE.Mesh(berry, red); c.position.set(x * 1.09 + 0.01, y + 0.035, z * 1.09 + 0.03); g.add(c); }
+    }
+  });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.3, 7), std(0x6b5140, { roughness: 0.9 }));
+  trunk.position.set(0, top(0) + 0.13, 0); g.add(trunk);
+  for (const [x, y, z, s] of [[0, 0.36, 0, 0.17], [0.13, 0.3, 0.04, 0.12], [-0.13, 0.31, -0.03, 0.125]]) {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(s, 14, 10), greens[1]); c.scale.y = 0.72; c.position.set(x, top(0) + y, z); g.add(c);
+  }
+  const cloud = std(0xffffff, { roughness: 0.95 });
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * Math.PI * 2, r = 0.93 + (i % 3) * 0.08, s = 0.17 + ((i * 7) % 5) * 0.022;
+    const c = new THREE.Mesh(new THREE.SphereGeometry(s, 14, 10), cloud); c.scale.set(1.25, 0.62, 1.1);
+    c.position.set(Math.cos(a) * r, 0.09 + ((i * 3) % 4) * 0.02, Math.sin(a) * r); g.add(c);
+  }
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 14), std(0xff9e5e, { roughness: 0.5, emissive: 0xff8a3c, emissiveIntensity: 0.55 }));
+  sun.position.set(0.62, 0.92, -0.55); g.add(sun);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.47, 0);
+  holder.rotation.set(0.28, 0, 0);
+  holder.scale.setScalar(0.98);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1367,9 +1405,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1384,7 +1422,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
