@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapat · Restaurant 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up Delhi restaurant: a kitchen with four fires, a momo you can pleat, a plate you can mix, and a table that fills up as you order.">
+<meta property="og:title" content="Lapat · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up Delhi restaurant: a kitchen with four fires, a momo you can pleat, a plate you can mix, and a table that fills up as you order.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/lapat/">
+<link rel="canonical" href="https://websitopedia.in/lapat/">
+<meta name="theme-color" content="#5a1021">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Martel+Sans:wght@400;600;700&family=Tillana:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Lapat, home"><b lang="hi">लपट</b><span>Lapat</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#momo">Momos</a>
+    <a href="#both">Rice or noodles</a>
+    <a href="#menu">Full menu</a>
+    <a href="#lane">Find us</a>
+    <a class="go" href="#menu">Order</a>
+  </nav>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>You smell it <br>before you see it</h1>
+    <div>
+      <p><span lang="hi">लपट</span> (<i>lapat</i>) is Hindi for the leap of a flame, and for a smell that reaches you down the lane. We cook momos, noodles, tandoori and dal on four fires in one small kitchen.</p>
+      <p class="acts"><a class="btn" href="#menu">See the menu</a><a class="plain" href="#lane">Find the lane</a></p>
+    </div>
+  </div>
+  <div class="v hero-art" id="line" data-view="line" data-st="all" role="img" aria-label="A restaurant kitchen: a tall momo steamer, a cook tossing noodles over a high flame, a cook lifting a skewer from the tandoor, and a copper pot of dal.">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5a1021" d="M0 120h1200v200H0z"/><path fill="#d92c1a" d="M0 112h1200v8H0z"/><path fill="#cfd3d4" d="M0 300h1200v120H0z"/><path fill="#e3e6e6" d="M90 130h170v160H90zM80 120h190v12H80zM90 180h170v6H90zM90 234h170v6H90z"/><path fill="#ff7a1c" d="M420 290q-30-90 30-150 10 50 40 60 0-60 40-90 10 70 40 100 30 50-10 80z"/><path fill="#2a2524" d="M390 230h200q-20 70-100 70t-100-70z"/><path fill="#b9683f" d="M700 240h190v60H700z"/><ellipse cx="795" cy="240" rx="70" ry="16" fill="#ff8a2b"/><path fill="#c4703f" d="M960 190h170q30 60-20 110H980q-50-50-20-110z"/><ellipse cx="1045" cy="190" rx="84" ry="14" fill="#4e2212"/></svg>
+  </div>
+  <div class="fires" id="fires">
+    <div class="fires-row" role="group" aria-label="The four fires">
+      <button type="button" data-v="steam" aria-pressed="false"><b>Steam</b><span>12 minutes</span></button>
+      <button type="button" data-v="wok" aria-pressed="false"><b>High flame</b><span>90 seconds</span></button>
+      <button type="button" data-v="coal" aria-pressed="false"><b>Coals</b><span>8 minutes</span></button>
+      <button type="button" data-v="slow" aria-pressed="false"><b>Low flame</b><span>since last night</span></button>
+    </div>
+    <p id="fire-text" aria-live="polite">Four fires, four speeds. Tap one to go and stand next to it.</p>
+  </div>
+</section>
+
+<section class="momo" id="momo">
+  <div class="momo-art">
+    <div class="v" id="mo" data-view="momo" data-fire="steam" data-fill="veg" data-pleat="18" role="img" aria-label="Six momos, one cut open to show the filling.">
+      <svg viewBox="0 0 600 420" aria-hidden="true"><ellipse cx="300" cy="250" rx="280" ry="140" fill="#b9bfbf"/><ellipse cx="300" cy="230" rx="250" ry="118" fill="#e2e5e5"/><g fill="#f4e8cb" stroke="#d9c08f" stroke-width="3"><path d="M110 190q0-60 60-70 60 10 60 70 0 34-60 34t-60-34zM240 175q0-60 60-70 60 10 60 70 0 34-60 34t-60-34zM370 190q0-60 60-70 60 10 60 70 0 34-60 34t-60-34zM170 285q0-60 60-70 60 10 60 70 0 34-60 34t-60-34zM310 285q0-60 60-70 60 10 60 70 0 34-60 34t-60-34z"/></g></svg>
+    </div>
+    <div class="pleat">
+      <button type="button" class="btn alt" id="pleat">Pleat one yourself</button>
+      <button type="button" class="plain" id="pleat-skip" hidden>Let the cook do it</button>
+      <p id="pleat-text" aria-live="polite">Eighteen folds close one momo.</p>
+    </div>
+  </div>
+  <div class="momo-in">
+    <h2>One momo, four fires</h2>
+    <fieldset><legend>What goes inside</legend>
+      <div class="chips" id="fill">
+        <button type="button" data-v="veg" aria-pressed="true"><i class="mk veg"></i>Vegetable</button>
+        <button type="button" data-v="paneer" aria-pressed="false"><i class="mk veg"></i>Paneer</button>
+        <button type="button" data-v="chicken" aria-pressed="false"><i class="mk non"></i>Chicken</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Where it goes next</legend>
+      <div class="ways" id="ways">
+        <button type="button" data-v="steam" aria-pressed="true"><b>Steamed</b><span>Thin skin, hot broth inside. Bite a small hole first.</span><em id="p-steam"></em></button>
+        <button type="button" data-v="oil" aria-pressed="false"><b>Fried</b><span>Same momo, louder.</span><em id="p-oil"></em></button>
+        <button type="button" data-v="coal" aria-pressed="false"><b>Tandoori</b><span>Steamed, then marinated, then charred on the coals.</span><em id="p-coal"></em></button>
+        <button type="button" data-v="chilli" aria-pressed="false"><b>Chilli</b><span>Tossed with garlic, capsicum and onion. Ask for a spoon.</span><em id="p-chilli"></em></button>
+      </div>
+    </fieldset>
+    <button type="button" class="btn" id="mo-add">Put it on my table</button>
+    <p class="said" id="mo-said" role="status"></p>
+  </div>
+</section>
+
+<section class="both" id="both">
+  <div class="both-head">
+    <h2>Rice or noodles?</h2>
+    <p>Some evenings you cannot decide. That is a dish too: rice and noodles, tossed together in one wok. It is called chow fan.</p>
+  </div>
+  <div class="scale">
+    <b id="w-rice" aria-hidden="true">Rice</b>
+    <div class="v" id="mx" data-view="mix" data-mix="50" data-hot="1" data-add="none" role="img" aria-label="A plate of fried rice and noodles that changes as you move the slider.">
+      <svg viewBox="0 0 600 420" aria-hidden="true"><ellipse cx="300" cy="230" rx="270" ry="150" fill="#1637a0"/><ellipse cx="300" cy="222" rx="262" ry="143" fill="#f7f8f5"/><ellipse cx="300" cy="205" rx="180" ry="98" fill="#e9b75a"/><g fill="none" stroke="#c9822b" stroke-width="7" stroke-linecap="round"><path d="M160 200q60-70 130-20t140-20M180 240q70-50 130 0t120-20M210 160q70 30 120-10t90 30"/></g></svg>
+    </div>
+    <b id="w-nood" aria-hidden="true">Noodles</b>
+  </div>
+  <div class="both-ctl">
+    <label class="slide"><span class="sr">From rice to noodles</span><input type="range" id="mix" min="0" max="100" value="50" aria-valuetext="Half rice, half noodles"></label>
+    <div class="both-row">
+      <fieldset><legend>Chilli</legend><div class="chips" id="hot"><button type="button" data-v="0" aria-pressed="false">None</button><button type="button" data-v="1" aria-pressed="true">Some</button><button type="button" data-v="2" aria-pressed="false">More</button><button type="button" data-v="3" aria-pressed="false">Too much</button></div></fieldset>
+      <fieldset><legend>Add</legend><div class="chips" id="add"><button type="button" data-v="none" aria-pressed="true"><i class="mk veg"></i>Only vegetables</button><button type="button" data-v="paneer" aria-pressed="false"><i class="mk veg"></i>Paneer</button><button type="button" data-v="egg" aria-pressed="false"><i class="mk non"></i>Egg</button><button type="button" data-v="chicken" aria-pressed="false"><i class="mk non"></i>Chicken</button><button type="button" data-v="prawn" aria-pressed="false"><i class="mk non"></i>Prawn</button></div></fieldset>
+      <div class="both-out"><p aria-live="polite"><b id="mx-name"></b><span id="mx-price"></span></p><button type="button" class="btn" id="mx-add">Put it on my table</button></div>
+    </div>
+    <p class="said" id="mx-said" role="status"></p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <h2>Lay the table</h2>
+    <p>Tap a price and the plate lands. A half is right for one person, a full for two.</p>
+    <div class="menu-tools">
+      <div class="chips" id="sets" role="group" aria-label="Start with a table we would order">
+        <button type="button" data-v="me">Just me</button><button type="button" data-v="two">Two of us</button><button type="button" data-v="veg4">Four, all veg</button><button type="button" data-v="six">Six after work</button>
+      </div>
+      <div class="flips"><label><input type="checkbox" id="veg-only"><span>Veg only</span></label><label><input type="checkbox" id="hindi"><span lang="hi">हिंदी में</span></label></div>
+    </div>
+  </div>
+  <div class="menu-in">
+    <div class="board">
+      <div class="v" id="tb" data-view="table" data-items="" data-n="2" role="img" aria-label="A restaurant table seen from above, with the dishes you have picked.">
+        <svg viewBox="0 0 700 460" aria-hidden="true"><rect x="30" y="40" width="640" height="380" rx="30" fill="#8fc9b8"/><g fill="#f7f8f5" stroke="#1f49c9" stroke-width="8"><circle cx="200" cy="160" r="70"/><circle cx="370" cy="160" r="70"/><circle cx="540" cy="160" r="70"/><circle cx="280" cy="315" r="70"/><circle cx="460" cy="315" r="70"/></g><g fill="#e0a546"><circle cx="200" cy="160" r="46"/><circle cx="460" cy="315" r="46"/></g><g fill="#c2361a"><circle cx="370" cy="160" r="44"/><circle cx="280" cy="315" r="44"/></g><circle cx="540" cy="160" r="48" fill="#4e2212"/></svg>
+      </div>
+      <div class="bill">
+        <div class="bill-top"><p id="b-count" aria-live="polite">The table is empty.</p>
+          <div class="people" role="group" aria-label="How many people"><button type="button" id="n-less" aria-label="One person fewer">&minus;</button><b id="n-num">2 people</b><button type="button" id="n-more" aria-label="One person more">+</button></div></div>
+        <ul id="b-list"></ul>
+        <p class="bill-sum"><span>Total</span><b id="b-total">₹0</b><span id="b-each"></span></p>
+        <a class="btn wide" href="#send">Finish the order</a>
+      </div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
+</section>
+
+<section class="send" id="send">
+  <div>
+    <h2>Now tell the kitchen</h2>
+    <fieldset><legend>How would you like it</legend><div class="chips" id="how"><button type="button" data-v="here" aria-pressed="true">Eat here</button><button type="button" data-v="take" aria-pressed="false">Take away</button><button type="button" data-v="home" aria-pressed="false">Deliver it</button></div></fieldset>
+    <div class="pair">
+      <label class="field">Your name<input type="text" id="o-name" maxlength="30" autocomplete="name"></label>
+      <label class="field"><span id="o-when-l">Table for what time</span><input type="time" id="o-time" value="20:00"></label>
+    </div>
+    <label class="field" id="o-where-f" hidden>Where to<input type="text" id="o-where" maxlength="80" autocomplete="street-address" placeholder="House, lane, landmark"></label>
+    <label class="field">Anything the cook should know<input type="text" id="o-note" maxlength="90" placeholder="No onion, less oil, extra red chutney"></label>
+  </div>
+  <div class="slip">
+    <p id="o-msg" aria-live="polite"></p>
+    <div class="slip-foot"><button type="button" class="btn" id="o-send">Send on WhatsApp</button><button type="button" class="plain" id="o-copy">Copy the message</button></div>
+    <p class="said" id="o-said" role="status">This is a demo. Nothing is sent.</p>
+  </div>
+</section>
+
+<section class="lane" id="lane">
+  <div class="lane-head">
+    <h2>Follow your nose</h2>
+    <p>The lane has no signboard at the start. It has us.</p>
+  </div>
+  <div class="v lane-art" id="ln" data-view="lane" data-t="0" role="img" aria-label="A model of a Delhi market lane, from the metro gate to the restaurant.">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="20" y="40" width="1160" height="440" rx="70" fill="#a08678" stroke="#cfd3d4" stroke-width="20"/><path d="M110 380Q260 380 300 280T560 260T800 380T1060 220" fill="none" stroke="#d8c7ae" stroke-width="56" stroke-linecap="round"/><g fill="#e8a9a0"><path d="M180 90h90v110h-90zM700 90h90v140h-90z"/></g><g fill="#a9cdbb"><path d="M300 90h90v100h-90zM820 90h90v120h-90z"/></g><g fill="#f0dfb8"><path d="M420 90h90v90h-90zM560 90h90v80h-90z"/></g><path fill="#ffc02e" d="M980 90h150v110H980z"/><circle cx="560" cy="380" r="50" fill="#4f8a35"/></svg>
+  </div>
+  <div class="walk">
+    <label><span class="sr">Walk from the metro to Lapat</span><input type="range" id="walk" min="0" max="1000" value="0"></label>
+    <div class="walk-in">
+      <button type="button" class="btn" id="walk-go">Walk</button>
+      <p id="walk-at" aria-live="polite"><b>Metro, gate 2</b> 240 metres to go.</p>
+      <p id="walk-nose"><span>In the air</span> <b>Petrol, and somebody’s perfume.</b></p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><h3>Open every day</h3><p>11 in the morning to 11 at night. The tandoor is lit at 12.</p></div>
+    <div><h3>When it is quiet</h3><p>3 to 6 in the afternoon. After 8:30 you may wait ten minutes.</p></div>
+    <div><h3>If you eat alone</h3><p>The two stools facing the wok are kept for people who came by themselves.</p></div>
+    <div><h3>If you do not eat meat</h3><p>Vegetarian food has its own wok, oil, steamer and shelf in the tandoor.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name" lang="hi">लपट</p>
+  <p>Lapat, Sample Lane, New Delhi<br>Phone and WhatsApp +91 00000 00000<br>hello@lapat.example</p>
+  <p>Lapat is a made-up restaurant. The dishes, prices, times and promises on this page are examples. Designed and built by <a href="https://websitopedia.in/">Websitopedia</a>.<br><a href="https://websitopedia.in/">Back to websitopedia.in</a></p>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>
