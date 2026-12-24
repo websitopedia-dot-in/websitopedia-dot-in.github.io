@@ -147,15 +147,23 @@ function marketView(M, el) {
 
   // steam from the tray on the counter
   const puffs = steam(7, 0.5); puffs.g.position.set(-1.5, 1.7, cz); g.add(puffs.g);
+  // H1 is the top of the parapet. Refit when the text wraps differently or a font arrives.
+  const H1 = 4.85, hero = el.closest('.hero'), copy = hero?.querySelector('.hero-copy p'), bar = hero?.querySelector('.live');
+  let view = null;
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (view) { view.aspect = 0; view.request(); } }); [el, copy, copy?.previousElementSibling, bar].forEach((x) => x && ro.observe(x)); }
   let m = el.dataset.mood === 'night' ? 1 : 0;
   const fogD = col('#dfe3cf'), fogN = col('#4a3550');
   return {
     group: g, raw: true, still: true, spin: 0, clamp: 0.12, sun: [-7, 11, 13], cast: 15, fog: ['#dfe3cf', 24, 52], envI: 0.7,
-    fit(camera, aspect) {
-      camera.fov = 26; const tall = aspect > 1.15 ? clamp(17.2 / aspect, 11.3, 12.6) : clamp(7.0 / aspect, 11, 15.5), d = tall / 2 / Math.tan(MathUtils.degToRad(13));
-      camera.position.set(0, 2.35, d); camera.lookAt(0, 2.35, 0);
-      // a lens shift keeps the row of shops upright and low in the frame
-      const base = aspect > 1.15 ? 0.2 : 0.235; const fh = 1000, fw = 1000 * aspect; camera.setViewOffset(fw, fh, 0, -(0.5 - base) * fh + (2.35 / tall) * fh, fw, fh);
+    fit(camera, aspect, v) {
+      // the street fits between the end of the headline text and the top of the clock bar,
+      // both measured on the page, so the shop sign can never sit under the text
+      view = v; const r = el.getBoundingClientRect(), H = r.height, W = r.width, wide = aspect > 1.15;
+      const from = (copy ? copy.getBoundingClientRect().bottom - r.top : H * 0.35) + 14, to = bar ? bar.getBoundingClientRect().top - r.top : H;
+      const foot = wide ? 1.2 : 0.75, s = Math.max(W / 33, Math.min((to - from) / (H1 + foot), W / (wide ? 15.5 : 7))), tall = H / s, d = tall / 2 / Math.tan(MathUtils.degToRad(13));
+      camera.fov = 26; camera.position.set(0, 2.35, d); camera.lookAt(0, 2.35, 0);
+      // a lens shift keeps the row of shops upright
+      const base = (H - to + foot * s) / H; const fh = 1000, fw = 1000 * aspect; camera.setViewOffset(fw, fh, 0, -(0.5 - base) * fh + (2.35 / tall) * fh, fw, fh);
     },
     update(t, dt, v, still) {
       const goal = el.dataset.mood === 'night' ? 1 : 0; m = still ? goal : ease(m, goal, dt, 2.2); if (Math.abs(m - goal) < 0.004) m = goal;

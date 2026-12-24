@@ -54,6 +54,10 @@
   // the shop by day and after dark; it starts with whatever Delhi has now
   const hero = $('.hero'), market = $('[data-view="market"]'), mood = $('#mood');
   function setMood(night) { hero.dataset.mood = market.dataset.mood = night ? 'night' : 'day'; mood.setAttribute('aria-pressed', String(night)); mood.textContent = night ? 'See the shop by day' : 'See the shop after dark'; changed(); }
+  // tell the flat drawing how much room the text and the clock bar take
+  const copy = $('.hero-copy'), bar = $('.live');
+  const room = () => { hero.style.setProperty('--art-top', copy.offsetHeight + 14 + 'px'); hero.style.setProperty('--art-bottom', bar.offsetHeight + 'px'); };
+  room(); if (window.ResizeObserver) { const ro = new ResizeObserver(room); ro.observe(copy); ro.observe(bar); }
   mood.addEventListener('click', () => setMood(hero.dataset.mood !== 'night'));
   tick(); setInterval(tick, 15000);
 

@@ -52,20 +52,21 @@ button { cursor: pointer; }
 .menu-btn { display: none; }
 
 /* hero: a street-wide shop front with the headline in the sky */
-.hero { position: relative; height: calc(100svh - 98px); min-height: 640px; max-height: 1000px; overflow: hidden; color: var(--red); }
+/* rows: text, at least this much street, clock bar. The page grows on short screens instead of overlapping. */
+.hero { position: relative; display: grid; grid-template: auto minmax(270px, 1fr) auto / minmax(0, 1fr); min-height: min(calc(100svh - 98px), 1000px); overflow: hidden; color: var(--red); }
 .sky { position: absolute; inset: 0; transition: opacity 1s; }
 .sky.day { background: linear-gradient(#a9d3cd 0%, #d9e8c9 38%, #fbe7b4 66%, #f4d59a 100%); }
 .sky.night { background: linear-gradient(#1d1638 0%, #45285a 38%, #a8465a 66%, #f09a55 88%); opacity: 0; }
 .hero[data-mood="night"] .sky.night { opacity: 1; }
-.hero-copy { position: absolute; z-index: 6; left: 0; right: 0; top: clamp(18px, 3.4vh, 44px); text-align: center; padding: 0 var(--pad); pointer-events: none; }
+.hero-copy { grid-area: 1 / 1; position: relative; z-index: 6; text-align: center; padding: clamp(18px, 3.4vh, 44px) var(--pad) 0; pointer-events: none; }
 h1 { font-size: clamp(58px, min(7.6vw, 13.2vh), 132px); color: #fffaf0; line-height: 0.86; max-width: 12em; margin: 0 auto;
   text-shadow: 0 2px 0 #ffcf6b, 0 4px 0 #ffcf6b, 0 6px 0 #eeb04e, 0 8px 0 #eeb04e, 0 10px 0 #cf7f2a, 0 12px 0 #cf7f2a, 0 14px 0 #8d4313, 0 16px 0 #8d4313; }
-.hero-copy p { max-width: 62em; margin: clamp(24px, 3.6vh, 34px) auto 0; font-weight: 600; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: #3a231a; transition: color 1s; }
+.hero-copy p { max-width: 34em; text-wrap: balance; margin: clamp(24px, 3.6vh, 34px) auto 0; font-weight: 600; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: #3a231a; transition: color 1s; }
 .hero-copy i { font-style: normal; font-weight: 700; }
 .hero[data-mood="night"] .hero-copy p { color: #fff1d6; }
 .hero-art { position: absolute; inset: 0; }
-.hero-art > svg { top: auto; height: 60%; }
-.live { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--iron); color: #fff6da; border-top: 4px solid var(--butter); }
+.hero-art > svg { inset: var(--art-top, 40%) 0 auto; height: calc(100% - var(--art-top, 40%) - var(--art-bottom, 90px)); overflow: visible; }
+.live { grid-area: 3 / 1; position: relative; z-index: 6; background: var(--iron); color: #fff6da; border-top: 4px solid var(--butter); }
 .live-in { display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); padding: 12px var(--pad); min-height: 76px; }
 .live-clock span { display: block; font-size: 14px; line-height: 1.2; opacity: 0.85; }
 .live-clock b { font: 400 32px/1.1 var(--num); color: var(--butter2); white-space: nowrap; }
@@ -213,8 +214,7 @@ input[type="range"] { width: 100%; height: 34px; margin: 4px 0 0; accent-color: 
   .menu-btn { display: block; background: var(--butter); color: var(--ink); border: 0; border-radius: 8px; min-height: 44px; padding: 6px 18px; font-weight: 700; }
   #menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--red); flex-direction: column; align-items: stretch; padding: 10px var(--pad) 20px; border-bottom: 4px solid var(--butter); }
   #menu.open { display: flex; } #menu a { padding: 13px 10px; font-size: 19px; } #menu .go { margin: 8px 0 0; text-align: center; }
-  .hero { height: calc(100svh - 98px); min-height: 640px; max-height: 860px; }
-  h1 { font-size: clamp(50px, 16.4vw, 104px); line-height: 0.96; }
+  h1 { font-size: clamp(38px, 12.7vw, 104px); line-height: 0.98; }
   .hero-copy p { margin-top: 26px; font-size: 16.5px; }
   .live-in { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; padding-block: 12px 14px; }
   .live-next { font-size: 16px; } #mood { grid-column: 1 / -1; min-height: 46px; }
@@ -241,3 +241,4 @@ input[type="range"] { width: 100%; height: 34px; margin: 4px 0 0; accent-color: 
   .cake-bar { justify-content: flex-start; } .cake-bar p { flex-wrap: wrap; gap: 6px 18px; } .cake-bar .btn { width: 100%; }
   .facts { grid-template-columns: 1fr; gap: 14px; } .phone { min-height: 340px; }
 }
+@media (max-height: 600px) { .box-side, .cakes .cake-art { position: relative; top: 0; } }
