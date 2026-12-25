@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasalli · Blood test lab 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up neighbourhood blood test lab: a tube with your name on it, a rack that fills with the tests you pick, a report you can read on an abacus, and home visits up to the third floor.">
+<meta property="og:title" content="Tasalli · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up neighbourhood blood test lab: a tube with your name on it, a rack that fills with the tests you pick, a report you can read on an abacus, and home visits up to the third floor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/tasalli/">
+<link rel="canonical" href="https://websitopedia.in/tasalli/">
+<meta name="theme-color" content="#2a1650">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Kalam:wght@400&family=Laila:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Tasalli blood tests, home"><b lang="hi">तसल्ली</b><span>Tasalli blood tests</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#tests">Tests</a>
+    <a href="#spin">In the lab</a>
+    <a href="#report">Your report</a>
+    <a href="#home">Home visits</a>
+  </nav>
+  <a class="btn small" href="#slip">Book</a>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>First, your name.</h1>
+    <p><span lang="hi">तसल्ली</span> (<i>tasalli</i>) means being sure, and not being hurried. So every blood test here starts the same way. We write your name on the tube while you watch, and the report that comes back is yours.</p>
+  </div>
+  <div class="hero-do">
+    <label class="field" for="nm">Write it here</label>
+    <input type="text" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name">
+    <p class="acts"><a class="btn" href="#tests">Choose your tests</a><a class="plain" href="#home">Call us home</a></p>
+  </div>
+  <div class="v hero-art" id="hv" data-view="hero" data-name="Your name" data-time="" role="img" aria-label="A purple-cap blood tube lying on its side with your name written on the label.">
+    <svg viewBox="0 0 1200 380" aria-hidden="true"><g transform="rotate(-5 600 190)"><rect x="60" y="100" width="940" height="180" rx="90" fill="#f4f1fd"/><path d="M70 200h900v70H150q-70-6-80-70z" fill="#74101f"/><rect x="300" y="104" width="600" height="172" fill="#fffefb"/><rect x="300" y="104" width="600" height="22" fill="#7d59cf"/><rect x="980" y="70" width="180" height="240" rx="22" fill="#7d59cf"/><path d="M330 220h330" stroke="#c9bde6" stroke-width="4"/></g></svg>
+  </div>
+  <p class="hero-hint">Drag the tube. It is tilted slowly so the blood does not clot.</p>
+</section>
+
+<section class="tests" id="tests">
+  <div class="rack">
+    <div class="v rack-art" id="rk" data-view="rack" data-tubes="[]" data-name="" role="img" aria-label="A white rack holding one tube for each kind of sample your tests need.">
+      <svg viewBox="0 0 700 520" aria-hidden="true"><g><rect x="40" y="400" width="620" height="36" rx="16" fill="#fff"/><rect x="40" y="260" width="620" height="24" rx="12" fill="#fff"/><g><rect x="160" y="110" width="70" height="290" rx="34" fill="#fffefb"/><rect x="150" y="60" width="90" height="80" rx="12" fill="#f0b021"/><rect x="310" y="110" width="70" height="290" rx="34" fill="#fffefb"/><rect x="300" y="60" width="90" height="80" rx="12" fill="#7d59cf"/><rect x="460" y="110" width="70" height="290" rx="34" fill="#fffefb"/><rect x="450" y="60" width="90" height="80" rx="12" fill="#878e9d"/></g></g></svg>
+    </div>
+    <p class="blood" aria-live="polite"><b id="t-tubes"></b> <span id="t-ml"></span></p>
+  </div>
+  <div class="tests-in">
+    <h2>What has the doctor asked for?</h2>
+    <p class="lead">Tap the tests on your slip. The rack fills with the tubes they need and nothing extra.</p>
+    <div class="quick"><button type="button" class="plain" data-q="year">A yearly check</button><button type="button" class="plain" data-q="sugar">Only sugar</button><button type="button" class="plain" data-q="none">Start again</button></div>
+    <div class="list" id="t-list"></div>
+    <div class="plan">
+      <p class="when"><label for="t-when">I will give the sample at</label> <select id="t-when"></select></p>
+      <p class="eat" id="t-eat" aria-live="polite"></p>
+      <p id="t-ready"></p>
+      <p class="sum"><b id="t-sum"></b> <a class="btn" href="#slip">Put these on my slip</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="spin" id="spin">
+  <div class="v spin-art" id="sp" data-view="spin" data-spin="0" data-done="0" role="img" aria-label="An open centrifuge, and beside it a gold-cap tube separating into clear yellow serum, a band of gel and dark cells.">
+    <svg viewBox="0 0 700 560" aria-hidden="true"><ellipse cx="450" cy="430" rx="210" ry="60" fill="#d9d1ee"/><path d="M240 300v130a210 60 0 0 0 420 0V300z" fill="#efeaf9"/><ellipse cx="450" cy="300" rx="210" ry="60" fill="#4a3f63"/><rect x="90" y="120" width="96" height="370" rx="48" fill="#f2b52c"/><rect x="90" y="290" width="96" height="30" fill="#f3efe2"/><path d="M90 320h96v122a48 48 0 0 1-96 0z" fill="#4f0915"/><rect x="78" y="60" width="120" height="100" rx="14" fill="#f0b021"/></svg>
+  </div>
+  <div class="spin-in">
+    <h2>Rest for 30 minutes, spin for 10</h2>
+    <p>The gold-cap tube cannot be rushed. It stands until the blood has clotted. Then it is spun, and a plug of gel climbs up the tube and keeps the clear part away from the cells.</p>
+    <p class="acts"><button type="button" class="btn gold big" id="s-go">Spin it</button><span class="s-time" id="s-time">0 of 10 minutes</span></p>
+    <ul class="layers" id="s-lay">
+      <li style="--c:#f2b52c"><b>Serum, at the top</b>Thyroid, liver, kidney, cholesterol and vitamins are read from this.</li>
+      <li style="--c:#f3efe2"><b>Gel, in the middle</b>A wall, so nothing leaks back while the tube travels.</li>
+      <li style="--c:#8d1a2d"><b>Cells, at the bottom</b>They stay here. For a blood count we use the purple tube, which is not spun.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="report" id="report">
+  <div class="report-in">
+    <h2>Your report, on an abacus</h2>
+    <p class="lead">Each wire is one test. The green sleeve is the usual range and the bead is you. Slide a bead and see what we would write beside it.</p>
+    <div class="who"><div class="seg" id="r-sex" role="group" aria-label="Usual range for"><button type="button" data-v="f" aria-pressed="true">Woman</button><button type="button" data-v="m" aria-pressed="false">Man</button></div><div class="seg" id="r-lang" role="group" aria-label="Language of the report"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="hi" aria-pressed="false" lang="hi">हिंदी</button></div></div>
+    <div class="note-card">
+      <p class="note-top"><label class="sr" for="r-test">Test</label><select id="r-test"></select><b id="r-val"></b></p>
+      <p class="verdict" id="r-verdict" aria-live="polite"></p>
+      <p id="r-what"></p>
+      <p id="r-next"></p>
+      <label class="slide"><span class="sr">Slide the bead</span><input type="range" id="r-range"></label>
+    </div>
+    <p class="fine">Small grey beads show the last report. These are made-up results.</p>
+  </div>
+  <div class="v wires-art" id="wr" data-view="wires" role="img" aria-label="A wooden abacus with six wires, one for each test, each with a green sleeve for the usual range and a bead for your result.">
+    <svg viewBox="0 0 640 640" aria-hidden="true"><rect x="20" y="20" width="600" height="600" rx="22" fill="#e2ae6c"/><rect x="66" y="60" width="508" height="520" fill="#fff"/><g stroke="#b9bcc9" stroke-width="6"><path d="M66 130h508M66 215h508M66 300h508M66 385h508M66 470h508M66 550h508"/></g><g stroke="#5fb58a" stroke-width="16"><path d="M260 130h110M180 215h120M90 300h170M90 385h220M110 470h210M170 550h330"/></g><g fill="#f0b021"><circle cx="230" cy="130" r="26"/><circle cx="250" cy="215" r="26"/><circle cx="210" cy="300" r="26"/><circle cx="350" cy="385" r="26"/><circle cx="210" cy="470" r="26"/><circle cx="140" cy="550" r="26"/></g></svg>
+  </div>
+</section>
+
+<section class="home" id="home">
+  <div class="orb" id="orb" aria-hidden="true"></div>
+  <div class="home-head">
+    <h2 id="h-line">Third floor, no lift? We climb.</h2>
+    <p>Fasting tests are easiest at home, before breakfast. Pick a time and your floor.</p>
+  </div>
+  <div class="v home-art" id="hm" data-view="home" data-min="420" data-floor="3" role="img" aria-label="A four-storey brick colony block with trees and a lane. A scooter arrives and the stair lights come on up to your floor.">
+    <svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="440" width="900" height="80" fill="#86a35c"/><rect x="120" y="90" width="660" height="350" fill="#a24a33"/><g fill="#eee2c8"><rect x="110" y="80" width="680" height="16"/><rect x="396" y="50" width="108" height="390"/><path d="M120 172h660v8H120zM120 260h660v8H120zM120 348h660v8H120z"/></g><g fill="#33404f"><path d="M170 110h100v46H170zM170 198h100v46H170zM170 286h100v46H170zM170 374h100v46H170zM630 198h100v46H630zM630 286h100v46H630zM630 374h100v46H630z"/></g><rect x="630" y="110" width="100" height="46" fill="#ffc56b"/></svg>
+  </div>
+  <div class="home-ctl">
+    <div class="h-row">
+      <label class="h-time" for="h-range">We ring your bell at <b id="h-time">7:00 AM</b></label>
+      <input type="range" id="h-range" min="360" max="1230" step="30" value="420">
+    </div>
+    <div class="h-row two">
+      <fieldset><legend>Your floor</legend><div class="seg" id="h-floor"><button type="button" data-v="0" aria-pressed="false">Ground</button><button type="button" data-v="1" aria-pressed="false">1st</button><button type="button" data-v="2" aria-pressed="false">2nd</button><button type="button" data-v="3" aria-pressed="true">3rd</button></div></fieldset>
+      <fieldset><legend>What for</legend><div class="chips" id="h-what"><button type="button" data-v="sample" aria-pressed="true">Blood sample</button><button type="button" data-v="bp" aria-pressed="false">BP and pulse check</button><button type="button" data-v="inj" aria-pressed="false">Injection</button><button type="button" data-v="drip" aria-pressed="false">Saline drip</button></div></fieldset>
+    </div>
+    <p class="h-say"><span id="h-say" aria-live="polite"></span> <a class="btn gold" href="#slip" id="h-add">Put it on my slip</a></p>
+  </div>
+</section>
+
+<section class="slip" id="slip">
+  <div class="slip-in">
+    <h2>Send us the slip</h2>
+    <p class="lead">Everything you picked is on it. Change anything, then send it on WhatsApp. We reply with a time and the exact price.</p>
+    <fieldset><legend>Where</legend><div class="seg" id="o-where"><button type="button" data-v="lab" aria-pressed="true">I will come to the lab</button><button type="button" data-v="home" aria-pressed="false">Come to my home</button></div></fieldset>
+    <label class="field">Name<input type="text" id="o-name" maxlength="24" autocomplete="name"></label>
+    <label class="field" id="o-addr-f" hidden>Block and flat<input type="text" id="o-addr" maxlength="60" autocomplete="street-address"></label>
+    <label class="field">Anything we should know<input type="text" id="o-note" maxlength="90" placeholder="Blood thinners, faint easily, a child"></label>
+  </div>
+  <div class="paper">
+    <p class="paper-top"><b lang="hi">तसल्ली</b><i class="bars" aria-hidden="true"></i></p>
+    <p id="o-msg" aria-live="polite"></p>
+    <p class="acts"><button type="button" class="btn" id="o-send">Send on WhatsApp</button><button type="button" class="plain" id="o-copy">Copy it</button></p>
+    <p class="say" id="o-said" role="status">This is a demo. Nothing is sent.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="facts">
+    <div><h3>Open</h3><p>Every day, 6:30 AM to 9 PM. Come early for fasting tests.</p></div>
+    <div><h3>Needles</h3><p>New and sealed. Opened in front of you, used once.</p></div>
+    <div><h3>Who runs the test</h3><p>We take the sample. A partner lab tests it, and its name is on your report.</p></div>
+    <div><h3>Scans</h3><p>MRI, CT or ultrasound? Bring the prescription and we book a centre near you.</p></div>
+  </div>
+  <div class="foot-row">
+    <p>Tasalli Blood Tests, Sample Colony Market, New Delhi<br>Phone and WhatsApp +91 00000 00000<br>hello@tasalli.example</p>
+    <p>Tasalli is a made-up lab. Its tests, prices, times and promises are examples. Fasting times and usual ranges are for adults, from <a href="https://medlineplus.gov/lab-tests/">MedlinePlus</a> and <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis">NIDDK</a>. They differ between labs, and this page is not medical advice. Designed and built by <a href="https://websitopedia.in/">Websitopedia</a>. <a href="https://websitopedia.in/">Back to websitopedia.in</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>

@@ -1263,6 +1263,33 @@ function crispBurger() {
   return holder;
 }
 
+function bloodTubes() {
+  // Three capped blood tubes, the middle one labelled, for the blood test lab card.
+  const g = new THREE.Group();
+  const lathe = (pts, seg = 48) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+  const round = (r, h) => [[0.001, 0], ...[1, 2, 3, 4, 5, 6].map((i) => [Math.sin(i / 12 * Math.PI) * r, r - Math.cos(i / 12 * Math.PI) * r]), [r, h]];
+  const glass = std(0xffffff, { roughness: 0.05, transparent: true, opacity: 0.32, depthWrite: false }), blood = std(0x8a1a2c, { roughness: 0.25 }), serum = std(0xf2b52c, { roughness: 0.25 }), gel = std(0xf3efe2, { roughness: 0.6 }), paper = std(0xfffefb, { roughness: 0.6 }), ink = std(0x2a1650, { roughness: 0.6 });
+  const tube = (cap, x, z, lean, layered) => {
+    const t = new THREE.Group(), add = (geo, mat, y = 0) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; t.add(m); return m; };
+    add(lathe([...round(0.2, layered ? 0.62 : 0.95), [0.001, layered ? 0.62 : 0.95]]), blood, 0.03);
+    if (layered) { add(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 40), gel, 0.7); add(new THREE.CylinderGeometry(0.2, 0.2, 0.5, 40), serum, 1.0); }
+    add(lathe(round(0.23, 1.62)), glass).renderOrder = 2;
+    const c = std(cap, { roughness: 0.4 }); add(lathe([[0.001, 0], [0.28, 0], [0.3, 0.03], [0.305, 0.4], [0.28, 0.46], [0.19, 0.46], [0.17, 0.38], [0.001, 0.37]]), c, 1.52);
+    for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832, r = add(new THREE.BoxGeometry(0.014, 0.34, 0.03), c, 1.73); r.position.x = Math.sin(a) * 0.3; r.position.z = Math.cos(a) * 0.3; r.rotation.y = a; }
+    t.position.set(x, 0, z); t.rotation.z = lean; g.add(t); return t;
+  };
+  tube(0xf0b021, -0.62, -0.1, 0.13, true); tube(0x7fc4ee, 0.62, -0.1, -0.13, false);
+  const mid = tube(0x7d59cf, 0, 0.16, 0, false), lab = new THREE.Mesh(new THREE.CylinderGeometry(0.236, 0.236, 0.86, 40, 1, true, -1.1, 2.2), paper); lab.position.y = 1.0; mid.add(lab);
+  const bar = (y, w, h) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.239, 0.239, h, 24, 1, true, -w, w * 2), ink); m.position.y = y; mid.add(m); };
+  bar(1.28, 0.7, 0.05); bar(1.17, 0.5, 0.03); for (let i = 0; i < 9; i++) bar(0.94 - i * 0.034, 0.62, i % 3 ? 0.012 : 0.02);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.position.set(0, -0.96, 0);
+  holder.rotation.set(0.1, 0, 0);
+  holder.scale.setScalar(0.98);
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1587,9 +1614,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1604,7 +1631,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

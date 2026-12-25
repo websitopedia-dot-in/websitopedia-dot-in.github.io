@@ -127,6 +127,7 @@ section { padding: 5rem 0; }
 .work-thumb.t30 { background: linear-gradient(180deg, #cfdcea 0 46%, #f3d58c 62%, #c4855c); }
 .work-thumb.t31 { background: linear-gradient(180deg, #ffc02e 0 58%, #d92c1a 58% 61%, #5a1021 61%); }
 .work-thumb.t32 { background: radial-gradient(circle at 50% 115%, #ffce2e, #ffb9cf 48%, #d5286c 100%); }
+.work-thumb.t33 { background: radial-gradient(circle at 50% 115%, #f4f1fb, #c9b8f2 52%, #6a46bd 100%); }
 .work-thumb.t7 { background: radial-gradient(circle at 50% 115%, #ffd27a, #7a1c2c 55%, #2a0710 95%); }
 
 .why-item i { color: var(--brand-light); font-size: 1.4rem; }
