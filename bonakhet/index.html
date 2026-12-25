@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-l="both">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonakhet · Growers' company 4D website | Websitopedia sample</title>
+<meta name="description" content="Sample 4D website by Websitopedia for a made-up farmer producer company: walk through a field that is 52 weeks long, see what is in the store in any week, and ask for a truckload. English and Bengali.">
+<meta property="og:title" content="Bonakhet · Sample 4D website by Websitopedia">
+<meta property="og:description" content="Sample 4D website by Websitopedia for a made-up farmer producer company: walk through a field that is 52 weeks long, see what is in the store in any week, and ask for a truckload. English and Bengali.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/bonakhet/">
+<link rel="canonical" href="https://websitopedia.in/bonakhet/">
+<meta name="theme-color" content="#f2c11f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Bonakhet, home"><b>Bonakhet</b><b lang="bn">বোনাখেত</b></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-l="en">EN</button><button type="button" data-l="both">EN + বাং</button><button type="button" data-l="bn" lang="bn">বাং</button>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span lang="en">Menu</span><span lang="bn">মেনু</span></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#store"><span lang="en">In the store</span><span lang="bn">গোলায় কী আছে</span></a>
+    <a href="#members"><span lang="en">Members</span><span lang="bn">সদস্য</span></a>
+    <a href="#company"><span lang="en">The company</span><span lang="bn">কোম্পানি</span></a>
+    <a class="go" href="#ask"><span lang="en">Bulk enquiry</span><span lang="bn">পাইকারি খোঁজ</span></a>
+  </nav>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="v hero-art" data-view="year" data-day="146" data-up="0" data-horizon="0.45" role="img" aria-label="A field you walk through in time: each step forward is a later week.">
+    <svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9b566" d="M330 220h140l330 280H0z"/><path fill="#e8cd8a" d="M390 220h20l70 280H320z"/><path fill="#ffd400" d="M352 224h36l-80 276H90z"/><path fill="#4f8f3a" d="M330 222h20L70 500H0v-40z"/><path fill="#62a05a" d="M412 224h30l230 276H500z"/><path fill="#3f8f38" d="M446 222h24l330 250v28H690z"/><g fill="#6b1022"><path d="M380 270h40l4 10h-48zM362 330h76l6 16h-88zM336 410h128l10 24H326z"/></g></svg>
+    <div class="tags" aria-hidden="true"></div>
+  </div>
+  <div class="hero-copy">
+    <h1><span lang="en">Walk through our year</span><span lang="bn">হেঁটে দেখুন আমাদের বছর</span></h1>
+    <p><span lang="en">In this field, one step forward is one week later. See what is growing now and when it will be cut.</span><span lang="bn">এই খেতে এক পা এগোনো মানে এক সপ্তাহ পরে যাওয়া। এখন কী ফলছে, কবে কাটা হবে, দেখে নিন।</span></p>
+  </div>
+  <p class="up-copy"><span lang="en">The next 52 weeks, laid out as one mat. Each block is a crop, from the day it is sown to the day it is cut.</span><span lang="bn">সামনের ৫২ সপ্তাহ, একটা পাটির মতো বিছানো। প্রতিটা রঙ একটা ফসল, বোনা থেকে কাটা পর্যন্ত।</span></p>
+  <div class="railbox">
+    <button type="button" id="fwd" aria-label="One week later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z"/></svg></button>
+    <div id="rail" role="slider" tabindex="0" aria-label="Weeks from today. Up is later." aria-orientation="vertical" aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div id="marks" aria-hidden="true"></div><i id="knob"></i></div>
+    <button type="button" id="back" aria-label="One week earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 7h16z"/></svg></button>
+  </div>
+  <div class="deck">
+    <div class="when"><output id="k-date" for="rail"></output><span id="h-when"></span></div>
+    <ol id="plots" aria-label="The four plots, from left to right"></ol>
+    <div class="acts"><button type="button" class="btn" id="walk" aria-pressed="false"></button><button type="button" class="btn line" id="above" aria-pressed="false"></button></div>
+  </div>
+</section>
+
+<section class="word" aria-label="What the name means">
+  <div class="wrap">
+    <div class="def"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M0 58h120" stroke="#6b1022" stroke-width="5"/><g fill="#6b1022"><ellipse cx="20" cy="70" rx="6" ry="4.500"/><ellipse cx="60" cy="70" rx="6" ry="4.500"/><ellipse cx="100" cy="70" rx="6" ry="4.500"/></g><g fill="none" stroke="#1f5b3a" stroke-width="5" stroke-linecap="round"><path d="M60 64V38M60 44c-10 0-15-6-15-14 9 0 15 5 15 14zM100 64V22M100 40c-12 0-17-7-17-16 11 0 17 6 17 16zM100 30c12 0 17-7 17-16-11 0-17 6-17 16z"/></g></svg><p><b lang="bn" class="big">বোনা</b><span lang="en">bona, to sow a seed</span><span lang="bn">বীজ বোনা</span></p></div>
+    <div class="def"><svg viewBox="0 0 120 80" aria-hidden="true"><g fill="#6b1022"><path d="M8 0h18v80H8zM51 0h18v80H51zM94 0h18v80H94z"/></g><g fill="#f2c11f"><path d="M0 8h38v16H0zM82 8h38v16H82zM40 32h40v16H40zM0 56h38v16H0zM82 56h38v16H82z"/></g></svg><p><b lang="bn" class="big">বোনা</b><span lang="en">bona, to weave a mat</span><span lang="bn">পাটি বোনা</span></p></div>
+    <p class="why"><span lang="en">Bengali uses one word for both, and so do we. One small farm is a thin strip of cane. Woven together, our farms fill a truck.</span><span lang="bn">বাংলায় দুটো কাজের একটাই নাম, আমাদেরও তাই। একটা ছোট জমি একফালি বেতের মতো। একসঙ্গে বুনলে আমাদের জমিতে এক ট্রাক ফসল হয়।</span></p>
+  </div>
+</section>
+
+<section class="store" id="store">
+  <div class="wrap"><h2><span lang="en">What is in the store, any week</span><span lang="bn">কোন সপ্তাহে গোলায় কী</span></h2></div>
+  <div class="v store-art" data-view="store" data-day="283" data-sel="maize" role="img" aria-label="Seven bamboo granaries cut open. The grain inside rises after each harvest and falls as it is sold.">
+    <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="450" cy="330" rx="430" ry="70" fill="#8f4a34"/><g fill="#dcb866"><path d="M90 210h110v120H90zM250 190h130v150H250zM430 180h150v170H430zM640 200h120v140H640z"/></g><g fill="#c98f3a"><path d="M72 212l73-70 73 70zM230 192l85-80 85 80zM405 182l100-92 100 92zM620 202l80-76 80 76z"/></g><g><path fill="#7a3216" d="M112 270h66v58h-66z"/><path fill="#d9a35a" d="M276 250h78v88h-78z"/><path fill="#f2a818" d="M460 230h90v118h-90z"/><path fill="#b3603a" d="M664 280h72v58h-72z"/></g></svg>
+  </div>
+  <div class="wrap slide wide"><output id="s-date" for="s-r"></output><div><label class="sr" for="s-r">Delivery week, from today to a year ahead</label><input type="range" id="s-r" min="0" max="364" step="1" value="0"><div class="ends" aria-hidden="true"><span><span lang="en">today</span><span lang="bn">আজ</span></span><span><span lang="en">a year from now</span><span lang="bn">এক বছর পরে</span></span></div></div></div>
+  <div class="wrap store-in">
+    <div class="s-head">
+      <p><span lang="en">Slide to the week you need a delivery. A <i>gola</i> is Bengal's bamboo granary. These seven show how much we plan to hold.</span><span lang="bn">যে সপ্তাহে মাল দরকার, সেখানে টানুন। এই সাতটা গোলায় পরিকল্পনা মতো কত ফসল থাকবে, দেখানো আছে।</span></p>
+      <p id="s-pick" aria-live="polite"></p>
+      <button type="button" class="btn" id="s-ask"><span lang="en">Ask for this crop</span><span lang="bn">এই ফসল চাই</span></button>
+    </div>
+    <ul id="lots"></ul>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap ask-in">
+    <form id="q" autocomplete="off">
+      <h2><span lang="en">Ask for a truckload</span><span lang="bn">এক ট্রাক ফসল চান</span></h2>
+      <div class="two">
+        <label><span class="lb"><span lang="en">Crop</span><span lang="bn">ফসল</span></span><select id="q-crop"></select></label>
+        <label><span class="lb"><span lang="en">Tonnes</span><span lang="bn">কত টন</span></span><input type="number" id="q-t" min="1" max="999" step="1" value="10" inputmode="numeric"></label>
+      </div>
+      <label><span class="lb"><span lang="en">Delivery week</span><span lang="bn">কোন সপ্তাহে</span></span><select id="q-week"></select></label>
+      <div class="two">
+        <label><span class="lb"><span lang="en">Your name or firm</span><span lang="bn">আপনার নাম বা ফার্ম</span></span><input type="text" id="q-name" maxlength="60" autocomplete="organization"></label>
+        <label><span class="lb"><span lang="en">Town</span><span lang="bn">শহর</span></span><input type="text" id="q-place" maxlength="60" autocomplete="address-level2"></label>
+      </div>
+    </form>
+    <div class="reply">
+      <p id="verdict" aria-live="polite"></p>
+      <h3><span lang="en">Your enquiry, written out</span><span lang="bn">আপনার খোঁজ, লেখা হয়ে গেছে</span></h3>
+      <div id="slip"></div>
+      <button type="button" class="btn dark" id="q-copy"><span lang="en">Copy it</span><span lang="bn">কপি করুন</span></button>
+      <p class="fine" id="q-note"><span lang="en">This is a demo, so nothing is sent. On a real site this goes to the company's WhatsApp or email.</span><span lang="bn">এটা নমুনা, তাই কিছু পাঠানো হয় না। আসল সাইটে এটা কোম্পানির হোয়াটসঅ্যাপ বা ইমেলে যাবে।</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="members" id="members">
+  <div class="wrap mem">
+    <h2><span lang="en">One strip, one member</span><span lang="bn">একফালি বেত, একজন সদস্য</span></h2>
+    <div class="mem-head">
+      <p><span lang="en">Pick a member and pull the weeks along. The mat weaves itself, and their passbook fills in as they join, take seed, bring the crop and get paid.</span><span lang="bn">একজন সদস্য বেছে সপ্তাহ এগিয়ে নিন। পাটি নিজেই বোনা হবে, আর শেয়ার, বীজ, ফসল মাপা আর টাকার হিসেব পাসবইয়ে উঠবে।</span></p>
+      <div id="who" role="group" aria-label="Made-up members"></div>
+    </div>
+    <div class="v mat-art" data-view="mat" data-week="30" data-m="0" role="img" aria-label="A cane mat that weaves itself week by week. The chosen member's strip lifts out, with a bead for each entry in the passbook.">
+    <svg viewBox="0 0 800 320" aria-hidden="true"><path fill="#e9cd8b" d="M120 60h560l90 210H30z"/><g stroke="#74101f" stroke-width="10"><path d="M150 60L70 270M220 60l-60 210M290 60l-40 210M360 60l-16 210M430 60l10 210M500 60l36 210M570 60l60 210"/></g><path d="M60 200Q400 20 740 200" fill="none" stroke="#8fbf4a" stroke-width="14"/><g><circle cx="130" cy="164" r="13" fill="#1f5b3a"/><circle cx="260" cy="128" r="13" fill="#2f7ba0"/><circle cx="470" cy="114" r="13" fill="#6b1022"/><circle cx="520" cy="122" r="13" fill="#f2b80f"/></g></svg>
+  </div>
+    <div class="slide"><output id="m-date" for="m-r"></output><div><label class="sr" for="m-r">Week of the farm year, August to July</label><input type="range" id="m-r" min="0" max="52" step="0.1" value="30"><div class="ends" aria-hidden="true"><span><span lang="en">August</span><span lang="bn">আগস্ট</span></span><span><span lang="en">July</span><span lang="bn">জুলাই</span></span></div></div></div>
+    <div class="pass">
+      <h3 id="m-name"></h3>
+      <ol id="book"></ol>
+      <dl id="tot"></dl>
+      <p class="fine"><span lang="en">Made-up members, prices and weights.</span><span lang="bn">সদস্য, দাম আর ওজন সবই বানানো।</span></p>
+    </div>
+    <div class="phone"><button type="button" class="btn line" id="m-run"><span lang="en">Weave the year again</span><span lang="bn">বছরটা আবার বুনুন</span></button><h3><span lang="en">The message on their phone</span><span lang="bn">ফোনে যে বার্তা যায়</span></h3><div id="chat" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="co" id="company">
+  <div class="wrap">
+    <h2><span lang="en">Who you are dealing with</span><span lang="bn">কার সঙ্গে কাজ করছেন</span></h2>
+    <p class="lede"><span lang="en">A bank, a scheme officer or a buyer checks these first, so they sit in one place. The dashed lines are blanks for a real company to fill.</span><span lang="bn">ব্যাঙ্ক, সরকারি দপ্তর বা ক্রেতা আগে এগুলোই দেখেন, তাই সব এক জায়গায়। দাগ দেওয়া জায়গাগুলো ফাঁকা, আসল কোম্পানি ভরবে।</span></p>
+    <div class="plate">
+      <dl>
+        <div><dt><span lang="en">Registered name</span><span lang="bn">নথিভুক্ত নাম</span></dt><dd><span class="blank">Company name goes here</span></dd></div>
+        <div><dt><span lang="en">Company number (CIN)</span><span lang="bn">কোম্পানি নম্বর (CIN)</span></dt><dd><span class="blank">CIN goes here</span></dd></div>
+        <div><dt><span lang="en">Registered on</span><span lang="bn">নথিভুক্তির তারিখ</span></dt><dd><span class="blank">Date goes here</span></dd></div>
+        <div><dt><span lang="en">Registered office</span><span lang="bn">নথিভুক্ত অফিস</span></dt><dd><span class="blank">Address goes here</span></dd></div>
+        <div><dt><span lang="en">Members and paid-up capital</span><span lang="bn">সদস্য ও পরিশোধিত মূলধন</span></dt><dd><span class="blank">Two numbers go here</span></dd></div>
+        <div><dt><span lang="en">What we grow and sell</span><span lang="bn">কী ফলাই, কী বেচি</span></dt><dd><span lang="en">Maize, wheat, mustard, sesame, lentil, black gram, moong</span><span lang="bn">ভুট্টা, গম, সর্ষে, তিল, মুসুর, কলাই, মুগ</span></dd></div>
+      </dl>
+      <div class="papers">
+        <h3><span lang="en">Papers to download</span><span lang="bn">কাগজপত্র</span></h3>
+        <ul>
+          <li><span lang="en">Certificate of incorporation</span><span lang="bn">নিবন্ধনের শংসাপত্র</span></li>
+          <li><span lang="en">PAN, GST and bank letter</span><span lang="bn">প্যান, জিএসটি ও ব্যাঙ্কের চিঠি</span></li>
+          <li><span lang="en">Member list with land and shares</span><span lang="bn">জমি ও শেয়ার সহ সদস্য তালিকা</span></li>
+          <li><span lang="en">This year's crop plan</span><span lang="bn">এ বছরের ফসল পরিকল্পনা</span></li>
+          <li><span lang="en">Audited accounts, after the first year</span><span lang="bn">প্রথম বছরের পরে নিরীক্ষিত হিসেব</span></li>
+        </ul>
+        <p class="fine"><span lang="en">No file is attached to this sample.</span><span lang="bn">এই নমুনায় কোনও ফাইল নেই।</span></p>
+      </div>
+    </div>
+    <h3 class="bh"><span lang="en">The board</span><span lang="bn">পরিচালকমণ্ডলী</span></h3>
+    <ul class="board">
+      <li><i></i><b class="blank">Name and photo</b><span lang="en">Chair, signs with the bank</span><span lang="bn">সভাপতি, ব্যাঙ্কে সই করেন</span></li>
+      <li><i></i><b class="blank">Name and photo</b><span lang="en">Members and shares</span><span lang="bn">সদস্য ও শেয়ার</span></li>
+      <li><i></i><b class="blank">Name and photo</b><span lang="en">Seed and fertiliser</span><span lang="bn">বীজ ও সার</span></li>
+      <li><i></i><b class="blank">Name and photo</b><span lang="en">Weighing and store</span><span lang="bn">ওজন ও গোলা</span></li>
+      <li><i></i><b class="blank">Name and photo</b><span lang="en">Buyers and transport</span><span lang="bn">ক্রেতা ও গাড়ি</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="flogo">Bonakhet <span lang="bn">বোনাখেত</span></b><p><span lang="en">A growers' company in the plains below the eastern Himalaya, where cane mats are still woven by hand.</span><span lang="bn">পূর্ব হিমালয়ের নিচের সমতলে চাষিদের কোম্পানি, যেখানে আজও হাতে শীতলপাটি বোনা হয়।</span></p></div>
+    <div><p>+91 00000 00000<br>hello@bonakhet.example<br><span lang="en">Office address goes here</span><span lang="bn">এখানে অফিসের ঠিকানা</span></p></div>
+    <div><p>Bonakhet is a made-up company. This is a concept website by <a href="https://websitopedia.in/">Websitopedia</a>. The crop dates follow the farm year of the area. Quantities, prices, members and contacts are samples. It is not a government site and claims no grant, loan or certificate.</p></div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>

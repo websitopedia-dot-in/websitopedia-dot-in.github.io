@@ -129,6 +129,7 @@ section { padding: 5rem 0; }
 .work-thumb.t32 { background: radial-gradient(circle at 50% 115%, #ffce2e, #ffb9cf 48%, #d5286c 100%); }
 .work-thumb.t33 { background: radial-gradient(circle at 50% 115%, #f4f1fb, #c9b8f2 52%, #6a46bd 100%); }
 .work-thumb.t35 { background: linear-gradient(180deg, #a3b3ff 0 66%, #7285e6 66%); }
+.work-thumb.t36 { background: linear-gradient(180deg, #f2c11f 0 66%, #6b1022 66%); }
 .work-thumb.t34 { background: linear-gradient(180deg, #b9d8c1 0 40%, #c93620 40% 42%, #1f5a4e 42% 68%, #e3efe4 68%); }
 .work-thumb.t7 { background: radial-gradient(circle at 50% 115%, #ffd27a, #7a1c2c 55%, #2a0710 95%); }
 
