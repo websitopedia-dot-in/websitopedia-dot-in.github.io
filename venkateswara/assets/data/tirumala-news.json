@@ -2,8 +2,24 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-24T13:33:44.550Z",
+ "fetchedAt": "2026-12-25T03:16:59.592Z",
  "items": [
+  {
+   "id": 342075,
+   "date": "2026-12-25",
+   "title": "Total pilgrims who had darshan on 24.12.2026: 80,390",
+   "summary": "Vaikunta Dwara Darshan on Day 5 · Tonsures: 29,030 · Hundi kanukalu: 4.92 CR · Laddu sale… 3.92 Lac · Annaprasadam… 4.44 Lac · Ashwini hospital… 5104 · Present Situation on 25-12-2026: Outside line adding at Pachikalva…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 5",
+    "Tonsures: 29,030",
+    "Hundi kanukalu: 4.92 CR",
+    "Laddu sale… 3.92 Lac",
+    "Annaprasadam… 4.44 Lac",
+    "Ashwini hospital… 5104",
+    "Present Situation on 25-12-2026: Outside line adding at Pachikalva Gangamma Circle"
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-24-12-2026-80390/"
+  },
   {
    "id": 342007,
    "date": "2026-12-24",
@@ -123,23 +139,6 @@
     "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…12 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-17-12-2026-65906/"
-  },
-  {
-   "id": 341597,
-   "date": "2026-12-17",
-   "title": "Total pilgrims who had darshan on 16.12.2026: 64,897",
-   "summary": "Tonsures: 29,872 · Hundi kanukalu : 4.49CR · Laddu sale..3.88 Lac · Annaprasadam…2.48Lac · Ashwini hospital …2,720 · Present Situation on 17-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
-   "lines": [
-    "Tonsures: 29,872",
-    "Hundi kanukalu : 4.49CR",
-    "Laddu sale..3.88 Lac",
-    "Annaprasadam…2.48Lac",
-    "Ashwini hospital …2,720",
-    "Present Situation on 17-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…18 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-16-12-2026-64897/"
   }
  ]
 }
