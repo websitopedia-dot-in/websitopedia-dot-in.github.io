@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratjaga · Burger shop 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up all-night burger shop: a burger you can press and hear, a patty you fry yourself, a stack you build against a ruler, and a clock that knows what to eat at 2 AM.">
+<meta property="og:title" content="Ratjaga · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up all-night burger shop: a burger you can press and hear, a patty you fry yourself, a stack you build against a ruler, and a clock that knows what to eat at 2 AM.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/ratjaga/">
+<link rel="canonical" href="https://websitopedia.in/ratjaga/">
+<meta name="theme-color" content="#4b0f33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Gajraj+One&family=Mukta:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Ratjaga, home"><b lang="hi">रतजगा</b><span>Ratjaga</span></a>
+  <i class="nav-seeds" aria-hidden="true"></i>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#fry">Fry one</a>
+    <a href="#stack">Burgers</a>
+    <a href="#clock">Right now</a>
+  </nav>
+  <a class="bag" href="#order">Bag <b id="bag-n">0</b></a>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1><span id="h-time">It is late</span> and the oil is hot</h1>
+    <p><span lang="hi">रतजगा</span> (<i>ratjaga</i>) is Hindi for staying up all night. We do it every night, so there is always a burger: crisp outside, juicy inside, on a bun toasted in butter.</p>
+    <p class="acts"><a class="btn" href="#stack">See the burgers</a><a class="plain" href="#clock">What is good right now</a></p>
+  </div>
+  <div class="hero-art" id="hero-art">
+    <div class="v" id="hb" data-view="hero" data-press="0" data-crunch="0" role="img" aria-label="A tall crisp chicken burger with lettuce, tomato, melted cheese, pickles, onion and a sesame bun.">
+      <svg viewBox="0 0 600 520" aria-hidden="true"><path d="M70 440 300 400 530 440 300 500z" fill="#fffaf3"/><path d="M130 180Q140 60 300 60T470 180q4 26-20 26H150q-24 0-20-26z" fill="#c46a1b"/><path d="M120 214h360l-30 26H150z" fill="#a5246f"/><path d="M120 236h360l-60 24-50 34-40-34H120z" fill="#ffad14"/><path d="M112 268q8-18 30-10 20-16 44-2 26-14 50 0 26-14 50 0 26-14 50 0 26-14 50 0 30-10 40 6 74 10 60 40 10 40-26 44H140q-38-10-30-40-12-22 2-38z" fill="#cf7118"/><path d="M110 344h380l-10 18H120z" fill="#d6301a"/><path d="M96 366q20 24 40 4 20 24 44 2 22 22 46 0 22 22 46 0 22 22 46 0 22 22 46 0 22 22 46-2 22 20 44-6l-20-12H116z" fill="#7fbf34"/><path d="M130 384h340q6 50-40 50H170q-46 0-40-50z" fill="#dd9540"/></svg>
+    </div>
+    <div class="krr" id="krr" aria-hidden="true"></div>
+    <div class="hero-ctl"><button type="button" class="btn press" id="hb-press">Press it</button><button type="button" class="plain" id="mute" aria-pressed="false">Sound on</button><p id="hb-say" aria-live="polite">Hold the burger down and listen.</p></div>
+  </div>
+</section>
+
+<section class="fry" id="fry">
+  <div class="v fry-art" id="fr" data-view="fry" data-state="idle" data-cook="0" role="img" aria-label="An iron kadhai of hot oil with a floured chicken piece held over it on a steel jhara.">
+    <svg viewBox="0 0 700 480" aria-hidden="true"><ellipse cx="350" cy="270" rx="320" ry="180" fill="#2b2422"/><ellipse cx="350" cy="250" rx="286" ry="148" fill="#e08a10"/><path d="M220 250q-10-60 60-80 40-30 90-8 70-10 90 40 40 30 10 72-20 50-90 44-60 26-110-4-50-14-50-64z" fill="#f2cf92"/></svg>
+  </div>
+  <div class="fry-in">
+    <h2>Fry one yourself</h2>
+    <p>There is no timer on our wall. The cook listens. Wet batter is loud, and when the water has left the crust the oil goes quiet. Take it out then.</p>
+    <p class="fry-time"><b id="f-time">0:00</b><span id="f-word">in the oil</span></p>
+    <div class="acts"><button type="button" class="btn big" id="f-go">Drop it in</button><button type="button" class="plain" id="f-use" hidden>Put it in a burger</button></div>
+    <p class="say" id="f-say" aria-live="polite">One second here is about 45 seconds in the kadhai.</p>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="stack-art">
+    <div class="v" id="bd" data-view="build" data-items="heel,sauce:mayo,lettuce,crisp,cheese,pickle,sauce:smoky,crown" data-press="0" data-crunch="0" role="img" aria-label="The burger you are building, beside a ruler.">
+      <svg viewBox="0 0 600 520" aria-hidden="true"><ellipse cx="290" cy="450" rx="230" ry="36" fill="#fff"/><path d="M150 210Q160 100 290 100T430 210q2 20-16 20H166q-18 0-16-20z" fill="#c46a1b"/><path d="M140 240h300l-50 22-36 30-30-30H140z" fill="#ffad14"/><path d="M132 274h316q20 60-20 70H150q-38-10-18-70z" fill="#cf7118"/><path d="M120 350q24 26 46 2 24 24 48 0 24 24 48 0 24 24 48 0 24 24 48 0 24 24 48-2 18 16 34-4l-14-10H136z" fill="#4f9f1d"/><path d="M152 372h276q4 52-34 52H186q-38 0-34-52z" fill="#dd9540"/><path d="M500 80h46v360h-46z" fill="#f2b43f"/></svg>
+    </div>
+    <div class="tall">
+      <p><b id="s-cm">9.6 cm</b><span id="s-mouth" aria-live="polite">Two hands.</span></p>
+      <button type="button" class="btn press" id="bd-press">Press it down</button>
+    </div>
+  </div>
+  <div class="stack-in">
+    <h2>Seven burgers, or yours</h2>
+    <p class="lead">Pick one of ours and change it. The ruler tells you what your mouth is in for.</p>
+    <div class="house" id="house"></div>
+    <div class="now">
+      <h3 id="s-name"></h3>
+      <ol id="s-list" aria-label="Layers, from the top"></ol>
+      <p class="hint" id="s-hint">Tap a layer to take it out.</p>
+    </div>
+    <div class="parts" id="parts"></div>
+    <div class="stack-go"><p><b id="s-price"></b><span id="s-veg"></span></p><button type="button" class="btn big" id="s-add">Put it in the bag</button></div>
+    <p class="say" id="s-said" role="status"></p>
+  </div>
+</section>
+
+<section class="clock" id="clock">
+  <div class="orb" id="orb" aria-hidden="true"></div>
+  <div class="clock-head">
+    <h2>What is good at <span id="c-time">2:15 AM</span></h2>
+    <p id="c-who" aria-live="polite"></p>
+  </div>
+  <div class="v clock-art" id="ck" data-view="clock" data-min="135" role="img" aria-label="A round tray like a clock face. The dial is a sesame bun and eight plates sit around it, one for every three hours.">
+    <svg viewBox="0 0 900 460" aria-hidden="true"><ellipse cx="450" cy="260" rx="420" ry="180" fill="#8f2159"/><ellipse cx="450" cy="210" rx="150" ry="90" fill="#c46a1b"/><g fill="#fff"><ellipse cx="450" cy="380" rx="120" ry="44"/><ellipse cx="170" cy="310" rx="90" ry="32"/><ellipse cx="730" cy="310" rx="90" ry="32"/></g><g fill="#cf7118"><path d="M390 370q0-70 60-70t60 70z"/><path d="M130 304q0-44 40-44t40 44zM690 304q0-44 40-44t40 44z"/></g></svg>
+  </div>
+  <div class="clock-ctl">
+    <label><span class="sr">Time of day</span><input type="range" id="c-range" min="0" max="1439" step="5" value="135"></label>
+    <div class="clock-row">
+      <button type="button" class="plain" id="c-now">Back to now</button>
+      <p class="pick"><b id="c-what"></b><span id="c-price"></span></p>
+      <button type="button" class="btn big" id="c-add">Put it in the bag</button>
+    </div>
+    <p class="say" id="c-said" role="status"></p>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="order-in">
+    <h2>Your bag</h2>
+    <ul id="o-list"></ul>
+    <p class="sum" id="o-sum"></p>
+    <fieldset><legend>How do you want it</legend><div class="chips" id="how"><button type="button" data-v="take" aria-pressed="true">I will pick it up</button><button type="button" data-v="here" aria-pressed="false">Eating here</button><button type="button" data-v="home" aria-pressed="false">Bring it to me</button></div></fieldset>
+    <div class="pair">
+      <label class="field">Your name<input type="text" id="o-name" maxlength="30" autocomplete="name"></label>
+      <label class="field">When<select id="o-when"><option>As soon as it is ready</option><option>In half an hour</option><option>In one hour</option><option>Tonight, after midnight</option></select></label>
+    </div>
+    <label class="field" id="o-where-f" hidden>Where to<input type="text" id="o-where" maxlength="80" autocomplete="street-address" placeholder="House or hostel, lane, landmark"></label>
+    <label class="field">Anything the cook should know<input type="text" id="o-note" maxlength="90" placeholder="No onion, extra crisp, cut it in half"></label>
+  </div>
+  <div class="wrap-paper">
+    <div class="msg">
+      <p id="o-msg" aria-live="polite"></p>
+      <div class="acts"><button type="button" class="btn" id="o-send">Send on WhatsApp</button><button type="button" class="plain" id="o-copy">Copy it</button></div>
+      <p class="say" id="o-said" role="status">This is a demo. Nothing is sent.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="facts">
+    <div><h3>Open</h3><p>All 24 hours, all 7 days. After 1 AM the shutter is half down. Ring the bell.</p></div>
+    <div><h3>Veg and non-veg</h3><p>Two kadhais, two sets of tongs, two boards. The green one is only for vegetarian food.</p></div>
+    <div><h3>The bun</h3><p>Baked twice a day, cut when you order, toasted face down in butter.</p></div>
+    <div><h3>The oil</h3><p>Changed every morning at six, while the chai is on.</p></div>
+  </div>
+  <p class="foot-name" lang="hi">रतजगा</p>
+  <div class="foot-row">
+    <p>Ratjaga Burgers, Sample Market, New Delhi<br>Phone and WhatsApp +91 00000 00000<br>hello@ratjaga.example</p>
+    <p>Ratjaga is a made-up shop. The burgers, prices, hours and promises on this page are examples. Designed and built by <a href="https://websitopedia.in/">Websitopedia</a>. <a href="https://websitopedia.in/">Back to websitopedia.in</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>
