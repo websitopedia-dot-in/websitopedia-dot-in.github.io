@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhyantar · Collection centre 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up neighbourhood sample collection centre: cinema seats that fold down for each test, a wooden figure who shows how to sit for a BP reading, an ECG you print by keeping still, and a seat plan for booking a time.">
+<meta property="og:title" content="Madhyantar · Sample 3D website by Websitopedia">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up neighbourhood sample collection centre: cinema seats that fold down for each test, a wooden figure who shows how to sit for a BP reading, an ECG you print by keeping still, and a seat plan for booking a time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/madhyantar/">
+<link rel="canonical" href="https://websitopedia.in/madhyantar/">
+<meta name="theme-color" content="#12362f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Yatra+One&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="by">
+  <span>A concept website by Websitopedia</span>
+  <a href="https://websitopedia.in/">&larr; Back to websitopedia.in</a>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Madhyantar collection centre, home"><b lang="hi">मध्यांतर</b><span>Madhyantar collection centre</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#bp">BP</a>
+    <a href="#ecg">ECG</a>
+    <a href="#sample">Your sample</a>
+    <a href="#door">What we do</a>
+  </nav>
+  <a class="btn small" href="#seat">Pick a seat</a>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>A short interval in your morning</h1>
+    <p><span lang="hi">मध्यांतर</span> (<i>madhyantar</i>) is the word on the screen halfway through a Hindi film. A blood test, ECG or BP check takes about as long, ten steps down from the main road.</p>
+  </div>
+  <div class="v room-art" id="rm" data-view="room" data-pick="" data-out="" role="img" aria-label="A basement waiting room with four red cinema seats and daylight falling down the stairs. A lit letter board lists what you came for and the minutes it takes.">
+    <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="560" fill="#b9d8c1"/><rect y="350" width="800" height="110" fill="#1f5a4e"/><rect y="460" width="800" height="100" fill="#d9e2d6"/><path d="M0 60h40v40h40v40h40v40h40v40h40v240H0z" fill="#cfd6cb"/><rect x="230" y="50" width="440" height="220" rx="8" fill="#d23c25"/><rect x="242" y="62" width="416" height="196" fill="#fffaea"/><text x="262" y="116" font-size="44" fill="#d23c25">मध्यांतर</text><g fill="#c2301f"><rect x="240" y="320" width="84" height="120" rx="16"/><rect x="340" y="320" width="84" height="120" rx="16"/><rect x="440" y="320" width="84" height="120" rx="16"/><rect x="540" y="320" width="84" height="120" rx="16"/><rect x="240" y="410" width="84" height="40" rx="10"/><rect x="440" y="410" width="84" height="40" rx="10"/></g></svg>
+  </div>
+  <div class="hero-do">
+    <fieldset>
+      <legend>What have you come for?</legend>
+      <div class="picks" id="h-pick">
+        <button type="button" data-v="blood" aria-pressed="true"><b>Blood test</b><span>6 min</span></button>
+        <button type="button" data-v="ecg" aria-pressed="false"><b>ECG</b><span>8 min</span></button>
+        <button type="button" data-v="bp" aria-pressed="true"><b>BP check</b><span>7 min</span></button>
+        <button type="button" data-v="drop" aria-pressed="false"><b>Drop a sample</b><span>2 min</span></button>
+      </div>
+    </fieldset>
+    <p class="h-out" id="h-out" aria-live="polite"></p>
+    <p class="acts"><a class="btn red" href="#seat">Pick a seat and a time</a></p>
+  </div>
+</section>
+
+<section class="bp" id="bp">
+  <div class="bp-in">
+    <h2>The chair matters as much as the machine</h2>
+    <p class="lead">Every one of these can push a BP reading up when nothing is wrong with you. Fix how our wooden friend is sitting.</p>
+    <div class="list" id="b-list"></div>
+    <p class="acts"><button type="button" class="btn" id="b-all">Sit properly</button><button type="button" class="plain" id="b-mess">Make a mess of it</button></p>
+  </div>
+  <div class="bp-show">
+    <div class="v chair-art" id="ch" data-view="chair" data-bad="legs,talk" data-val="137" role="img" aria-label="A jointed wooden figure on a cinema seat with a BP cuff on the arm, and a tall red column showing the reading.">
+      <svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="500" r="200" fill="#7fb394"/><rect x="150" y="190" width="120" height="250" rx="24" fill="#c2301f"/><rect x="170" y="390" width="190" height="44" rx="16" fill="#c2301f"/><g stroke="#e3b98a" stroke-width="42" stroke-linecap="round" fill="none"><path d="M230 370V230M230 370h120v130M230 250l60 70h90"/></g><circle cx="232" cy="160" r="38" fill="#e3b98a"/><rect x="430" y="130" width="70" height="300" rx="10" fill="#fdfbf2"/><rect x="458" y="250" width="14" height="160" fill="#d23c25"/></svg>
+    </div>
+    <p class="read" aria-live="polite"><b id="b-val"></b> <span id="b-say"></span></p>
+  </div>
+  <p class="fine bp-fine">The figure's true top number is 118. Each line shows the most that one mistake can add, from the American Heart Association. We show the biggest one and do not add them up.</p>
+</section>
+
+<section class="ecg" id="ecg">
+  <div class="ecg-in">
+    <h2>Lie still and let it print</h2>
+    <p class="lead">Ten stickers listen to your heart. The machine sends no electricity into you, and it does not hurt. The one thing that spoils it is moving, so try it. Press the button and keep your hand still.</p>
+  </div>
+  <div class="v heart-art" id="ht" data-view="heart" data-hold="0" role="img" aria-label="A wooden figure lies on a pink couch with ten stickers and coloured wires. A machine beside it prints a long strip of ECG paper with film perforations.">
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="120" y="120" width="560" height="60" rx="20" fill="#f7ccd0"/><path d="M160 100h420" stroke="#e3b98a" stroke-width="44" stroke-linecap="round"/><circle cx="120" cy="84" r="34" fill="#e3b98a"/><rect x="0" y="250" width="860" height="130" fill="#1c2b28"/><rect x="0" y="272" width="860" height="86" fill="#fff3f1"/><path d="M0 325h90l8-10 10 10h14l6 8 10-56 10 64 6-16h20l14-12 14 12h90l8-10 10 10h14l6 8 10-56 10 64 6-16h20l14-12 14 12h90l8-10 10 10h14l6 8 10-56 10 64 6-16h20l14-12 14 12h60" fill="none" stroke="#17211f" stroke-width="4"/><rect x="820" y="190" width="150" height="200" rx="18" fill="#fff"/></svg>
+  </div>
+  <div class="ecg-do">
+    <button type="button" class="hold" id="e-hold"><span id="e-label">Press and hold for 6 seconds</span><i id="e-bar"></i></button>
+    <p class="e-say" id="e-say" aria-live="polite"></p>
+  </div>
+  <ul class="notes">
+    <li><b>Wear a loose shirt.</b> Six stickers go across the chest, and one on each arm and leg.</li>
+    <li><b>Ask for a woman to do it.</b> Say so when you book and she will be here.</li>
+    <li><b>Do not talk while it prints.</b> Breathing is fine. Chatting shows up on the paper.</li>
+    <li><b>Take the strip to a doctor.</b> We record it. We do not tell you what it means.</li>
+  </ul>
+</section>
+
+<section class="film" id="sample">
+  <div class="film-in">
+    <h2>What your sample does while you are at work</h2>
+    <p class="lead">Your ten minutes are over. Its day has just begun. Wind the film to follow it.</p>
+  </div>
+  <div class="v film-art" id="fm" data-view="film" data-at="0" role="img" aria-label="A strip of film with seven painted pictures runs over a light box between two steel spools.">
+    <svg viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="60" width="900" height="260" fill="#0b1412"/><rect x="310" y="96" width="280" height="188" rx="12" fill="#f4b8bd"/><rect x="10" y="96" width="280" height="188" rx="12" fill="#3b4b46"/><rect x="610" y="96" width="280" height="188" rx="12" fill="#4b6a68"/><rect x="430" y="140" width="40" height="110" rx="20" fill="#7a1420"/><rect x="424" y="122" width="52" height="34" rx="6" fill="#d23c25"/></svg>
+  </div>
+  <div class="film-do">
+    <button type="button" class="round" id="f-prev" aria-label="Previous picture">&larr;</button>
+    <div class="f-text" aria-live="polite"><b id="f-time"></b><h3 id="f-name"></h3><p id="f-what"></p></div>
+    <button type="button" class="round" id="f-next" aria-label="Next picture">&rarr;</button>
+  </div>
+</section>
+
+<section class="door" id="door">
+  <h2>On the notice by our door</h2>
+  <div class="boards">
+    <div class="yes"><h3>We do <span lang="hi">यहाँ होता है</span></h3><ul>
+      <li>Blood and urine samples <span lang="hi">खून और पेशाब की जाँच</span></li>
+      <li>Full-body health packages <span lang="hi">पूरे शरीर की जाँच</span></li>
+      <li>ECG, printed while you wait <span lang="hi">ईसीजी</span></li>
+      <li>BP check, two readings <span lang="hi">बीपी, दो बार</span></li>
+      <li>Home visits, 6:30 to 10 AM <span lang="hi">घर से सैंपल</span></li>
+    </ul></div>
+    <div class="no"><h3>We do not <span lang="hi">यहाँ नहीं होता</span></h3><ul>
+      <li>CGHS, ECHS or company health cards <span lang="hi">सरकारी या कंपनी के हेल्थ कार्ड</span></li>
+      <li>X-ray, ultrasound or MRI <span lang="hi">एक्स-रे, अल्ट्रासाउंड, एमआरआई</span></li>
+      <li>Telling you what a report means <span lang="hi">रिपोर्ट का मतलब डॉक्टर से पूछें</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="seat" id="seat">
+  <div class="seat-in">
+    <h2>Pick your seat</h2>
+    <p class="lead">You know how this works from booking a film. Each row is an hour and each seat is a time. Grey ones are taken.</p>
+    <div class="days" id="s-day" role="group" aria-label="Day"></div>
+    <p class="screen" aria-hidden="true">Counter this way</p>
+    <div class="plan" id="s-plan"></div>
+  </div>
+  <div class="ticket-side">
+    <div class="ticket">
+      <div class="t-main">
+        <p class="t-top"><b lang="hi">मध्यांतर</b><span>Admit one, ten steps down</span></p>
+        <p class="t-time"><b id="t-time"></b><span id="t-day"></span></p>
+        <p id="t-for"></p>
+        <p class="t-eat" id="t-eat"></p>
+        <p id="t-extra"></p>
+      </div>
+      <div class="t-stub"><span id="t-seat"></span></div>
+    </div>
+    <div class="opts">
+      <fieldset><legend>Does your test need an empty stomach?</legend><div class="seg" id="o-fast"><button type="button" data-v="0" aria-pressed="false">No</button><button type="button" data-v="8" aria-pressed="true">8 hours</button><button type="button" data-v="12" aria-pressed="false">12 hours</button></div><p class="fine">Your slip or doctor will say. Fasting sugar needs at least 8 hours, cholesterol often 9 to 12.</p></fieldset>
+      <label class="check"><input type="checkbox" id="o-stairs"><span><b>I cannot manage the stairs</b>Someone comes up and takes the sample in your car or at the gate.</span></label>
+      <label class="check"><input type="checkbox" id="o-woman"><span><b>I would like a woman to do it</b>For the blood sample, the ECG or both.</span></label>
+      <label class="field" for="o-name">Name</label>
+      <input type="text" id="o-name" maxlength="24" autocomplete="name">
+      <p class="acts"><button type="button" class="btn red" id="o-send">Send on WhatsApp</button><button type="button" class="plain" id="o-copy">Copy it</button></p>
+      <p class="say" id="o-said" role="status">This is a demo. Nothing is sent.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <div><p class="f-logo" lang="hi">मध्यांतर</p><p>Madhyantar Collection Centre<br>The basement, Sample Cinema Road, New Delhi<br>Open 7 AM to 8 PM, Sunday till noon<br>Phone and WhatsApp +91 00000 00000<br>hello@madhyantar.example</p></div>
+    <p>Madhyantar is a made-up centre. Its minutes, hours, services and promises are examples. BP figures come from the <a href="https://www.heart.org/en/news/2024/06/25/the-rules-for-measuring-blood-pressure-and-why-they-exist">American Heart Association</a>, and ECG and fasting advice from <a href="https://medlineplus.gov/ency/article/003868.htm">MedlinePlus</a>. This page is not medical advice. If you have chest pain or trouble breathing, call 112 and do not wait for a test. Designed and built by <a href="https://websitopedia.in/">Websitopedia</a>. <a href="https://websitopedia.in/">Back to websitopedia.in</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>
