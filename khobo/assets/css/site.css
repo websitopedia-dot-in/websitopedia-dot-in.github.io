@@ -17,8 +17,8 @@ html[data-l=both] :is(h1, h2) [lang=gu] { margin-top: .12em; } html[data-l=both]
 html[data-l=both] :is(h1, h2) { font-size: clamp(27px, 7.4vw, 36px); } html[data-l=both] .seg button { line-height: 1.12; }
 
 #gl { position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; z-index: 4; }
-.by { background: var(--night); color: var(--cream); font-size: 13px; line-height: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 28px; padding: 0 var(--pad); } .by a { white-space: nowrap; }
-.nav { position: sticky; top: 0; z-index: 6; height: var(--nav); margin-bottom: calc(-1 * var(--nav)); display: flex; align-items: center; gap: 10px; padding-inline: var(--pad); background: var(--now, var(--red)); color: var(--ink, var(--cream)); transition: background .35s, color .35s; }
+.by { background: var(--night); color: var(--cream); font-size: 13px; line-height: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 28px; padding: 0 max(var(--pad), calc((100% - 1360px) / 2 + var(--pad))); } .by a { white-space: nowrap; }
+.nav { position: sticky; top: 0; z-index: 6; height: var(--nav); margin-bottom: calc(-1 * var(--nav)); display: flex; align-items: center; gap: 10px; padding-inline: max(var(--pad), calc((100% - 1360px) / 2 + var(--pad))); background: var(--now, var(--red)); color: var(--ink, var(--cream)); transition: background .35s, color .35s; }
 .logo { font: 400 27px/1 var(--head); text-decoration: none; margin-right: auto; padding-top: 3px; } html[data-l=both] .logo span { display: inline; } html[data-l=both] .logo [lang=gu] { margin-left: .35em; }
 .langs { display: flex; gap: 2px; } .langs button { min-height: 44px; background: none; border: 0; padding: 2px 7px 0; font-size: 15.5px; cursor: pointer; white-space: nowrap; } .langs button[aria-pressed=true] { font-weight: 700; box-shadow: inset 0 -4px currentColor; }
 html[data-l=both] .logo { font-size: 21px; }
