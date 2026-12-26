@@ -67,10 +67,10 @@
   const by = (d) => { const i = cur + d; if (i >= N) visit(); else if (i >= 0) go(i); };
   document.addEventListener('omb-go', (e) => by(e.detail));
   const headB = [];
-  function measure() { // the part of the screen that words and buttons leave free, stop by stop
-    step = stops.firstElementChild.offsetHeight || innerHeight; const s = stage.getBoundingClientRect(), W = s.width;
+  function measure() { stage.scrollTop = 0; // the part of the screen that words and buttons leave free, stop by stop
+    const old = step, at0 = (scrollY - walk.offsetTop) / old; step = stops.firstElementChild.offsetHeight || innerHeight; if (old > 1 && old !== step && at0 < N - 0.5) go(rest = Math.max(0, Math.round(at0)), 'instant'); const s = stage.getBoundingClientRect(), W = s.width;
     parts.forEach((p, i) => { const h = $('.head', p).getBoundingClientRect(), d = $('.dock', p).getBoundingClientRect(), side = d.right < W * 0.75, top = $('.nav').getBoundingClientRect().bottom - s.top; headB[i] = h.bottom - s.top; O.free[i] = side ? [d.right + 10, top - 6, W - d.right - 24, step - top - 4] : [6, h.bottom - s.top + 6, W - 12, d.top - h.bottom - 8]; });
-    if (cur >= 0) html.style.setProperty('--headb', `${headB[cur]}px`); document.dispatchEvent(new CustomEvent('omb', { detail: 'free' })); where();
+    if (cur >= 0) html.style.setProperty('--headb', `${headB[cur]}px`); document.dispatchEvent(new CustomEvent('omb', { detail: 'free' })); where(); flat();
   }
 
   /* ---------- taps ---------- */
@@ -107,5 +107,5 @@
   try { if (localStorage.getItem('omb-l') === 'mr') { L = 'mr'; html.dataset.l = html.lang = 'mr'; $$('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.lang === 'mr')); } } catch (e) { /* private mode */ }
   words(); measure(); addEventListener('scroll', () => { tick ||= requestAnimationFrame(where); }, { passive: true }); addEventListener('resize', measure); document.fonts?.ready.then(measure); document.fonts?.addEventListener?.('loadingdone', measure); new ResizeObserver(measure).observe($('.panels'));
   addEventListener('keydown', (e) => { if (e.target.matches?.('input') || cur < 0 || scrollY > $('#visit').offsetTop - 4) return; if (e.key === 'ArrowRight') by(1); else if (e.key === 'ArrowLeft') by(-1); });
-  const h = parts.findIndex((p) => `#${p.id}` === location.hash); if (h > 0) go(h, 'instant');
+  const link = () => { const h = parts.findIndex((p) => `#${p.id}` === location.hash); if (h >= 0) go(rest = h, 'instant'); }; link(); addEventListener('hashchange', link);
 })();

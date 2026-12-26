@@ -18,7 +18,7 @@ p { text-wrap: pretty; } a { color: inherit; } button { font: inherit; color: in
 .walk { position: relative; background: var(--sky); }
 .js .walk { height: calc(600svh + 100lvh); }
 .stops { display: none; } .js .stops { display: block; position: absolute; inset: 0 auto auto 0; width: 1px; } .stops i { display: block; height: 100svh; }
-.js #stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
+.js #stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; overflow: clip; }
 #gl, #flat { position: absolute; inset: 0; width: 100%; height: 100%; } #gl { opacity: 0; touch-action: pan-y; cursor: grab; } #gl:active { cursor: grabbing; } .gl-on #gl { opacity: 1; } .gl-on #flat { display: none; }
 html:not(.js) :is(#gl, #flat, .scrim, .marks, .bar) { display: none; }
 .scrim { position: absolute; inset: 0 0 auto; height: calc(var(--headb, 200px) + 46px); background: linear-gradient(var(--sky) calc(100% - 52px), transparent); pointer-events: none; }
@@ -32,7 +32,7 @@ html:not(.js) :is(#gl, #flat, .scrim, .marks, .bar) { display: none; }
 .langs { display: flex; } .langs button { min-width: 40px; height: 44px; background: none; border: 0; color: #fff; font-size: 16px; cursor: pointer; padding: 4px 4px 0; } .langs button[aria-pressed=true] { font-weight: 700; box-shadow: inset 0 -3px var(--gold); }
 
 .panels { position: relative; flex: 1; }
-.js .panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; } .js .panel.on { visibility: visible; } .js .panel, .js .panel .head { pointer-events: none; }
+.js .panel { scroll-margin-top: calc(var(--by) + var(--nav)); position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; } .js .panel.on { visibility: visible; } .js .panel, .js .panel .head { pointer-events: none; }
 .js .panel:not(.on) .dock { pointer-events: none; }
 .head { color: #fff; padding: 4px var(--pad) 0; display: grid; gap: 8px; } .head p { max-width: 46ch; line-height: 1.32; }
 .dock { background: var(--stone); color: var(--flour); padding: 11px var(--pad) 10px; display: grid; gap: 8px; } .js .dock { padding-bottom: 60px; }
