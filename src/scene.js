@@ -1429,23 +1429,37 @@ function grainLion() {
   return holder;
 }
 
-function waterRice() {
-  // Young rice above a round of still water, and its ripe harvest hanging below, for the Kendujhar rice card.
-  const g = new THREE.Group(), up = new THREE.Vector3(0, 1, 0), d = new THREE.Object3D(), v = new THREE.Vector3(), c = new THREE.Color(), blades = [], grains = [];
-  const water = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.035, 48), std(0xffe2a0, { roughness: 0.12, metalness: 0.2 })); g.add(water);
-  // a stem or leaf as short links along a bent line; f(point, direction) is called at each link
-  const bend = (x, z, a, lean, curl, len, w, sy, col, f) => { const n = 7; let r = 0, y = 0; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, q = lean + curl * t, l = len / n; const dr = Math.sin(q) * l, dy = Math.cos(q) * l; v.set(Math.cos(a) * dr, dy * sy, Math.sin(a) * dr).normalize(); blades.push([x + Math.cos(a) * (r + dr / 2), (y + dy / 2) * sy, z + Math.sin(a) * (r + dr / 2), v.x, v.y, v.z, l * 0.56, w * (1 - t * 0.65), col]); r += dr; y += dy; if (f) f(x + Math.cos(a) * r, y * sy, z + Math.sin(a) * r, v.x, v.y, v.z, t); } };
-  const spots = [[0, 0], [0.56, 0.12], [-0.54, 0.16], [0.24, -0.5], [-0.3, -0.46], [0.12, 0.56]];
-  spots.forEach(([x, z], k) => {
-    for (let i = 0; i < 6; i++) bend(x, z, i * 1.05 + k, 0.1 + (i % 3) * 0.12, 0.35 + (i % 2) * 0.35, 0.62 + (i % 3) * 0.12, 0.03, 1, i % 2 ? 0x4c9a34 : 0x7cc043);
-    for (let i = 0; i < 4; i++) { const a = i * 1.57 + k * 0.7; bend(x, z, a, 0.08 + (i % 2) * 0.1, 0.4, 0.62, 0.02, -1, 0xb98a2c); 
-      bend(x, z, a, 0.08 + (i % 2) * 0.1, 1.5, 1.05, 0.016, -1, 0xd9a83a, (px, py, pz, dx, dy, dz, t) => { if (t < 0.5) return; for (let s = 0; s < 6; s++) { const b = s * 1.05 + t * 9; grains.push([px + Math.cos(b) * 0.036 - dx * s * 0.022, py + Math.sin(b) * 0.036 - dy * s * 0.022, pz + Math.sin(b * 1.7) * 0.03 - dz * s * 0.022, dx + Math.cos(b) * 0.4, dy + Math.sin(b) * 0.4, dz, 0.05, 0.023, s % 3 ? 0xf0b43a : 0xffd873]); } }); }
-  });
-  const many = (geo, L, rough) => { const m = new THREE.InstancedMesh(geo, std(0xffffff, { roughness: rough, metalness: 0 }), L.length); L.forEach(([x, y, z, dx, dy, dz, l, w, col], i) => { d.position.set(x, y, z); d.quaternion.setFromUnitVectors(up, v.set(dx, dy, dz).normalize()); d.scale.set(w, l, w); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.set(col)); }); g.add(m); };
-  many(new THREE.CylinderGeometry(0.75, 1, 2, 6), blades, 0.6); many(new THREE.SphereGeometry(1, 8, 6), grains, 0.45);
+function riceLand() {
+  // A tilted piece of rice terraces with RUA planted in dark rice, for the Kendujhar rice card.
+  const g = new THREE.Group(), d = new THREE.Object3D(), c = new THREE.Color(), tufts = [];
+  const W = 2.5, edge = (k, x) => [-0.98, -0.42, 0.44, 0.98][k] + (k % 3 ? 0.055 * Math.sin(x * 2.3 + k * 1.4) : 0), top = [0.2, 0.1, 0];
+  // each step: red earth below, a green field on it, the edge between two fields wavy
+  const step = (k, y0, y1, inset, mat) => {
+    const s = new THREE.Shape(), n = 24; for (let i = 0; i <= n; i++) { const x = (i / n - 0.5) * (W - inset * 2); s[i ? 'lineTo' : 'moveTo'](x, -(edge(k, x) + inset)); } for (let i = n; i >= 0; i--) { const x = (i / n - 0.5) * (W - inset * 2); s.lineTo(x, -(edge(k + 1, x) - inset)); }
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false }), mat); m.rotation.x = -Math.PI / 2; m.position.y = y0; g.add(m);
+  };
+  const earth = std(0xa8481f, { roughness: 0.95, metalness: 0 }), field = [0x4c8f2c, 0x86bb3c, 0x5a9c30].map((h) => std(h, { roughness: 0.95, metalness: 0 }));
+  for (let k = 0; k < 3; k++) { step(k, -0.24, top[k], 0, earth); step(k, top[k], top[k] + 0.02, 0.035, field[k]); }
+  // the letters as strokes; a tuft near a stroke is dark rice
+  const arc = (x, z, r, q, from, to) => Array.from({ length: 9 }, (_, i) => { const t = from + (to - from) * i / 8; return [x + Math.cos(t) * r, z + Math.sin(t) * q]; });
+  const lines = [[[-0.92, 0.27], [-0.92, -0.27], ...arc(-0.72, -0.13, 0.19, 0.14, -Math.PI / 2, Math.PI / 2), [-0.92, 0.01]], [[-0.74, 0.02], [-0.5, 0.27]], [[-0.24, -0.27], ...arc(0, 0.06, 0.24, 0.21, Math.PI, 0), [0.24, -0.27]], [[0.46, 0.27], [0.72, -0.27], [0.98, 0.27]], [[0.56, 0.1], [0.88, 0.1]]];
+  const near = (x, z) => { let m = 9; for (const l of lines) for (let i = 1; i < l.length; i++) { const [ax, az] = l[i - 1], ux = l[i][0] - ax, uz = l[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz || 1))); m = Math.min(m, Math.hypot(x - ax - ux * t, z - az - uz * t)); } return m; };
+  const rnd = (i) => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); }, gap = low ? 0.052 : 0.04; let n = 0;
+  for (let z = -0.93; z < 0.95; z += gap) for (let x = -1.2; x < 1.2; x += gap) {
+    n++; const px = x + (rnd(n) - 0.5) * gap * 0.7, pz = z + (rnd(n + 0.5) - 0.5) * gap * 0.7, k = pz < edge(1, px) ? 0 : pz < edge(2, px) ? 1 : 2;
+    if (pz < edge(k, px) + 0.05 || pz > edge(k + 1, px) - 0.05) continue;
+    const dark = k === 1 && near(px, pz) < 0.078, v = rnd(n + 0.25);
+    tufts.push([px, top[k] + 0.02, pz, dark ? 0.1 : 0.07, dark ? (v < 0.5 ? 0x43184f : 0x5a2468) : k === 1 ? (v < 0.5 ? 0x8fbb45 : 0x7ba638) : k ? (v < 0.5 ? 0x4f8f2e : 0x3f7a26) : (v < 0.5 ? 0xe0b23c : 0xc99a2e), v]);
+  }
+  const geo = new THREE.ConeGeometry(0.5, 1, 5); geo.translate(0, 0.5, 0);
+  const m = new THREE.InstancedMesh(geo, std(0xffffff, { roughness: 0.85, metalness: 0 }), tufts.length);
+  tufts.forEach(([x, y, z, h, col, v], i) => { d.position.set(x, y, z); d.rotation.set((v - 0.5) * 0.7, v * 6, (rnd(i) - 0.5) * 0.7); d.scale.set(gap * 1.15, h * (0.8 + v * 0.4), gap * 1.15); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.set(col)); }); g.add(m);
+  const leaf = std(0x2f7a34, { roughness: 0.9, metalness: 0 }), wood = std(0x7a4a26, { roughness: 0.9, metalness: 0 });
+  for (const [x, z, k, r] of [[1.08, -0.72, 0, 0.13], [-1.1, 0.72, 2, 0.12], [1.02, 0.76, 2, 0.09]]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.028, 0.16, 6), wood); t.position.set(x, top[k] + 0.08, z); const o = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), leaf); o.position.set(x, top[k] + 0.14 + r * 0.7, z); g.add(t, o); }
   const holder = new THREE.Group();
   holder.add(g);
-  holder.scale.setScalar(1.12);
+  holder.rotation.x = 0.88;
+  holder.scale.setScalar(0.98);
   return holder;
 }
 
@@ -1792,7 +1806,7 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: waterRice,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand,
   };
   const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3 };
   const slots = [];
