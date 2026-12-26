@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhurbhuri · Natural farming 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up natural farming producer company in Mandla: one block of earth stays on screen while you pick a crop, see its roots, let it rain and order grain. English and Hindi.">
+<link rel="canonical" href="https://websitopedia.in/bhurbhuri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/bhurbhuri/">
+<meta property="og:title" content="Bhurbhuri · Natural farming 3D website | Websitopedia sample">
+<meta property="og:description" content="Sample 3D website for a made-up natural farming producer company in Mandla. Pick a crop and watch its roots grow.">
+<meta property="og:image" content="https://websitopedia.in/bhurbhuri/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bhurbhuri: natural farming company, a 3D website by Websitopedia">
+<meta name="theme-color" content="#93b5f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&family=Eczar:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#crops">Skip to the crops</a>
+<div class="by"><span>A concept website by Websitopedia</span><a href="https://websitopedia.in/">&larr; websitopedia.in</a></div>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Bhurbhuri, home"><span lang="en">Bhurbhuri</span><span lang="hi">भुरभुरी</span></a>
+  <nav aria-label="Main">
+    <a class="w" href="#crops"><span lang="en">Crops and roots</span><span lang="hi">फसल और जड़</span></a>
+    <a class="w" href="#cover"><span lang="en">Soil care</span><span lang="hi">मिट्टी की देखभाल</span></a>
+    <a class="go" href="#order"><span lang="en">Order grain</span><span lang="hi">अनाज मँगाएँ</span></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिं</button></div>
+</header>
+
+<main class="land" id="top">
+  <!-- The picture. It is pinned, so it is on screen beside every control. -->
+  <div class="pin">
+    <div id="stage" role="img" aria-label="A block cut out of a Mandla field: crops on top, roots and earthworms in the soil, black rock at the bottom.">
+      <svg id="flat" viewBox="0 0 400 300" aria-hidden="true"></svg>
+      <canvas id="gl"></canvas>
+      <div class="marks" aria-hidden="true"></div>
+    </div>
+    <p id="say" role="status"></p>
+  </div>
+
+  <div class="panels">
+    <section data-view="hero" id="look">
+      <h1><span lang="en">Look under the wheat</span><span lang="hi">ज़रा गेहूँ के नीचे देखिए</span></h1>
+      <p class="big"><span lang="en">We are a natural farming producer company in Mandla. This is one block of our land, cut out so you can see where the grain comes from.</span><span lang="hi">हम मंडला की प्राकृतिक खेती करने वाली किसान कंपनी हैं। यह हमारी ज़मीन का एक टुकड़ा है, काटकर रखा है ताकि दिखे कि अनाज आता कहाँ से है।</span></p>
+      <p class="hint"><span lang="en">It stays in view all the way down. Drag it sideways to turn it.</span><span lang="hi">नीचे तक यह सामने ही रहेगा। घुमाने के लिए इसे दाएँ-बाएँ खींचिए।</span></p>
+    </section>
+
+    <section data-view="clod" id="name">
+      <h2><span lang="en">Bhurbhuri: soil that crumbles in your hand</span><span lang="hi">भुरभुरी: जो हाथ में आते ही बिखर जाए</span></h2>
+      <div class="row two">
+        <button type="button" class="btn" data-drop="tired"><span lang="en">Drop tired soil</span><span lang="hi">थकी मिट्टी गिराएँ</span></button>
+        <button type="button" class="btn" data-drop="living"><span lang="en">Drop living soil</span><span lang="hi">ज़िंदा मिट्टी गिराएँ</span></button>
+      </div>
+      <p><span lang="en">There is a simple field test: drop the soil from one metre. Tired soil lands in hard lumps. Soil with roots, worms and air in it falls into crumbs, and that is the soil we are named after.</span><span lang="hi">मिट्टी की एक आसान जाँच है: उसे एक मीटर ऊपर से गिराइए। थकी मिट्टी सख़्त ढेले बनकर गिरती है। जिस मिट्टी में जड़ें, केंचुए और हवा हो, वह चूरा हो जाती है। हमारा नाम उसी मिट्टी पर है।</span></p>
+    </section>
+
+    <section data-view="roots" id="crops">
+      <h2><span lang="en">Pick a crop, see its roots</span><span lang="hi">फसल चुनिए, जड़ देखिए</span></h2>
+      <div class="chips" id="c-crop" role="group" aria-label="Crop"></div>
+      <div class="seg" role="group" aria-label="Field" data-key="field">
+        <button type="button" data-v="deep"><span lang="en">Deep field</span><span lang="hi">गहरा खेत</span></button><button type="button" data-v="shallow"><span lang="en">Shallow field</span><span lang="hi">उथला खेत</span></button>
+      </div>
+      <dl class="facts" id="r-crop"></dl>
+      <p><span lang="en">More than half of Mandla's soil is shallow, with black basalt close below. So we choose the crop for each field by how deep a spade goes in.</span><span lang="hi">मंडला की आधी से ज़्यादा मिट्टी उथली है और थोड़ा नीचे ही काली चट्टान है। इसलिए किस खेत में क्या बोना है, यह हम फावड़े की गहराई देखकर तय करते हैं।</span></p>
+    </section>
+
+    <section data-view="pair" id="pair">
+      <h2><span lang="en">Sow a second crop between the wheat rows</span><span lang="hi">गेहूँ की कतारों के बीच दूसरी फसल</span></h2>
+      <div class="chips" id="c-pair" role="group" aria-label="Second crop"></div>
+      <p id="r-pair" class="lead"></p>
+    </section>
+
+    <section data-view="cover" id="cover">
+      <h2><span lang="en">Bare soil or straw: try the weather</span><span lang="hi">खुली मिट्टी या पुआल: मौसम आज़माइए</span></h2>
+      <div class="seg" role="group" aria-label="Ground" data-key="cover">
+        <button type="button" data-v="bare"><span lang="en">Bare soil</span><span lang="hi">खुली मिट्टी</span></button><button type="button" data-v="straw"><span lang="en">Straw on top</span><span lang="hi">ऊपर पुआल</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Weather" data-key="sky">
+        <button type="button" data-v="rain"><span lang="en">Heavy rain</span><span lang="hi">तेज़ बारिश</span></button><button type="button" data-v="noon"><span lang="en">Hot noon</span><span lang="hi">दोपहर की धूप</span></button>
+      </div>
+      <p id="r-cover" class="lead"></p>
+      <p class="fine"><span lang="en">Drawn to show the difference, not measured on a field.</span><span lang="hi">यह फ़र्क दिखाने के लिए बनाया चित्र है, खेत की नाप नहीं।</span></p>
+    </section>
+
+    <section data-view="drum" id="drum">
+      <h2><span lang="en">Mix a drum of jeevamrit for one acre</span><span lang="hi">एक एकड़ के लिए जीवामृत का ड्रम घोलिए</span></h2>
+      <div class="chips mix" id="c-mix" role="group" aria-label="What goes in the drum"></div>
+      <button type="button" class="btn wide" id="b-drum"></button>
+      <p><span lang="en">It sits in the shade for 48 hours, stirred by hand, then goes on the field twice a month. It feeds the small life in the soil, and the soil feeds the crop.</span><span lang="hi">इसे 48 घंटे छाँव में रखते हैं, हाथ से चलाते हैं, फिर महीने में दो बार खेत में डालते हैं। इससे मिट्टी के छोटे जीव पलते हैं, और मिट्टी फसल को पालती है।</span></p>
+    </section>
+
+    <section data-view="order" id="order">
+      <h2><span lang="en">See the land behind your order</span><span lang="hi">आपके ऑर्डर के पीछे कितनी ज़मीन</span></h2>
+      <div class="chips" id="c-order" role="group" aria-label="Grain"></div>
+      <div class="seg" role="group" aria-label="Quantity" data-key="tonnes">
+        <button type="button" data-v="1"><span lang="en">1 tonne</span><span lang="hi">1 टन</span></button><button type="button" data-v="2"><span lang="en">2 tonnes</span><span lang="hi">2 टन</span></button><button type="button" data-v="5"><span lang="en">5 tonnes</span><span lang="hi">5 टन</span></button>
+      </div>
+      <p id="r-order" class="lead"></p>
+      <div class="msg"><p id="msg"></p><button type="button" class="btn" id="copy"></button></div>
+      <p class="fine"><span lang="en">On the real website this message opens in WhatsApp, addressed to the company. Nothing is sent from this sample.</span><span lang="hi">असली वेबसाइट पर यह संदेश सीधे कंपनी के WhatsApp पर खुलेगा। इस नमूने से कुछ नहीं भेजा जाता।</span></p>
+    </section>
+  </div>
+</main>
+
+<section class="spade">
+  <div class="in">
+    <div>
+      <h2><span lang="en">Come with a spade</span><span lang="hi">फावड़ा लेकर आइए</span></h2>
+      <p class="big"><span lang="en">Choose any member's field. Dig one spade deep, drop the clod, count the worms. You can check our farming yourself before you buy.</span><span lang="hi">किसी भी सदस्य का खेत चुनिए। एक फावड़ा खोदिए, ढेला गिराइए, केंचुए गिनिए। ख़रीदने से पहले हमारी खेती आप ख़ुद परख सकते हैं।</span></p>
+    </div>
+    <dl class="co">
+      <div><dt><span lang="en">Farmer members</span><span lang="hi">किसान सदस्य</span></dt><dd><span lang="en">Your number here</span><span lang="hi">आपकी संख्या यहाँ</span></dd></div>
+      <div><dt><span lang="en">Directors</span><span lang="hi">निदेशक</span></dt><dd><span lang="en">Names and photos, with their consent</span><span lang="hi">नाम और फ़ोटो, उनकी सहमति से</span></dd></div>
+      <div><dt><span lang="en">Registration</span><span lang="hi">पंजीकरण</span></dt><dd><span lang="en">Company number and year</span><span lang="hi">कंपनी नंबर और साल</span></dd></div>
+      <div><dt><span lang="en">Visit and call</span><span lang="hi">मिलने और फ़ोन के लिए</span></dt><dd><span lang="en">Office, phone and hours</span><span lang="hi">दफ़्तर, फ़ोन और समय</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="in">
+    <details>
+      <summary><span lang="en">Where the farming facts come from</span><span lang="hi">खेती की जानकारी कहाँ से है</span></summary>
+      <ul>
+        <li><span lang="en">Soils, sowing weeks and yields: ICAR-CRIDA crop plan for Mandla district (yields are for 2008-09). Rock: Central Ground Water Board.</span><span lang="hi">मिट्टी, बुवाई के हफ़्ते और उपज: मंडला ज़िले के लिए ICAR-CRIDA की योजना (उपज 2008-09 की)। चट्टान: केंद्रीय भूजल बोर्ड।</span></li>
+        <li><span lang="en">Root depths: FAO Irrigation and Drainage Paper 56, table 22. Kodo: an Indian Farming (ICAR) article.</span><span lang="hi">जड़ों की गहराई: FAO पेपर 56, तालिका 22। कोदो: ICAR की पत्रिका Indian Farming।</span></li>
+        <li><span lang="en">Worms and soil moisture: a 2023 study of 28 farms in Andhra Pradesh, where natural farming plots had more earthworms and wetter soil.</span><span lang="hi">केंचुए और नमी: आंध्र प्रदेश के 28 खेतों का 2023 का अध्ययन, जिसमें प्राकृतिक खेती की मिट्टी में केंचुए और नमी ज़्यादा मिले।</span></li>
+        <li><span lang="en">Straw and heat: Punjab Agricultural University trial, Ludhiana. Jeevamrit: National Institute of Open Schooling lesson. Drop test: FAO.</span><span lang="hi">पुआल और गर्मी: पंजाब कृषि विश्वविद्यालय, लुधियाना। जीवामृत: राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान का पाठ। ढेला गिराने की जाँच: FAO।</span></li>
+      </ul>
+    </details>
+    <p><span lang="en">Bhurbhuri is a made-up company. Its land, members and orders are samples, and no certificate, grant or government link is claimed.</span><span lang="hi">भुरभुरी एक काल्पनिक कंपनी है। ज़मीन, सदस्य और ऑर्डर सब नमूने हैं। किसी प्रमाणपत्र, अनुदान या सरकारी संबंध का दावा नहीं है।</span></p>
+    <p><a href="https://websitopedia.in/"><span lang="en">Website and 3D by Websitopedia</span><span lang="hi">वेबसाइट और 3D: Websitopedia</span></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js?v=1"></script>
+<script type="module" src="assets/js/scene.min.js?v=1"></script>
+</body>
+</html>

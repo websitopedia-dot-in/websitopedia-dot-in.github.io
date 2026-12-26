@@ -1,0 +1,84 @@
+/* Bhurbhuri: linseed-flower blue, niger yellow, black soil. Eczar and Amiko carry both scripts. */
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #93b5f5; }
+:root { --sky: #93b5f5; --ink: #201917; --yel: #ffd21f; --white: #fdfdf8; --rock: #23262c; --nav: 54px; --pad: 18px; --head: "Eczar", "Noto Serif Devanagari", Georgia, serif; --body: "Amiko", "Noto Sans Devanagari", system-ui, sans-serif; transition: --sky .7s; }
+html[data-sky=rain] { --sky: #8fa0b8; }
+html[data-sky=noon] { --sky: #ffdc85; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky); }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 400 16.5px/1.5 var(--body); }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--head); font-weight: 800; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font-size: clamp(38px, 10.2vw, 50px); } h2 { font-size: clamp(28px, 7.4vw, 36px); }
+html[data-l=hi] :is(h1, h2) { line-height: 1.24; letter-spacing: 0; }
+html[data-l=en] [lang=hi]:not(button), html[data-l=hi] body [lang=en] { display: none; }
+p { max-width: 54ch; text-wrap: pretty; }
+a { color: inherit; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.big { font-size: 1.1em; } .fine { font-size: 14px; } .lead { font-weight: 600; min-height: 4.5em; }
+.hint { font-weight: 600; }
+.skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 60; } .skip:focus { top: 8px; }
+.by { display: flex; justify-content: space-between; gap: 12px; background: var(--rock); color: #fff; font-size: 13px; line-height: 1.3; padding: 7px var(--pad); } .by a { white-space: nowrap; }
+
+.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; height: var(--nav); padding-inline: var(--pad); background: var(--ink); color: #fff; }
+.nav :focus-visible { outline-color: var(--yel); }
+.logo { font: 800 25px/1.1 var(--head); text-decoration: none; margin-right: auto; color: var(--yel); }
+.nav nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; } .nav nav a { text-decoration: none; } .nav nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav .w { display: none; }
+.nav .go { border: 2px solid var(--yel); color: var(--yel); padding: 5px 11px; line-height: 1.3; white-space: nowrap; } .nav .go:hover { background: var(--yel); color: var(--ink); text-decoration: none; }
+.langs { display: flex; } .langs button { min-width: 40px; height: 40px; background: none; border: 0; color: #c5bfbc; font-weight: 700; font-size: 15px; cursor: pointer; } .langs button[aria-pressed=true] { color: #fff; background: linear-gradient(var(--yel), var(--yel)) bottom / 100% 3px no-repeat; }
+
+/* The picture stays put. svh, so it does not jump when the address bar hides. */
+.land { --shot: clamp(214px, 45svh, 430px); --say: 36px; }
+.pin { position: sticky; top: calc(var(--nav) + var(--by, 0px)); align-self: start; z-index: 10; background: var(--sky); }
+#stage { position: relative; height: var(--shot); overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; } #gl:active { cursor: grabbing; }
+.gl-on #gl { opacity: 1; } .gl-on #flat { display: none; }
+#flat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks { position: absolute; inset: 0; pointer-events: none; }
+.marks span { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font-size: 13px; line-height: 1; font-weight: 600; transition: opacity .2s; }
+.tick::after { content: ""; display: inline-block; width: 8px; height: 2px; background: var(--ink); margin-left: 4px; vertical-align: 4px; }
+.marks .flag { background: var(--yel); padding: 5px 7px 3px; font-weight: 700; } .marks .wet { background: var(--ink); color: #fff; }
+.gl-on .marks { visibility: visible; } .marks { visibility: hidden; }
+#say { max-width: none; min-height: var(--say); display: flex; align-items: center; background: var(--yel); padding: 6px var(--pad) 4px; font-weight: 700; font-size: 15px; line-height: 1.25; }
+
+.panels section { padding: 26px var(--pad) 44px; display: grid; gap: 16px; align-content: start; scroll-margin-top: calc(var(--nav) + var(--shot) + var(--say)); }
+.panels section + section { border-top: 2px solid var(--ink); }
+.panels section:not(:first-child) { position: relative; }
+.panels section:last-child { padding-bottom: 60px; }
+
+.btn { background: var(--ink); color: #fff; border: 2px solid var(--ink); min-height: 48px; padding: 9px 16px 7px; font-weight: 700; line-height: 1.2; cursor: pointer; } .btn:hover { background: #45352e; } .btn:active, .chips button:active, .seg button:active { transform: translateY(1px); }
+.row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .btn.wide { width: 100%; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.chips button { background: var(--white); border: 2px solid var(--white); min-height: 46px; padding: 6px 4px 4px; font-weight: 700; font-size: 14.5px; line-height: 1.15; cursor: pointer; overflow-wrap: anywhere; }
+.chips button:hover { border-color: var(--ink); }
+.chips button[aria-pressed=true] { background: var(--yel); border-color: var(--ink); }
+.chips.mix { grid-template-columns: repeat(3, 1fr); } .chips.mix button b { display: block; } .chips.mix button small { font-size: 13px; font-weight: 400; } .chips.mix button { min-height: 54px; }
+.seg { display: flex; background: var(--white); } .seg button { flex: 1; min-height: 46px; border: 2px solid transparent; background: none; font-weight: 700; font-size: 15px; padding: 6px 4px 4px; cursor: pointer; line-height: 1.2; } .seg button:hover { border-color: var(--ink); } .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.facts { display: grid; gap: 6px; min-height: 7.6em; align-content: start; } .facts div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; } .facts dt { font-weight: 400; } .facts dd { font-weight: 700; }
+.msg { background: var(--white); padding: 14px; display: grid; gap: 12px; } .msg p { min-height: 4.5em; }
+
+.spade { background: var(--rock); color: #fff; position: relative; z-index: 11; } .spade h2, .spade .big { color: #fff; } .spade h2 { color: var(--yel); font-size: clamp(38px, 10vw, 66px); margin-bottom: 14px; }
+.in { padding: 56px var(--pad); display: grid; gap: 36px; max-width: 1360px; margin-inline: auto; }
+.co { display: grid; gap: 0; } .co div { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid #565b66; } .co dt { font-size: 14px; color: #c9cdd6; } .co dd { font-weight: 700; }
+.foot { background: #15171b; color: #d9dce3; position: relative; z-index: 11; font-size: 15px; } .foot .in { padding-block: 32px 44px; gap: 18px; } .foot ul { padding-left: 1.1em; margin-top: 12px; display: grid; gap: 8px; } .foot li { max-width: 70ch; } .foot p { max-width: 70ch; } summary { cursor: pointer; font-weight: 700; padding: 8px 0; } .spade :focus-visible, .foot :focus-visible { outline-color: var(--yel); }
+
+/* Small phones: tighter picture and text */
+@media (max-width: 399px) { .chips button { font-size: 13px; padding-inline: 2px; } .logo { font-size: 21px; } .nav { gap: 10px; } .nav nav { font-size: 14px; } .nav .go { padding: 5px 8px; } .langs button { min-width: 34px; } }
+
+/* Side by side: tablets, laptops and phones held sideways */
+@media (min-width: 900px), (orientation: landscape) and (min-width: 560px) {
+  .land { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 44%); --shot: calc(100svh - var(--nav) - var(--by, 0px) - var(--say)); }
+  .panels section { min-height: calc(100svh - var(--nav) - var(--by, 0px)); align-content: center; scroll-margin-top: calc(var(--nav) + var(--by, 0px)); padding: 32px var(--pad) 32px 24px; }
+  .chips button { font-size: 13px; } .facts { min-height: 0; }
+}
+@media (min-width: 900px) {
+  :root { --nav: 64px; --pad: clamp(24px, 4vw, 64px); }
+  body { font-size: 18px; } h1 { font-size: clamp(56px, 6.2vw, 96px); } h2 { font-size: clamp(38px, 3.7vw, 58px); }
+  .land { --say: 48px; } .logo { font-size: 30px; } .nav { gap: 24px; } .nav .w { display: inline; } .nav nav, .langs button { font-size: 16px; }
+  #say { font-size: 18px; } .panels section { gap: 22px; padding: 48px var(--pad) 48px 40px; } .chips button, .seg button { font-size: 16px; min-height: 52px; } .marks span { font-size: 15px; }
+  .facts div { grid-template-columns: 96px 1fr; } .facts { min-height: 6.4em; } .btn.wide { width: auto; justify-self: start; min-width: 260px; }
+  .in { grid-template-columns: 1fr 1fr; gap: 80px; padding-block: 96px; } .foot .in { grid-template-columns: 1fr; }
+}
+@media (min-width: 900px) and (min-height: 560px) { :root { --by: 31px; } .by { position: sticky; top: 0; height: 31px; z-index: 21; } .nav { top: 31px; } }
+@media (min-width: 900px) and (max-height: 640px) { h1 { font-size: 52px; } h2 { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } * { transition: none !important; } }
