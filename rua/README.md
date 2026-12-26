@@ -1,32 +1,21 @@
 # Rua: 3D concept site for a rice farmers' company
 
-A static, one-page site for a made-up company in Kendujhar (Keonjhar), Odisha. "Rua" (ରୁଆ) is Odia for planting out young rice (Amarkosh Odia dictionary). English, Odia, or both together. Company, members, stock and contacts are placeholders. No licence, certificate, grant, scheme or government link is claimed. No tribal or local art is copied.
+A static, one-page site for a made-up company in Kendujhar (Keonjhar), Odisha. "Rua" is Odia for planting out young rice. English, Odia, or both together. Company, members, stock and contacts are placeholders. No licence, certificate or government link is claimed.
 
-## The idea: the water shows what the field will become
-One waterline crosses the screen and stays there. Above it stands the field now; in the water hangs its future, a different 3D scene, not a true reflection. Seedlings above, the ripe crop below.
-- Scrolling (or dragging sideways) slides everything along the line, words and field together. One swipe is one stop.
-- The round button on the line turns the world over, so the harvest stands on top. The inks swap with it.
-- In "both", English stands in the sky and Odia lies in the water.
-- Words stay above the picture and buttons below it (beside it on wide screens and phones held sideways), so every choice shows without scrolling. ui.js measures the free room (`up`, `down`), scene.js fits each picture into it.
-
-## Stops
-field · land (4 rices; the choice regrows the plant in the water) · days (23 to 120; at 120 field and water match and the line fades) · grain (arua, usuna, chuda, mudhi) · plate (4 pakhalas) · again (straw stack, next year's seedlings) · order (rice, 1 to 20 tonnes; every acre and every sack drawn; copies a message)
+## The idea: the land is the menu
+Rice terraces seen from above, with the name planted in dark rice. Drag the land, zoom, or tap a flag; the words come on one white sheet.
+Places: home, rices, season, heaps, kitchen, order, visit (each has its own link, such as `#order`).
 
 ## Files
-- `index.html` (written by `python3 src/words.py`, which holds every fixed line in both languages), `assets/css/site.css` (Alkatra for English headings only: it breaks Odia joined letters; Baloo Bhaina 2 for Odia and small words)
-- `assets/js/ui.js`: state, words, sums, movement; nothing is sent anywhere
-- `assets/js/scene.min.js`: the 3D bundle (Three.js r187 + `src/scene.js`)
-- `src/parts/`: a-head, b-water (sky, hills, water, rings, rain, all in one shader), c-rice (plants bent and ripened on the graphics card by one number, the age), d-stops, f-main (camera, light, loop)
+- `index.html`: every fixed line in both languages
+- `assets/css/site.css`: Familjen Grotesk and Noto Sans Oriya
+- `assets/js/land.js`: the shape of the land; `assets/js/ui.js`: state, words, sums (nothing is sent anywhere)
+- `assets/js/scene.min.js`: the 3D bundle (Three.js), minified; its readable source is not in this repository
 - `assets/img/og.jpg`: the picture shown when the link is shared
-- Testing: `?l=en|both|or`, `?lite`, `?flat` (no WebGL), `RUA.jump=1` (skip easing)
+- Testing: `?l=both|or`, `?flat` (no WebGL)
+- After changing a css or js file, raise its `?v=` number in `index.html`
 
-## Rebuild the 3D bundle
-    cat src/parts/*.js > src/scene.js
-    npm i three@0.187.0 esbuild
-    npx esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --outfile=assets/js/scene.min.js
-
-## Fallbacks
-Without WebGL a flat drawing follows every choice. Reduced motion jumps to the end of each change. Weak phones get fewer plants and ~30 fps; a device that can't keep up drops to a coarser picture by itself.
+The earlier design (still waterline) is in the git history, commit cbb8113.
 
 ## Where the facts come from (checked 26 December 2026)
 - Kendujhar paddy land, monsoon 2017-18: 55,000 ha high, 93,000 middle, 39,000 low (Odisha Agriculture Statistics 2017-18). That is why Naveen, a middle-land rice, carries the slider.
