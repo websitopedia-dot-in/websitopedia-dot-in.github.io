@@ -2,8 +2,26 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-25T03:16:59.592Z",
+ "fetchedAt": "2026-12-26T03:12:27.352Z",
  "items": [
+  {
+   "id": 342174,
+   "date": "2026-12-26",
+   "title": "Total pilgrims who had darshan on 25.12.2026: 83,002",
+   "summary": "Vaikunta Dwara Darshan on Day 6 · Tonsures: 36,479 · Hundi kanukalu: 4.53 CR · Laddu sale… 4.23 Lac · Annaprasadam…3.68 Lac · Ashwini hospital…6,279 · Present Situation on 26-12-2026: · Outside line adding at Gate No…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 6",
+    "Tonsures: 36,479",
+    "Hundi kanukalu: 4.53 CR",
+    "Laddu sale… 4.23 Lac",
+    "Annaprasadam…3.68 Lac",
+    "Ashwini hospital…6,279",
+    "Present Situation on 26-12-2026:",
+    "Outside line adding at Gate No. 67, Silathoranam.",
+    "Approx. Darsan Time for Sarvadarshanam…36 H"
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-25-12-2026-83002/"
+  },
   {
    "id": 342075,
    "date": "2026-12-25",
@@ -122,23 +140,6 @@
     "Approx. Darshan Time for Sarvadarshanam (with out SSD Tokens)…4 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-18-12-2026-73935/"
-  },
-  {
-   "id": 341672,
-   "date": "2026-12-18",
-   "title": "Total pilgrims who had darshan on 17.12.2026: 65,906",
-   "summary": "Tonsures: 27,464 · Hundi kanukalu : 4.99CR · Laddu sale..4.31Lac · Annaprasadam…2.67Lac · Ashwini hospital …3,249 · Present Situation on 18-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx. Darshan…",
-   "lines": [
-    "Tonsures: 27,464",
-    "Hundi kanukalu : 4.99CR",
-    "Laddu sale..4.31Lac",
-    "Annaprasadam…2.67Lac",
-    "Ashwini hospital …3,249",
-    "Present Situation on 18-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…12 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-17-12-2026-65906/"
   }
  ]
 }
