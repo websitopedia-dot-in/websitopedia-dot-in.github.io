@@ -1429,6 +1429,26 @@ function grainLion() {
   return holder;
 }
 
+function waterRice() {
+  // Young rice above a round of still water, and its ripe harvest hanging below, for the Kendujhar rice card.
+  const g = new THREE.Group(), up = new THREE.Vector3(0, 1, 0), d = new THREE.Object3D(), v = new THREE.Vector3(), c = new THREE.Color(), blades = [], grains = [];
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.035, 48), std(0xffe2a0, { roughness: 0.12, metalness: 0.2 })); g.add(water);
+  // a stem or leaf as short links along a bent line; f(point, direction) is called at each link
+  const bend = (x, z, a, lean, curl, len, w, sy, col, f) => { const n = 7; let r = 0, y = 0; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, q = lean + curl * t, l = len / n; const dr = Math.sin(q) * l, dy = Math.cos(q) * l; v.set(Math.cos(a) * dr, dy * sy, Math.sin(a) * dr).normalize(); blades.push([x + Math.cos(a) * (r + dr / 2), (y + dy / 2) * sy, z + Math.sin(a) * (r + dr / 2), v.x, v.y, v.z, l * 0.56, w * (1 - t * 0.65), col]); r += dr; y += dy; if (f) f(x + Math.cos(a) * r, y * sy, z + Math.sin(a) * r, v.x, v.y, v.z, t); } };
+  const spots = [[0, 0], [0.56, 0.12], [-0.54, 0.16], [0.24, -0.5], [-0.3, -0.46], [0.12, 0.56]];
+  spots.forEach(([x, z], k) => {
+    for (let i = 0; i < 6; i++) bend(x, z, i * 1.05 + k, 0.1 + (i % 3) * 0.12, 0.35 + (i % 2) * 0.35, 0.62 + (i % 3) * 0.12, 0.03, 1, i % 2 ? 0x4c9a34 : 0x7cc043);
+    for (let i = 0; i < 4; i++) { const a = i * 1.57 + k * 0.7; bend(x, z, a, 0.08 + (i % 2) * 0.1, 0.4, 0.62, 0.02, -1, 0xb98a2c); 
+      bend(x, z, a, 0.08 + (i % 2) * 0.1, 1.5, 1.05, 0.016, -1, 0xd9a83a, (px, py, pz, dx, dy, dz, t) => { if (t < 0.5) return; for (let s = 0; s < 6; s++) { const b = s * 1.05 + t * 9; grains.push([px + Math.cos(b) * 0.036 - dx * s * 0.022, py + Math.sin(b) * 0.036 - dy * s * 0.022, pz + Math.sin(b * 1.7) * 0.03 - dz * s * 0.022, dx + Math.cos(b) * 0.4, dy + Math.sin(b) * 0.4, dz, 0.05, 0.023, s % 3 ? 0xf0b43a : 0xffd873]); } }); }
+  });
+  const many = (geo, L, rough) => { const m = new THREE.InstancedMesh(geo, std(0xffffff, { roughness: rough, metalness: 0 }), L.length); L.forEach(([x, y, z, dx, dy, dz, l, w, col], i) => { d.position.set(x, y, z); d.quaternion.setFromUnitVectors(up, v.set(dx, dy, dz).normalize()); d.scale.set(w, l, w); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.set(col)); }); g.add(m); };
+  many(new THREE.CylinderGeometry(0.75, 1, 2, 6), blades, 0.6); many(new THREE.SphereGeometry(1, 8, 6), grains, 0.45);
+  const holder = new THREE.Group();
+  holder.add(g);
+  holder.scale.setScalar(1.12);
+  return holder;
+}
+
 function cottonBoll() {
   // An open cotton boll on its stem, five puffy locks in a brown bur, for the organic cotton card.
   const g = new THREE.Group(), white = std(0xfffaf0, { roughness: 1 }), bur = std(0x8a5530, { roughness: 0.9, side: THREE.DoubleSide }), green = std(0x4f9a3a, { roughness: 0.8, side: THREE.DoubleSide }), d = new THREE.Object3D();
@@ -1772,9 +1792,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: waterRice,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1789,7 +1809,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
