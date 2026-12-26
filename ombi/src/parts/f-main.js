@@ -1,0 +1,48 @@
+/* ---------- turning the stone, the light and the loop ---------- */
+const hex = (s, d, k, hemi, env, dir, night = 0) => ({ sky: null, s, sun: col(d), k, hemi, env, dir: V(...dir), night });
+const DAY = [ // sun colour, sun strength, sky light, reflections, where the light comes from, how much night
+  hex(0, '#fff0d2', 3.4, 1.05, 0.8, [-0.75, 1.0, 0.8]), hex(1, '#fff2da', 3.3, 1.05, 0.75, [-0.8, 0.95, 0.65]), hex(2, '#b9ceff', 2.1, 0.75, 0.5, [0.5, 1, 0.75], 1), hex(3, '#ffdcb0', 3.0, 0.8, 0.62, [-1.0, 0.75, 0.6], 0.25), hex(4, '#ffe9cc', 3.3, 1.0, 0.8, [-0.7, 1.05, 0.7]), hex(5, '#ffeacb', 3.4, 1.0, 0.85, [-0.8, 1.0, 0.6]), hex(6, '#fff3df', 3.5, 1.1, 0.8, [-0.7, 0.95, 0.8]),
+]; DAY.forEach((d, i) => { d.sky = col(O.sky[i]); });
+function hasGL() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
+function skyEnv(renderer) {
+  const s = new Scene(); s.add(new Mesh(new SphereGeometry(18, 32, 16), new MeshBasicMaterial({ color: 0x9fbdb8, side: BackSide }))); const panel = (w, h, p, c, k) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: col(c).multiplyScalar(k), side: DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m); };
+  panel(13, 7, [0, 9, 0], 0xffffff, 1.6); panel(4, 5, [-8, 5, 5], 0xffeccb, 6); panel(9, 2.5, [8, 2, 4], 0xffdca8, 1.8); const f = new Mesh(new PlaneGeometry(36, 36), new MeshBasicMaterial({ color: 0x2c3036 })); f.rotation.x = -PI / 2; f.position.y = -2; s.add(f); const p = new PMREMGenerator(renderer), e = p.fromScene(s, 0.03).texture; p.dispose(); return e;
+}
+if (canvas && stage && O && hasGL()) { try { start(); } catch (e) { html.classList.remove('gl-on'); console.warn('3D could not start', e); } }
+
+function start() {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = !low; renderer.shadowMap.type = PCFShadowMap;
+  const scene = new Scene(); scene.environment = skyEnv(renderer); scene.fog = new Fog(0xffffff, 26, 120); const camera = new PerspectiveCamera(26, 1, 0.3, 320);
+  const hemi = new HemisphereLight(0xe8f4f2, 0x4a4038, 1), sun = new DirectionalLight(0xffffff, 3); scene.add(hemi, sun, sun.target); if (!low) { sun.castShadow = true; sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.022; sun.shadow.radius = 3; const c = sun.shadow.camera; Object.assign(c, { left: -5.4, right: 5.4, top: 5.4, bottom: -5.4, near: 1, far: 40 }); c.updateProjectionMatrix(); }
+  const land = world(scene), make = [stopEar, stopNames, stopStar, stopMill, stopSieve, stopKitchen, stopSacks], stops = [], layer = document.querySelector('.marks');
+  const get = (i) => { if (!stops[i] && make[i]) { const g = new Group(), a = i * STEP; const s = (stops[i] = make[i](g, land)); s.g = g; if (s.hub) scene.add(g); else { g.position.set(Math.sin(a) * RS, 0, Math.cos(a) * RS); g.rotation.y = a; land.base.add(g); } s.apply?.(O.state); for (const m of s.marks || []) { m.e = document.createElement('span'); if (m.soft) m.e.className = 'soft'; layer.append(m.e); } } return stops[i]; };
+  let W = 0, H = 0, goal = [], refit = true, p = O.p, turn = 0, vel = 0, drag = null, raf = 0, last = 0, t = 0, dead = false, seen = true, shown = false, ratio = Q(1.25, 2, 1.75), slow = 0; const TAN = Math.tan(MathUtils.degToRad(13)), a = new Vector3(), b = new Vector3(), look = new Vector3();
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (w !== W || h !== H) { W = w; H = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, ratio)); renderer.setSize(w, h, false); refit = true; } }
+  // where the camera stands for each stop, so that its box fills the free part of the screen
+  function fit(i) { const s = get(i), o = s.box, [fx, fy, fw, fh] = O.free[i], pp = Math.min(fw * 0.97 / o.w, fh * 0.97 / o.h), d = H / (2 * pp * TAN) + (o.depth || 0.6); return { c: V(o.c[0], o.c[1], o.c[2] + (s.hub ? 0 : RS)), d, yaw: o.yaw, pitch: o.pitch, ox: W / 2 - (fx + fw / 2), oy: H / 2 - (fy + fh / 2) }; }
+  function frame(ms) {
+    raf = 0; if (dead || document.hidden || !seen) { last = 0; return; } if (low && !reduce && ms - last < 30) { request(); return; } const dt = Math.min(0.05, last ? (ms - last) / 1000 : 0.016);
+    // a device that can't keep up gets a coarser picture, then no shadows
+    if (last && shown && !low && ms - last < 400) { slow = slow * 0.97 + (ms - last) * 0.03; if (slow > 42 && !reduce) { slow = 16; if (ratio > 1.1) { ratio = ratio > 1.5 ? 1.35 : 1; W = 0; } else if (sun.castShadow) sun.castShadow = false; } }
+    last = ms; if (!reduce) t += dt; resize(); if (refit) { refit = false; goal = []; }
+    let busy = runEased(dt); p += (O.p - p) * (reduce ? 1 : 1 - Math.exp(-dt * 9)); if (Math.abs(O.p - p) < 0.0005) p = O.p; else busy = true; const i = Math.min(N - 1, Math.floor(p)), j = Math.min(N - 1, i + 1), f = smooth(0.1, 0.9, p - i); goal[i] ||= fit(i); goal[j] ||= fit(j); const A = goal[i], B = goal[j], q = (k) => lerp(A[k], B[k], f);
+    if (!drag && turn) { turn *= Math.exp(-dt * 7); if (Math.abs(turn) < 0.001) turn = 0; busy = true; }
+    const yaw = q('yaw') + (reduce ? 0 : Math.sin(t * 0.3) * 0.025), pitch = q('pitch'), d = q('d') * (1 + 0.12 * Math.sin(f * PI)); look.lerpVectors(A.c, B.c, f); camera.position.set(look.x + Math.sin(yaw) * Math.cos(pitch) * d, look.y + Math.sin(pitch) * d, look.z + Math.cos(yaw) * Math.cos(pitch) * d); camera.aspect = W / H; camera.far = d + 260; camera.setViewOffset(W, H, q('ox'), q('oy'), W, H); camera.lookAt(look); camera.updateMatrixWorld();
+    // the big stone turns to the next stop; the upper one is driven by it, and by the visitor at the mill
+    const pos = i + f; land.base.rotation.y = -pos * STEP + turn; land.upper.rotation.y = pos * STEP * 3.4 + (land.spin ? land.spin.v : 0); O.turned = turn;
+    const D = DAY[i], E = DAY[j], sky = D.sky.clone().lerp(E.sky, f); scene.background = sky; scene.fog.color.copy(sky); scene.fog.near = d + 4; scene.fog.far = d + 95; sun.color.copy(D.sun).lerp(E.sun, f); sun.intensity = lerp(D.k, E.k, f); hemi.intensity = lerp(D.hemi, E.hemi, f); scene.environmentIntensity = lerp(D.env, E.env, f); a.copy(D.dir).lerp(E.dir, f).normalize(); sun.target.position.set(0, 0.8, look.z - 0.4); sun.position.copy(sun.target.position).addScaledVector(a, 20); html.style.setProperty('--sky', `#${sky.getHexString()}`); land.tick(sky, lerp(D.night, E.night, f));
+    land.base.updateMatrixWorld();
+    for (let k = 0; k < N; k++) { const s = stops[k]; if (!s) continue; const near = 1 - Math.abs(pos - k), e = s.hub ? 1 : smooth(0.12, 0.62, near); s.g.visible = s.hub || e > 0.001; if (!s.hub) s.g.scale.setScalar(Math.max(0.001, e)); if (s.g.visible) s.tick?.(t, dt, near); for (const m of s.marks || []) { const on = Math.abs(p - k) < 0.12 && Math.abs(turn) < 0.1; m.e.style.opacity = on ? 1 : 0; if (on) { s.g.updateMatrixWorld(); b.copy(m.p).applyMatrix4(s.g.matrixWorld).project(camera); const w = m.t(); if (m.w !== w) m.e.textContent = m.w = w; m.e.style.transform = `translate(${((b.x + 1) / 2 * W).toFixed(1)}px,${((1 - b.y) / 2 * H).toFixed(1)}px) translate(${m.right ? '14px' : '-50%'},-50%)`; } } }
+    busy ||= eased.some((o) => o.v !== o.to); renderer.render(scene, camera); O.frames = (O.frames || 0) + 1; O.busy = busy; O.tris = renderer.info.render.triangles; if (!shown) { shown = true; html.classList.add('gl-on'); setTimeout(() => { for (let k = 0; k < N; k++) setTimeout(() => { if (!dead && !stops[k]) { get(k); request(); } }, 350 * k); }, 600); }
+    if (!reduce || busy || drag) request();
+  }
+  function request() { if (!raf && !dead) raf = requestAnimationFrame(frame); }
+  get(3); // the mill dresses the hub, which every stop shows
+  document.addEventListener('omb', (e) => { if (e.detail === 'free') refit = true; else if (e.detail !== 'p') for (const s of stops) s?.apply?.(O.state); request(); });
+  addEventListener('resize', request); document.addEventListener('visibilitychange', () => { last = 0; request(); }); new IntersectionObserver((e) => { seen = e[0].isIntersecting; last = 0; if (seen) request(); }).observe(stage); rmq.addEventListener?.('change', (e) => { reduce = e.matches; request(); });
+  // drag sideways: the big stone follows the hand, and goes on to the next stop if pulled far enough. At the mill the hand turns the upper stone.
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, x0: e.clientX, mill: Math.round(O.p) === 3 && Math.abs(O.p - 3) < 0.2, s: land.spin.v }; canvas.setPointerCapture?.(e.pointerId); request(); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.clientX - drag.x; drag.x = e.clientX; if (drag.mill) { O.grind = true; const v = d / W * TAU * 0.9; drag.sum = (drag.sum || 0) + Math.abs(v); land.spin.v += v; land.spin.to = land.spin.v; } else turn = clamp(turn + d / W * 1.15, -0.62, 0.62); });
+  const end = () => { if (!drag) return; const g = drag; drag = null; O.grind = false; if (g.mill) { if (g.sum > 0.35) O.ground(land.spin); } else if (Math.abs(turn) > 0.13) document.dispatchEvent(new CustomEvent('omb-go', { detail: turn < 0 ? 1 : -1 })); request(); }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; html.classList.remove('gl-on'); }); request();
+}
