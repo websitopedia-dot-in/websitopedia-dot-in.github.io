@@ -61,6 +61,13 @@
   $$('.langs button').forEach((b) => b.addEventListener('click', () => setL(b.dataset.l)));
   const mb = $('.menu-btn'), menu = $('#menu'); mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); }); menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
 
+  /* On phones the pictures stay pinned under the menu (.stage in site.css), so
+     a choice and what it changes are always on screen together. The member
+     buttons and the enquiry answer move next to the controls that change them. */
+  const small = matchMedia('(max-width:940px), (max-width:1000px) and (max-height:520px)');
+  const settle = () => { const w = $('#who'), v = $('#verdict'); if (small.matches) { $('.members .slide').before(w); $('#q-week').closest('label').after(v); } else { $('.mem-head').append(w); $('.reply').prepend(v); } };
+  settle(); small.addEventListener?.('change', settle);
+
   /* ---------- the year ---------- */
   const NAME = { paddy: ['Paddy', 'ধান'], jute: ['Jute', 'পাট'] };
   const nm = (c) => crops[c] ? [crops[c].en, crops[c].bn] : NAME[c];
@@ -121,6 +128,7 @@
   function paintS() {
     store.dataset.day = sday; store.dataset.sel = sel; $('#s-date').innerHTML = two(dEn(sday), dBn(sday)); sr.setAttribute('aria-valuetext', `${dEn(sday)}, ${dBn(sday)}`);
     $$('#lots button').forEach((b) => { const k = b.dataset.k, n = stock(k, sday), w = where(k, sday); b.setAttribute('aria-pressed', k === sel); b.classList.toggle('none', n < 0.05); $('.qt', b).innerHTML = n < 0.05 ? two('0 t', '০ টন') : two(`${ton(n)} t`, `${bn(ton(n))} টন`); $('.wh', b).innerHTML = two(w[0], w[1]); });
+    { const n = stock(sel, sday), w = where(sel, sday), t = ton(n < 0.05 ? 0 : n); $('#s-now').innerHTML = two(`<b>${crops[sel].en}, ${t} t</b> ${w[0]}`, `<b>${crops[sel].bn}, ${bn(t)} টন</b> ${w[1]}`); }
     const c = crops[sel], b = block(sel); $('#s-pick').innerHTML = two(`${c.en}: sown ${dEn(b.a)}, ${b.cutEn}. Up to ${c.dry}% moisture, 50 kg bags.`, `${c.bn}: বোনা ${dBn(b.a)}, ${b.cutBn}। আর্দ্রতা সর্বাধিক ${bn(c.dry)}%, ৫০ কেজির বস্তা।`); tell();
   }
   sr.addEventListener('input', () => { sday = today + +sr.value; sweep = false; paintS(); });

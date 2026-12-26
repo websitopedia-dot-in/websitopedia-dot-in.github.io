@@ -33,22 +33,24 @@ function storeView(M, el) {
     // grain falling in while the crop comes home
     const fall = inst(new SphereGeometry(0.026, 6, 4), std(GRAIN[k][1], 0.6), Array.from({ length: 60 }, () => ({ p: [0, 0, 0] })), false), fr = Array.from({ length: 60 }, () => [R(), (R() - 0.5) * 0.16, (R() - 0.5) * 0.16]); o.add(fall);
     const tag = clothBoard([[C.bn, 0.33, 0.42, 700], [C.en, 0.73, 0.3, 700]], 1.15 * Math.max(q, 0.72), 0.52 * Math.max(q, 0.72), '#fbf3d9', '#6b1022'); tag.position.set(0, 0.32 * Math.max(q, 0.8), r * 1.16 + 0.12); tag.rotation.x = -0.18; o.add(tag); const al = alpona(r * 1.75); g.add(al);
-    shade(o); tag.castShadow = false; bins[k] = { o, r, h, base, roof, pile, cap, fall, fr, gm, al, lv: -1, pick: 0, q };
+    // on phones a yellow ring marks the chosen gola, since an empty one looks the same as its neighbours
+    const ring = new Mesh(new CircleGeometry(r * 1.62, 56), new MeshBasicMaterial({ color: '#f2c11f', toneMapped: false })); ring.rotation.x = -Math.PI / 2; ring.visible = false; g.add(ring);
+    shade(o); tag.castShadow = false; bins[k] = { o, r, h, base, roof, pile, cap, fall, fr, gm, al, tag, ring, lv: -1, pick: 0, q };
   });
   const a = bake(folk(0, 'carry'), M.vc), b = bake(folk(2, 'stand'), M.vc), sk = bake(sacks(M, 6, R), M.vc); g.add(a, b, sk);
-  const PLACE = { wide: [[-6.5, -0.8], [-4.5, 0.7], [-2.25, -0.9], [0, 0.45], [2.35, -0.9], [4.5, 0.7], [6.45, -0.8]], tall: [[-2.55, -3.2], [0.1, -4.2], [2.65, -3.2], [-1.45, -0.55], [1.45, -0.55], [-2.35, 2.2], [2.3, 2.2]] };
-  const ORDER = { wide: ['til', 'wheat', 'gram', 'maize', 'moong', 'mustard', 'lentil'], tall: ['wheat', 'maize', 'mustard', 'lentil', 'til', 'gram', 'moong'] };
-  let tall = null, day = +el.dataset.day, last = null;
+  const PLACE = { wide: [[-6.5, -0.8], [-4.5, 0.7], [-2.25, -0.9], [0, 0.45], [2.35, -0.9], [4.5, 0.7], [6.45, -0.8]], phone: [[-2.5, -2.3], [0, -2.6], [2.5, -2.3], [-3.05, 2.0], [-1.02, 2.35], [1.02, 2.35], [3.05, 2.0]] };
+  const ORDER = { wide: ['til', 'wheat', 'gram', 'maize', 'moong', 'mustard', 'lentil'], phone: ['wheat', 'maize', 'mustard', 'gram', 'lentil', 'moong', 'til'] };
+  let phone = null, day = +el.dataset.day, last = null;
   const model = {
     group: g, raw: true, spin: 0, clamp: 0.4, still: true, fov: 30, far: 90, cast: 11, sun: [-5, 9, 7], envI: 0.8,
     fit(camera, aspect) {
-      const n = aspect < 1.25; if (n !== tall) { tall = n; const P = PLACE[n ? 'tall' : 'wide']; ORDER[n ? 'tall' : 'wide'].forEach((k, i) => { const v = bins[k]; v.x = P[i][0]; v.z = P[i][1]; v.al.position.x = v.x; v.al.position.z = v.z; }); yard.scale.set(n ? 5.6 : 8.6, n ? 6.4 : 3.9, 1); yard.position.z = n ? -0.8 : 0; a.position.set(n ? 0.05 : -2.6, 0, n ? 2.6 : 2.15); a.rotation.y = n ? 0 : 0.7; b.position.set(n ? 4 : 3.0, 0, n ? 0.6 : 2.0); b.rotation.y = -0.6; sk.position.set(n ? -4.2 : 1.35, 0, n ? 0.2 : 2.3); model.dirty = true; }
-      camera.aspect = aspect; const tan = Math.tan(MathUtils.degToRad(camera.fov / 2)), d = Math.max((n ? 5.0 : 8.2) / (tan * aspect), (n ? 4.7 : 2.75) / tan) + (n ? 2 : 1); camera.position.set(0, d * (n ? 0.52 : 0.33), d * (n ? 0.86 : 0.95)); camera.lookAt(0, n ? 0.7 : 1.3, n ? -0.9 : 0); camera.updateProjectionMatrix();
+      const n = el.clientWidth <= 640; if (n !== phone) { phone = n; const P = PLACE[n ? 'phone' : 'wide']; ORDER[n ? 'phone' : 'wide'].forEach((k, i) => { const v = bins[k]; v.x = P[i][0]; v.z = P[i][1]; v.al.position.x = v.x; v.al.position.z = v.z; v.tag.scale.setScalar(n ? 1.55 : 1); v.tag.position.z = v.r * 1.16 + (n ? 0.2 : 0.12); }); yard.scale.set(n ? 5.3 : 8.6, n ? 4.5 : 3.9, 1); a.visible = b.visible = sk.visible = !n; a.position.set(-2.6, 0, 2.15); a.rotation.y = 0.7; b.position.set(3.0, 0, 2.0); b.rotation.y = -0.6; sk.position.set(1.35, 0, 2.3); model.dirty = true; }
+      camera.aspect = aspect; const tan = Math.tan(MathUtils.degToRad(camera.fov / 2)), d = Math.max((n ? 4.45 : 8.2) / (tan * aspect), (n ? 3.55 : 2.75) / tan) + 1; camera.position.set(0, d * (n ? 0.68 : 0.33), d * (n ? 0.74 : 0.95)); camera.lookAt(0, n ? 0.75 : 1.3, n ? 0.1 : 0); camera.updateProjectionMatrix();
     },
     update(t, dt, v, still) {
       const want = +el.dataset.day, sel = el.dataset.sel; day = still ? want : ease(day, want, dt, 7); if (Math.abs(day - want) < 0.05) day = want; let busy = day !== want;
       for (const k of keys) {
-        const q = bins[k], lv = clamp(B.stock(k, day) / B.crops[k].t, 0, 1), p = still ? +(sel === k) : ease(q.pick, +(sel === k), dt, 6); if (Math.abs(p - (sel === k)) > 0.004) busy = true; q.pick = p; q.o.position.set(q.x, 0, q.z + p * 0.35); q.o.scale.setScalar(1 + p * 0.07); q.roof.position.y = q.base + q.h * 0.98 + p * 0.42; q.roof.rotation.z = p * 0.12;
+        const q = bins[k], lv = clamp(B.stock(k, day) / B.crops[k].t, 0, 1), p = still ? +(sel === k) : ease(q.pick, +(sel === k), dt, 6); if (Math.abs(p - (sel === k)) > 0.004) busy = true; q.pick = p; q.o.position.set(q.x, 0, q.z + p * 0.35); q.o.scale.setScalar(1 + p * (phone ? 0.16 : 0.07)); q.roof.position.y = q.base + q.h * 0.98 + p * 0.42; q.ring.visible = phone && p > 0.02; q.ring.position.set(q.x, 0.02, q.z + p * 0.35); q.ring.scale.setScalar(tiny(p)); q.roof.rotation.z = p * 0.12;
         if (lv !== q.lv || busy) { const H = Math.max(0.001, lv * q.h * 0.86); q.pile.visible = q.cap.visible = lv > 0.004; q.pile.scale.y = H; q.pile.position.y = q.base + H / 2 + 0.02; q.cap.position.y = q.base + H + 0.02; q.gm.map.repeat.y = 3 * H / 2; q.lv = lv; model.dirty = true; }
         const inn = B.filling(k, day) && !still; q.fall.visible = inn; if (inn) { const top = q.base + q.h * 1.02, bot = q.base + lv * q.h * 0.86 + 0.15; q.fr.forEach(([f, x, z], i) => { const s = (f + t * 1.4) % 1, y = lerp(top, bot, s * s); tmp.position.set(x * (1 + s), y, z * (1 + s)); tmp.updateMatrix(); q.fall.setMatrixAt(i, tmp.matrix); }); q.fall.instanceMatrix.needsUpdate = true; }
       }

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,17 +90,20 @@
 
 <section class="store" id="store">
   <div class="wrap"><h2><span lang="en">What is in the store, any week</span><span lang="bn">কোন সপ্তাহে গোলায় কী</span></h2></div>
+  <div class="stage">
   <div class="v store-art" data-view="store" data-day="283" data-sel="maize" role="img" aria-label="Seven bamboo granaries cut open. The grain inside rises after each harvest and falls as it is sold.">
     <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="450" cy="330" rx="430" ry="70" fill="#8f4a34"/><g fill="#dcb866"><path d="M90 210h110v120H90zM250 190h130v150H250zM430 180h150v170H430zM640 200h120v140H640z"/></g><g fill="#c98f3a"><path d="M72 212l73-70 73 70zM230 192l85-80 85 80zM405 182l100-92 100 92zM620 202l80-76 80 76z"/></g><g><path fill="#7a3216" d="M112 270h66v58h-66z"/><path fill="#d9a35a" d="M276 250h78v88h-78z"/><path fill="#f2a818" d="M460 230h90v118h-90z"/><path fill="#b3603a" d="M664 280h72v58h-72z"/></g></svg>
   </div>
   <div class="wrap slide wide"><output id="s-date" for="s-r"></output><div><label class="sr" for="s-r">Delivery week, from today to a year ahead</label><input type="range" id="s-r" min="0" max="364" step="1" value="0"><div class="ends" aria-hidden="true"><span><span lang="en">today</span><span lang="bn">আজ</span></span><span><span lang="en">a year from now</span><span lang="bn">এক বছর পরে</span></span></div></div></div>
+  </div>
   <div class="wrap store-in">
+    <ul id="lots"></ul>
     <div class="s-head">
-      <p><span lang="en">Slide to the week you need a delivery. A <i>gola</i> is Bengal's bamboo granary. These seven show how much we plan to hold.</span><span lang="bn">যে সপ্তাহে মাল দরকার, সেখানে টানুন। এই সাতটা গোলায় পরিকল্পনা মতো কত ফসল থাকবে, দেখানো আছে।</span></p>
+      <p class="s-how"><span lang="en">Slide to the week you need a delivery. A <i>gola</i> is Bengal's bamboo granary. These seven show how much we plan to hold.</span><span lang="bn">যে সপ্তাহে মাল দরকার, সেখানে টানুন। এই সাতটা গোলায় পরিকল্পনা মতো কত ফসল থাকবে, দেখানো আছে।</span></p>
+      <p id="s-now" aria-live="polite"></p>
       <p id="s-pick" aria-live="polite"></p>
       <button type="button" class="btn" id="s-ask"><span lang="en">Ask for this crop</span><span lang="bn">এই ফসল চাই</span></button>
     </div>
-    <ul id="lots"></ul>
   </div>
 </section>
 
@@ -135,10 +138,12 @@
       <p><span lang="en">Pick a member and pull the weeks along. The mat weaves itself, and their passbook fills in as they join, take seed, bring the crop and get paid.</span><span lang="bn">একজন সদস্য বেছে সপ্তাহ এগিয়ে নিন। পাটি নিজেই বোনা হবে, আর শেয়ার, বীজ, ফসল মাপা আর টাকার হিসেব পাসবইয়ে উঠবে।</span></p>
       <div id="who" role="group" aria-label="Made-up members"></div>
     </div>
+    <div class="stage">
     <div class="v mat-art" data-view="mat" data-week="30" data-m="0" role="img" aria-label="A cane mat that weaves itself week by week. The chosen member's strip lifts out, with a bead for each entry in the passbook.">
     <svg viewBox="0 0 800 320" aria-hidden="true"><path fill="#e9cd8b" d="M120 60h560l90 210H30z"/><g stroke="#74101f" stroke-width="10"><path d="M150 60L70 270M220 60l-60 210M290 60l-40 210M360 60l-16 210M430 60l10 210M500 60l36 210M570 60l60 210"/></g><path d="M60 200Q400 20 740 200" fill="none" stroke="#8fbf4a" stroke-width="14"/><g><circle cx="130" cy="164" r="13" fill="#1f5b3a"/><circle cx="260" cy="128" r="13" fill="#2f7ba0"/><circle cx="470" cy="114" r="13" fill="#6b1022"/><circle cx="520" cy="122" r="13" fill="#f2b80f"/></g></svg>
   </div>
     <div class="slide"><output id="m-date" for="m-r"></output><div><label class="sr" for="m-r">Week of the farm year, August to July</label><input type="range" id="m-r" min="0" max="52" step="0.1" value="30"><div class="ends" aria-hidden="true"><span><span lang="en">August</span><span lang="bn">আগস্ট</span></span><span><span lang="en">July</span><span lang="bn">জুলাই</span></span></div></div></div>
+    </div>
     <div class="pass">
       <h3 id="m-name"></h3>
       <ol id="book"></ol>
@@ -195,7 +200,7 @@
   </div>
 </footer>
 
-<script src="assets/js/ui.js?v=1"></script>
-<script type="module" src="assets/js/scene.min.js?v=1"></script>
+<script src="assets/js/ui.js?v=2"></script>
+<script type="module" src="assets/js/scene.min.js?v=2"></script>
 </body>
 </html>

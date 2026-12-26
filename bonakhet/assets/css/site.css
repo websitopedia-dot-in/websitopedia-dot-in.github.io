@@ -101,6 +101,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:32px;background:var(--mus)
 #lots b{font-size:19px;font-weight:700}#lots b [lang=bn]{font-size:16.5px;font-weight:600}
 #lots .qt{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}#lots .qt [lang=bn]{font-size:15px;font-weight:550}#lots .wh{font-size:15.5px}#lots .wh [lang=bn]{font-size:14.5px}
 #lots .none .qt{font-weight:500}
+#lots{grid-column:2;grid-row:1}.s-head{grid-column:1;grid-row:1}#s-now{display:none}
 #s-pick{font-size:19px;font-weight:600;min-height:6em}.s-head .btn{justify-self:start}
 .store .btn{background:#fff;color:var(--ink);border-color:#fff}.store .btn:hover{background:var(--cane)}
 
@@ -117,7 +118,7 @@ input[type=text],input[type=number],select{width:100%;height:50px;border:2px sol
 
 /* the members */
 .members{background:var(--leaf);color:#fff;padding:clamp(32px,5vh,64px) 0 clamp(48px,7vw,96px)}
-.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.4vh,26px) clamp(28px,5vw,80px);align-items:start}.mem>.mat-art,.mem>.slide{grid-column:1/-1}.mem>.pass{margin-top:10px}.mem>.phone{margin-top:14px}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.4vh,26px) clamp(28px,5vw,80px);align-items:start}.mem>.stage{display:contents}.mem .mat-art,.mem .slide{grid-column:1/-1}.mem>.pass{margin-top:10px}.mem>.phone{margin-top:14px}
 .mem-head{display:grid;gap:14px}.members h2{color:var(--mus)}
 #who{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #who button{background:none;border:2px solid #fff;border-radius:3px;padding:6px 16px;font-weight:650;line-height:1.16;cursor:pointer;min-height:44px}#who button [lang=bn]{font-weight:500;font-size:.92em}#who button[aria-pressed=true]{background:#fff;color:var(--leaf)}
@@ -157,6 +158,18 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,64px) 0}
   .store-in,.ask-in,.mem,.plate{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(3,minmax(0,1fr))}.foot{grid-template-columns:1fr 1fr}.foot>:last-child{grid-column:1/-1}
   #verdict,#s-pick{min-height:0}.mem>*{grid-column:1!important;grid-row:auto!important}.mat-art{height:min(60vw,52svh);min-height:260px;margin-inline:calc(-1*var(--pad))}
 }
+/* Phones and tablets: the picture and its slider stay pinned under the menu
+   while the choices scroll below, so every choice shows its change at once. */
+@media (max-width:940px){
+  .stage,.mem>.stage{display:block;position:sticky;top:62px;z-index:4;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.4)}
+  .store .stage{background:var(--dye)}.members .stage{background:var(--leaf);margin-inline:calc(-1*var(--pad))}.members .stage>*{margin-inline:var(--pad)}.members .stage>.mat-art{margin-inline:0}
+  .store-art{height:min(46vw,38svh)}.mat-art{height:min(46vw,34svh);min-height:0}
+  #lots button,#s-ask{scroll-margin-top:calc(38svh + 170px)}.wide{margin-bottom:0}.store-in{margin-top:14px;gap:16px}
+  #lots,.s-head{grid-column:1;grid-row:auto}.s-head{gap:14px}.s-how{order:4}
+  .mem{display:flex;flex-direction:column;align-items:stretch}
+  .members #who{margin-block:4px 8px}
+  form #verdict{background:#fff;border-radius:3px;padding:14px 16px;max-width:none}
+}
 @media (max-width:640px){
   body{font-size:17px}.logo{font-size:23px}.logo [lang=bn]{display:none}[data-l=bn] .logo b:first-child{display:none}[data-l=bn] .logo [lang=bn]{display:block}
   .nav{height:56px;gap:9px}.langs button{padding:4px 8px;font-size:14px}.menu-btn{padding:4px 9px;font-size:15px}.menu-btn [lang=bn]:not(:only-child){display:none}[data-l=bn] .menu-btn [lang=bn]{display:block}
@@ -171,13 +184,30 @@ footer{background:var(--ink);color:#fff;padding:clamp(36px,5vw,64px) 0}
   .acts .btn{min-width:0;padding:5px 6px;font-size:15px;line-height:1.1;align-items:center;min-height:42px}[data-l=both] .acts .btn [lang=bn]{display:none}
   .tags>span{font-size:13px;padding:2px 5px 1px}[data-l=both] .tags>span [lang=bn]{display:none}
   .word .wrap{grid-template-columns:minmax(0,1fr)}
-  .store-art{height:min(104vw,66svh)}
-  #lots button{grid-template-columns:14px minmax(0,1fr) auto;padding:8px 6px}#lots i{width:14px;height:24px}#lots .wh{grid-column:2/-1}#lots .qt{text-align:right}
-  .mat-art{height:62vw;min-height:200px}.slide{grid-template-columns:minmax(0,1fr)}.slide output{display:flex;gap:10px;align-items:baseline}.store-art{margin-top:0}
+  .stage,.mem>.stage{top:56px}.store-art{height:clamp(180px,37svh,340px)}.mat-art{height:clamp(150px,27svh,240px)}
+  /* the seven crops as small tiles, so all of them fit under the picture */
+  #lots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0}
+  #lots button{height:100%;grid-template-columns:minmax(0,1fr);gap:1px;align-content:start;padding:0 6px 5px;border:1.5px solid rgba(255,255,255,.55);border-radius:3px;line-height:1.1}
+  #lots i{width:auto;height:7px;border:0;margin:0 -6px 4px}#lots b{font-size:15.500px}#lots b [lang=bn]{font-size:14px}#lots .wh{display:none}#lots .qt{font-size:15.500px;order:3}#lots .qt [lang=bn]{font-size:13.500px}[data-l=both] #lots .qt [lang=bn]{display:none}
+  #lots button[aria-pressed=true]{border-color:var(--mus)}
+  #s-now{display:block;font-size:17.500px;line-height:1.25}#s-now b{font-size:21px;display:block;color:var(--mus)}#s-pick{font-size:16.500px;font-weight:500}
+  .slide{grid-template-columns:minmax(0,1fr);gap:0}.slide output{display:flex;gap:10px;align-items:baseline;font-size:27px}.slide input[type=range]{height:36px;margin-top:0}.ends{font-size:13.500px}[data-l=both] .ends [lang=bn]{display:none}.store-art{margin-top:0}
+  #who{flex-wrap:nowrap;gap:6px}#who button{flex:1;padding:4px 2px;font-size:15px;min-height:42px}
   #book li{grid-template-columns:minmax(0,1fr) auto}#book time{grid-column:1/-1;display:flex;gap:8px}#tot{grid-template-columns:1fr 1fr}
   .plate dl>div{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:1fr 1fr}.foot{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px) and (max-height:780px){[data-l=both] .hero-copy p [lang=bn],[data-l=both] .up-copy [lang=bn]{display:none}#plots li{min-height:2.5em}.hero-copy{padding-top:4px}.hero{min-height:500px}.railbox{gap:5px}.railbox button{height:32px}}
 @media (max-width:365px){.hero-copy p{display:none}.logo{font-size:19px}.nav{gap:6px}.langs button{padding:4px 5px;font-size:13px}.menu-btn{padding:4px 7px;font-size:14px}.by{font-size:11px}.by span{white-space:nowrap}}
 @media (max-height:700px) and (min-width:641px){.hero h1{font-size:clamp(34px,9vh,60px)}.hero-copy p{font-size:16px}.deck{padding-block:8px;min-height:100px}}
+/* a phone on its side: picture on the left, choices on the right */
+@media (max-width:1000px) and (max-height:520px) and (min-width:641px){
+  .store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.store>.wrap:first-child{grid-column:1/-1}
+  .mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.mem>h2,.mem>.mem-head{grid-column:1/-1!important}
+  .stage,.mem>.stage{display:block;position:sticky;top:62px;z-index:4;border:0;margin:0}.mem>.stage{grid-column:1!important;grid-row:3/5!important}.mem>.pass,.mem>.phone{grid-column:2!important}
+  .members .stage>*{margin-inline:0}
+  .store-art,.mat-art{height:calc(100svh - 190px);min-height:130px;margin:0}.mat-art{height:calc(100svh - 250px)}
+  .stage .slide{grid-template-columns:minmax(0,1fr);gap:0}.stage .slide output{display:flex;gap:10px;align-items:baseline;font-size:25px}.stage .ends [lang=bn]:not(:only-child){display:none}
+  .store-in{grid-template-columns:minmax(0,1fr);padding-left:0;margin-top:0}#lots button{grid-template-columns:18px 1fr auto}#lots .wh{grid-column:2/-1;grid-row:2}
+  .members #who{flex-wrap:nowrap;gap:6px}.members #who button{flex:1;padding:4px 2px;font-size:15px}#lots,.s-head{grid-column:1;grid-row:auto}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

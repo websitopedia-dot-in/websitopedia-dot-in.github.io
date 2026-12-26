@@ -48,3 +48,14 @@ plan and dates checked by its agronomist; the Bengali read by a Bengali speaker;
 real prices and moisture limits; files behind the papers list; a privacy rule for
 member data, which should sit behind a sign-in and never on a public page; and
 the enquiry button linked to its WhatsApp or email.
+
+## On a phone, a choice shows its change without scrolling
+
+The picture and its date slider sit in one `.stage` box. At 940px wide and below, `.stage` is `position:sticky` under the menu with a solid background, and the choices scroll beneath it. The 3D canvas reads each picture's place on screen every frame, so a sticky slot needs no extra code.
+
+- Store: the seven crops become small tiles that fit under the picture, and the chosen crop's stock (`#s-now`) comes right after them. At 640px and below the seven golas stand in two short rows, and a yellow circle marks the chosen one.
+- Members: the name buttons move into the pinned box (`settle()` in `ui.js`).
+- Enquiry: the answer moves directly under the delivery week.
+- A phone on its side: picture pinned on the left, choices on the right.
+- Give the pinned box about half the height below the menu at most (here the picture is 37svh in the store, 27svh for the mat), or the choices have no room.
+- Desktop is unchanged.
