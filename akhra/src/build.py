@@ -1,7 +1,7 @@
 # Writes the six pages. Every fixed line is here, English then Hindi. Run: python3 src/build.py
 import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-U='https://websitopedia.in/akhra/'; V='1'
+U='https://websitopedia.in/akhra/'; V='2'
 def t(e,h): return f'<span lang="en">{e}</span><span lang="hi">{h}</span>'
 P=[('index','Home','मुख्य','5:30','sun'),('women','Women','महिलाएँ','8:00','sun'),('crops','Crops','फ़सल','12:00','sun'),('year','Year','साल','4:00','sun'),('kitchen','Kitchen','रसोई','6:30','sun'),('order','Order','ऑर्डर','8:30','moon')]
 WHEN={'index':('Half past five, dawn','सुबह साढ़े पाँच'),'women':('Eight in the morning','सुबह आठ बजे'),'crops':('Noon','दोपहर बारह बजे'),'year':('Four in the afternoon','शाम चार बजे'),'kitchen':('Half past six, evening','शाम साढ़े छह'),'order':('Half past eight, night','रात साढ़े आठ')}
