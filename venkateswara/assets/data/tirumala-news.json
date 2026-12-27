@@ -2,8 +2,26 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-26T03:12:27.352Z",
+ "fetchedAt": "2026-12-27T03:15:56.969Z",
  "items": [
+  {
+   "id": 342215,
+   "date": "2026-12-27",
+   "title": "Total pilgrims who had darshan on 26.12.2026: 95,353",
+   "summary": "Vaikunta Dwara Darshan on Day 7 · Tonsures: 26,081 · Hundi kanukalu: 4.52 CR · Laddu sale… 4.93 Lac · Annaprasadam…3.82 Lac · Ashwini hospital…5,513 · Present Situation on 27-12-2026: · Outside line Adding at Krishna…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 7",
+    "Tonsures: 26,081",
+    "Hundi kanukalu: 4.52 CR",
+    "Laddu sale… 4.93 Lac",
+    "Annaprasadam…3.82 Lac",
+    "Ashwini hospital…5,513",
+    "Present Situation on 27-12-2026:",
+    "Outside line Adding at Krishna Teja guest house.",
+    "Approx. Darsan Time for Sarvadarshanam…15 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-26-12-2026-95353/"
+  },
   {
    "id": 342174,
    "date": "2026-12-26",
@@ -123,23 +141,6 @@
     "Approx. Darsan Time…8 -10 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-19-12-2026-72652/"
-  },
-  {
-   "id": 341731,
-   "date": "2026-12-19",
-   "title": "Total pilgrims who had darshan on 18.12.2026: 73,935",
-   "summary": "Tonsures: 22,220 · Hundi kanukalu : 4.79CR · Laddu sale..4.65Lac · Annaprasadam…2.37Lac · Ashwini hospital …3,142 · Present Situation on 19-12-2026: · Waiting Compartments..13 · Approx. Darshan Time for Sarvadarshanam…",
-   "lines": [
-    "Tonsures: 22,220",
-    "Hundi kanukalu : 4.79CR",
-    "Laddu sale..4.65Lac",
-    "Annaprasadam…2.37Lac",
-    "Ashwini hospital …3,142",
-    "Present Situation on 19-12-2026:",
-    "Waiting Compartments..13",
-    "Approx. Darshan Time for Sarvadarshanam (with out SSD Tokens)…4 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-18-12-2026-73935/"
   }
  ]
 }
