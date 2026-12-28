@@ -136,7 +136,11 @@ section { padding: 5rem 0; }
 .work-thumb.t40 { background: linear-gradient(180deg, #d8361c 0 66%, #14143a 66%); }
 .work-thumb.t41 { background: linear-gradient(180deg, #f6e3b4, #e9b872); }
 .work-thumb.t42 { background: linear-gradient(180deg, #f3b3a6, #fbd9c3); }
-.work-thumb.t43 { background: #f7b917; overflow: hidden; } .work-thumb.t44 { background: #9e1f22; overflow: hidden; } .work-thumb.t45 { background: #ffcfa6; overflow: hidden; } .work-thumb.t46 { background: #f7a9bd; overflow: hidden; } .work-thumb.t47 { background: #c6de3f; overflow: hidden; } .work-thumb.t47 img { width: 100%; height: 190px; object-fit: cover; object-position: 50% 0; } .work-thumb:is(.t43, .t44, .t45, .t46) img { width: 100%; height: 190px; object-fit: cover; object-position: 50% 100%; }
+.work-thumb.t43 { background: linear-gradient(180deg, #f7b917 0 66%, #dc8f0c 66%); }
+.work-thumb.t44 { background: radial-gradient(circle at 50% 115%, #c63a35, #9e1f22 60%, #7d1519 100%); }
+.work-thumb.t45 { background: linear-gradient(180deg, #ffcfa6 0 44%, #f6a67c 44% 70%, #db6e5b 70%); color: #521b3f; }
+.work-thumb.t46 { background: #fff7ea; color: #1c1233; }
+.work-thumb.t47 { background: #c6de3f; color: #12271b; }
 .work-thumb.t34 { background: linear-gradient(180deg, #b9d8c1 0 40%, #c93620 40% 42%, #1f5a4e 42% 68%, #e3efe4 68%); }
 .work-thumb.t7 { background: radial-gradient(circle at 50% 115%, #ffd27a, #7a1c2c 55%, #2a0710 95%); }
 

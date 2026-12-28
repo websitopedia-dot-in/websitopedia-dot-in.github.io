@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const root = document.documentElement;
 const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1499,6 +1500,203 @@ function cottonBoll() {
   return holder;
 }
 
+/* ---------- card objects with their own small movement ----------
+ * A builder may set userData.move = (t) => {...} on the group it returns; the
+ * loop calls it while the card is on screen. t stays at 0 under reduced motion.
+ * userData.tilt leans the object toward the viewer whichever way it is turned.
+ * weld() joins the still parts of each group that share a colour, so a card made
+ * of many small shapes costs the graphics chip only a few draws. Mark a mesh that
+ * moves on its own with userData.free = true, or put it in its own group. */
+const matte = (h, r = 0.8, o = {}) => std(h, { roughness: r, metalness: 0, ...o });
+const BALL = new THREE.SphereGeometry(1, 20, 14), UP = new THREE.Vector3(0, 1, 0);
+const V3 = (p) => new THREE.Vector3(...p);
+function ball(g, mat, [x, y, z], [sx, sy, sz], rz = 0, ry = 0, rx = 0) {
+  const e = new THREE.Mesh(BALL, mat); e.position.set(x, y, z); e.scale.set(sx, sy, sz); e.rotation.set(rx, ry, rz); g.add(e); return e;
+}
+function rod(g, mat, a, b, r, r2 = r, seg = 10) {
+  const p = V3(a), q = V3(b), e = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, p.distanceTo(q), seg), mat);
+  e.position.copy(p).lerp(q, 0.5); e.quaternion.setFromUnitVectors(UP, q.sub(p).normalize()); g.add(e); return e;
+}
+function tube(g, mat, pts, r, n = 20) {
+  const e = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V3)), n, r, 8), mat); g.add(e); return e;
+}
+function turned(g, mat, pts, y = 0, seg = 36) {
+  const e = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), seg), mat); e.position.y = y; g.add(e); return e;
+}
+/* a long leaf that leaves the stem, rises and falls over; turned by a about the stem */
+function longLeaf(g, mat, y, a, len, wide, rise = 0.3, drop = 0.55) {
+  const p = [], ix = [], S = 12;
+  for (let s = 0; s <= S; s++) for (let u = 0; u < 3; u++) {
+    const t = s / S, w = wide * Math.sin(Math.PI * Math.pow(0.12 + 0.88 * t, 0.8)), q = u - 1;
+    p.push(t * len, rise * Math.sin(t * 2) - drop * t * t * t + Math.abs(q) * w * 0.45, q * w);
+    if (s < S && u < 2) { const i = s * 3 + u; ix.push(i, i + 1, i + 3, i + 1, i + 4, i + 3); }
+  }
+  const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); o.setIndex(ix); o.computeVertexNormals();
+  const e = new THREE.Mesh(o, mat); e.position.y = y; e.rotation.y = a; g.add(e); return e;
+}
+function weld(root) {
+  const groups = []; root.traverse((o) => { if (!o.isMesh) groups.push(o); });
+  for (const o of groups) {
+    const sets = new Map();
+    for (const e of o.children) {
+      if (!e.isMesh || e.isInstancedMesh || e.userData.free || e.children.length) continue;
+      const m = e.material, k = [m.type, m.color.getHex(), m.roughness, m.metalness, m.side, m.map ? m.map.uuid : '', !!e.geometry.index, Object.keys(e.geometry.attributes).sort()].join();
+      if (!sets.has(k)) sets.set(k, []); sets.get(k).push(e);
+    }
+    for (const list of sets.values()) {
+      if (list.length < 2) continue;
+      const geo = mergeGeometries(list.map((e) => { e.updateMatrix(); return e.geometry.clone().applyMatrix4(e.matrix); }));
+      if (!geo) continue;
+      o.remove(...list); o.add(new THREE.Mesh(geo, list[0].material));
+    }
+  }
+  return root;
+}
+function maizePlant(h, k = 1) {
+  const g = new THREE.Group(), stem = matte(0x3c9440), dark = matte(0x1f6a35, 0.75, { side: THREE.DoubleSide }), light = matte(0x3c9440, 0.75, { side: THREE.DoubleSide }), silk = matte(0xe8c15a);
+  rod(g, stem, [0, 0, 0], [0, h, 0], 0.036 * k, 0.022 * k);
+  for (let i = 0; i < 6; i++) longLeaf(g, i % 2 ? dark : light, h * (0.14 + i * 0.13), i * 2.6 + 0.3, 0.56 * k * (1 - i * 0.05), 0.055 * k, 0.26 * k, 0.4 * k);
+  ball(g, matte(0xffc83a, 0.5), [0.075 * k, h * 0.56, 0.05 * k], [0.055 * k, 0.15 * k, 0.055 * k], -0.25);
+  ball(g, matte(0x7ab83f), [0.07 * k, h * 0.5, 0.045 * k], [0.066 * k, 0.12 * k, 0.066 * k], -0.25);
+  for (let i = 0; i < 7; i++) { const a = i * 0.9; rod(g, silk, [0, h - 0.01, 0], [Math.cos(a) * 0.1 * k, h + (i ? 0.17 : 0.22) * k, Math.sin(a) * 0.1 * k], 0.012 * k, 0.007 * k, 6); }
+  return g;
+}
+
+function fodderCow() {
+  // A white and beet-red cow on a cut of black soil, a beetroot in the ground and maize to eat, for the Jalna fodder card.
+  const g = new THREE.Group(), white = matte(0xffffff, 0.75), beet = matte(0x99154b, 0.6), pink = matte(0xf2a6b4), black = matte(0x1c1613), horn = matte(0xcdb98f, 0.5), shade = matte(0xe2dcd6);
+  const soil = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.36, 1.02, 3, 0.05), matte(0x2a201b, 0.95)); soil.position.y = -0.95; g.add(soil);
+  const G0 = -0.77;
+  // the body, a soft box with beet patches
+  const bg = new THREE.SphereGeometry(1, 48, 32), p = bg.attributes.position, sq = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, sq(p.getX(i), 0.72) * 0.56, sq(p.getY(i), 0.8) * 0.27, sq(p.getZ(i), 0.8) * 0.235);
+  bg.computeVertexNormals();
+  const hide = canvasTex(1024, 512, (c) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 1024, 512); c.fillStyle = '#99154b'; for (const [x, y, rx, ry, a] of [[330, 185, 62, 58, 0.2], [165, 285, 52, 52, 0], [690, 200, 70, 62, 0.3], [850, 300, 50, 48, 0]]) { c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); c.fill(); } });
+  const body = new THREE.Mesh(bg, matte(0xffffff, 0.75, { map: hide })); body.position.set(-0.2, G0 + 0.72, 0); g.add(body);
+  for (const [x, s] of [[-0.58, 1], [-0.6, -1], [0.16, 1], [0.14, -1]]) { rod(g, s > 0 ? white : shade, [x, G0 + 0.03, s * 0.125], [x, G0 + 0.58, s * 0.105], 0.052, 0.09, 16); rod(g, black, [x, G0, s * 0.125], [x, G0 + 0.07, s * 0.125], 0.061, 0.057, 16); }
+  ball(g, pink, [-0.38, G0 + 0.44, 0], [0.13, 0.08, 0.1]);
+  const tail = new THREE.Group(); tail.position.set(-0.75, G0 + 0.86, 0); tube(tail, white, [[0, 0, 0], [-0.13, -0.02, 0], [-0.17, -0.2, 0], [-0.15, -0.42, 0]], 0.022); ball(tail, beet, [-0.15, -0.49, 0], [0.045, 0.1, 0.045]); g.add(tail);
+  const head = new THREE.Group(); head.position.set(0.22, G0 + 0.82, 0);
+  rod(head, white, [-0.02, -0.03, 0], [0.3, 0.24, 0], 0.18, 0.12, 20);
+  ball(head, white, [0.36, 0.3, 0], [0.15, 0.125, 0.115], -0.35); rod(head, white, [0.38, 0.28, 0], [0.55, 0.14, 0], 0.1, 0.078, 18); ball(head, pink, [0.565, 0.125, 0], [0.075, 0.08, 0.087], -0.6);
+  ball(head, beet, [0.31, 0.35, 0], [0.1, 0.09, 0.105], -0.35);
+  for (const s of [1, -1]) {
+    ball(head, beet, [0.24, 0.35, s * 0.19], [0.045, 0.055, 0.11], 0, 0, s * 0.35); ball(head, black, [0.45, 0.315, s * 0.095], [0.023, 0.026, 0.018]); ball(head, black, [0.62, 0.14, s * 0.035], [0.012, 0.014, 0.012]);
+    tube(head, horn, [[0.29, 0.4, s * 0.06], [0.27, 0.5, s * 0.15], [0.3, 0.6, s * 0.16], [0.35, 0.65, s * 0.12]], 0.022);
+  }
+  g.add(head);
+  const plants = [[1.1, 0.02, 1.42, 1], [-1.14, -0.24, 1.2, 0.85]].map(([x, z, h, k]) => { const m = maizePlant(h, k); m.position.set(x, G0, z); g.add(m); return m; });
+  // the beetroot, half in the soil at the front edge
+  const root = new THREE.Group(); root.position.set(-0.86, G0 - 0.03, 0.47); turned(root, beet, [[0.001, -0.3], [0.014, -0.25], [0.05, -0.19], [0.14, -0.1], [0.17, 0.0], [0.13, 0.1], [0.04, 0.14], [0.001, 0.14]], 0, 28);
+  for (let i = 0; i < 6; i++) { const a = i * 1.05, l = ball(root, matte(i % 2 ? 0x1f6a35 : 0x3c9440), [Math.cos(a) * 0.09, 0.32, Math.sin(a) * 0.09], [0.075, 0.2, 0.02], 0, 0); l.rotation.set(Math.sin(a) * 0.35, -a + Math.PI / 2, -Math.cos(a) * 0.35, 'XZY'); }
+  g.add(root);
+  const fine = matte(0xe0b982); for (const [x0, z] of [[0.98, 0.514], [0.28, 0.514]]) for (let i = 0; i < 5; i++) { const q = i - 2; tube(g, fine, [[x0 + q * 0.01, G0 - 0.045, z], [x0 + q * 0.05, G0 - 0.14, z + 0.004], [x0 + q * 0.085, G0 - 0.29 + Math.abs(q) * 0.03, z]], 0.009, 8); }
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = 0.16; holder.scale.setScalar(0.86);
+  holder.userData.move = (t) => { head.rotation.z = -0.1 + Math.sin(t * 1.1) * 0.1; tail.rotation.x = Math.sin(t * 2.1) * 0.4; plants.forEach((m, i) => { m.rotation.z = Math.sin(t * 1.3 + i * 2) * 0.04; }); };
+  return holder;
+}
+
+function cashewBranch() {
+  // Cashew apples with the nut hanging outside, a flower and a parrot, cream-lined like painted Machilipatnam cloth, for the Krishna cashew card.
+  const g = new THREE.Group(), cream = new THREE.MeshBasicMaterial({ color: 0xf3e3bd, side: THREE.BackSide }), line = matte(0xf3e3bd), red = matte(0xc0382c, 0.5), gold = matte(0xd9951c, 0.5), olive = matte(0x72802a, 0.65), navy = matte(0x1d2c66, 0.6), white = matte(0xfffaf0), brown = matte(0x7a3d1f);
+  // the same shape again, a little larger and seen from inside, makes the cream line round it
+  const lined = (to, geo, mat, w = 0.018) => { const h = new THREE.Group(), s = geo.clone(), p = s.attributes.position, n = s.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * w, p.getY(i) + n.getY(i) * w, p.getZ(i) + n.getZ(i) * w); h.add(new THREE.Mesh(geo, mat), new THREE.Mesh(s, cream)); to.add(h); return h; };
+  const oval = (sx, sy, sz) => { const o = new THREE.SphereGeometry(1, 20, 14); o.scale(sx, sy, sz); return o; };
+  const path = new THREE.CatmullRomCurve3([[-1.35, 0.42, 0], [-0.7, 0.74, 0.03], [0, 0.82, -0.02], [0.7, 0.7, 0.02], [1.35, 0.92, 0]].map(V3)); lined(g, new THREE.TubeGeometry(path, 40, 0.05, 10), brown, 0.016);
+  const fruitG = new THREE.LatheGeometry(new THREE.SplineCurve([[0.001, -0.42], [0.12, -0.405], [0.215, -0.335], [0.245, -0.21], [0.215, -0.05], [0.155, 0.1], [0.12, 0.2], [0.07, 0.265], [0.001, 0.28]].map(([a, b]) => new THREE.Vector2(a, b))).getPoints(36), 36);
+  // the nut: a bent, tapering bean
+  const nutG = (() => { const cv = new THREE.CatmullRomCurve3([[-0.165, 0.1, 0], [-0.15, -0.03, 0], [0, -0.115, 0], [0.15, -0.03, 0], [0.165, 0.1, 0]].map(V3)), o = new THREE.TubeGeometry(cv, 30, 1, 14), p = o.attributes.position, n = o.attributes.normal; for (let i = 0; i < p.count; i++) { const k = Math.floor(i / 15) / 30, r = 0.084 * Math.pow(Math.sin(Math.PI * (0.02 + 0.96 * k)), 0.42); p.setXYZ(i, p.getX(i) + n.getX(i) * (r - 1), p.getY(i) + n.getY(i) * (r - 1), p.getZ(i) + n.getZ(i) * (r - 1)); } return o; })();
+  const hang = [[-0.72, 0.68, 0.04, red, 0.88], [0.04, 0.77, 0.06, gold, 1.12], [0.78, 0.66, 0.04, red, 0.94]].map(([x, y, z, mat, k]) => { const f = new THREE.Group(); f.position.set(x, y, z); f.scale.setScalar(k); rod(f, line, [0, 0, 0], [0, -0.24, 0], 0.018); const b = lined(f, fruitG, mat); b.position.y = -0.48; const n = lined(f, nutG, olive); n.position.y = -0.985; for (const s of [1, -1]) tube(f, line, [[-0.07, -0.36, s * 0.125], [-0.115, -0.52, s * 0.182], [-0.13, -0.68, s * 0.203]], 0.009, 10); g.add(f); return f; });
+  const leaf = (x, y, z, rz, ry, k, mat) => { const h = lined(g, oval(0.09 * k, 0.24 * k, 0.018), mat, 0.014); h.position.set(x, y, z); h.rotation.set(0, ry, rz); for (const s of [1, -1]) rod(h, line, [0, -0.2 * k, s * 0.022], [0, 0.17 * k, s * 0.022], 0.007); };
+  [[-1.18, 0.75, 0.05, 0.5, 0.3, 1, olive], [-1.12, 0.26, 0, 2.3, -0.3, 0.95, gold], [-0.36, 0.45, 0.1, 2.75, 0.4, 0.95, olive], [0.4, 0.46, -0.05, -2.7, -0.4, 0.95, navy], [0.42, 1.02, 0, -0.35, 0.2, 0.95, olive], [1.22, 0.62, 0.05, -2.3, 0.3, 1, olive], [1.4, 1.14, 0, -0.45, -0.3, 0.8, navy]].forEach((a) => leaf(...a));
+  const flower = (x, y, z, k) => { const f = new THREE.Group(); f.position.set(x, y, z); f.scale.setScalar(k); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, o = lined(f, oval(0.075, 0.125, 0.03), i % 2 ? red : white, 0.013); o.position.set(Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0); o.rotation.z = a - Math.PI / 2; } lined(f, oval(0.105, 0.105, 0.05), gold, 0.013); for (const s of [1, -1]) ball(f, navy, [0, 0, s * 0.045], [0.05, 0.05, 0.025]); g.add(f); return f; };
+  const flowers = [flower(0.98, 1.02, 0.08, 1), flower(-1.36, 0.42, 0.06, 0.8)];
+  // the parrot on the branch
+  const bird = new THREE.Group(); bird.position.set(-0.32, 0.86, 0.02); const bd = lined(bird, oval(0.125, 0.23, 0.115), olive); bd.position.set(0, 0.16, 0); bd.rotation.z = 0.35; const tl = lined(bird, oval(0.05, 0.24, 0.035), olive); tl.position.set(0.17, -0.12, 0); tl.rotation.z = 0.35;
+  for (const s of [1, -1]) { const w = lined(bird, oval(0.075, 0.17, 0.03), navy, 0.013); w.position.set(0.035, 0.12, s * 0.105); w.rotation.z = 0.45; }
+  const hd = new THREE.Group(); hd.position.set(-0.085, 0.37, 0); lined(hd, oval(0.105, 0.1, 0.095), olive); ball(hd, red, [-0.11, -0.015, 0], [0.05, 0.055, 0.035], 0.5); for (const s of [1, -1]) { ball(hd, white, [-0.035, 0.03, s * 0.085], [0.028, 0.028, 0.016]); ball(hd, matte(0x1b1210), [-0.038, 0.03, s * 0.098], [0.014, 0.014, 0.01]); } bird.add(hd); g.add(bird);
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = -0.36; holder.scale.setScalar(0.97);
+  holder.userData.move = (t) => { hang.forEach((f, i) => { f.rotation.z = Math.sin(t * 1.5 + i * 1.3) * 0.11; f.rotation.x = Math.sin(t * 1.1 + i) * 0.06; }); flowers.forEach((f, i) => { f.rotation.z = t * (i ? -0.25 : 0.25); }); hd.rotation.z = Math.sin(t * 1.7) * 0.16; };
+  return holder;
+}
+
+function akhraCircle() {
+  // Women walking in a ring round maize and madua on the village ground, baskets on their heads, for the Patratu card.
+  const g = new THREE.Group(), M = { white: matte(0xffffff), corn: matte(0xffc83a), mint: matte(0xd3ebde), peach: matte(0xf7a88b), fire: matte(0xf0602a), teal: matte(0x0d3b3e), wine: matte(0x7c1d3f), plum: matte(0x521b3f), green: matte(0x3c9440), hair: matte(0x1a1214, 0.6), wood: matte(0x7b4a2a), steel: matte(0x6f828c, 0.4) };
+  turned(g, matte(0x3b2b47, 0.95), [[0.001, -0.14], [1.2, -0.14], [1.27, -0.06], [1.22, 0], [0.001, 0]], 0, 64); const path = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.12, 8, 64), matte(0xc05a45, 0.95)); path.rotation.x = Math.PI / 2; path.scale.z = 0.08; path.position.y = 0.002; g.add(path);
+  const crop = new THREE.Group(); [[0.1, 0.05, 1.12, 0.8], [-0.14, -0.1, 0.98, 0.72]].forEach(([x, z, h, k]) => { const m = maizePlant(h, k); m.position.set(x, 0, z); crop.add(m); });
+  for (const [x, z, h] of [[-0.08, 0.22, 0.62], [0.24, -0.16, 0.58], [-0.3, 0.1, 0.5]]) { const s = new THREE.Group(); s.position.set(x, 0, z); rod(s, M.green, [0, 0, 0], [0, h, 0], 0.016); for (let i = 0; i < 5; i++) { const a = i * 1.257; tube(s, matte(0xa4552c), [[0, h, 0], [Math.cos(a) * 0.07, h + 0.06, Math.sin(a) * 0.07], [Math.cos(a) * 0.05, h + 0.13, Math.sin(a) * 0.05]], 0.022, 8); } longLeaf(s, matte(0x7ab83f, 0.8, { side: THREE.DoubleSide }), 0.1, x * 9, 0.3, 0.025, 0.2, 0.2); crop.add(s); } g.add(crop);
+  const woman = (sari, edge, blouse, load, sk) => { // faces +x
+    const w = new THREE.Group(), skin = matte(sk, 0.65), sm = M[sari], em = M[edge];
+    turned(w, sm, [[0.165, 0.05], [0.15, 0.2], [0.115, 0.36], [0.1, 0.44], [0.001, 0.46]], 0, 28); turned(w, em, [[0.16, 0.04], [0.176, 0.05], [0.168, 0.115], [0.155, 0.12]], 0, 28);
+    turned(w, M[blouse], [[0.098, 0.42], [0.105, 0.52], [0.098, 0.6], [0.05, 0.655], [0.001, 0.66]], 0, 24);
+    const sash = new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.034, 8, 30), sm); sash.position.y = 0.535; sash.scale.set(0.95, 1.1, 1.9); sash.rotation.set(Math.PI / 2 - 0.75, 0, 0); w.add(sash); const trim = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.011, 6, 30), em); trim.position.y = 0.565; trim.rotation.set(Math.PI / 2 - 0.75, 0, 0); w.add(trim);
+    rod(w, skin, [0, 0.63, 0], [0.005, 0.72, 0], 0.034); ball(w, skin, [0.015, 0.785, 0], [0.078, 0.092, 0.075]); ball(w, skin, [0.092, 0.775, 0], [0.014, 0.018, 0.013]); ball(w, M.hair, [-0.018, 0.812, 0], [0.084, 0.085, 0.084]); ball(w, M.hair, [-0.1, 0.775, 0], [0.05, 0.05, 0.05]); ball(w, load === 'hoe' ? M.fire : M.white, [-0.12, 0.81, 0.02], [0.026, 0.026, 0.026]);
+    const arm = (s, el, hand) => { rod(w, skin, [0, 0.6, s * 0.1], el, 0.028, 0.025); rod(w, skin, el, hand, 0.025, 0.02); ball(w, skin, hand, [0.027, 0.027, 0.027]); ball(w, skin, el, [0.026, 0.026, 0.026]); };
+    if (load === 'hoe') { arm(1, [0.12, 0.56, 0.17], [0.17, 0.68, 0.12]); arm(-1, [0.0, 0.46, -0.17], [0.07, 0.36, -0.15]); rod(w, M.wood, [0.27, 0.62, 0.13], [-0.36, 0.9, 0.13], 0.015); const b = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.13, 0.1), M.steel); b.position.set(-0.34, 0.83, 0.13); b.rotation.z = -0.42; w.add(b); }
+    else { arm(1, [0.03, 0.75, 0.2], [0.02, 0.93, 0.13]); arm(-1, [-0.03, 0.46, -0.17], [0.04, 0.35, -0.15]); turned(w, M.corn, [[0.001, 0.895], [0.1, 0.9], [0.165, 1.0], [0.15, 1.0], [0.001, 0.97]], 0, 24); for (let i = 0; i < 7; i++) { const a = i * 0.9; ball(w, i % 3 ? matte(0x4f9a3a) : matte(0xffd75a, 0.5), [i ? Math.cos(a) * 0.09 : 0, 1.02 + (i ? 0 : 0.03), i ? Math.sin(a) * 0.09 : 0], [0.036, 0.075, 0.036], Math.cos(a) * -0.4, 0, Math.sin(a) * 0.4); } }
+    const feet = [1, -1].map((s) => ball(w, skin, [0.05, 0.022, s * 0.06], [0.07, 0.024, 0.032])); feet.forEach((f) => { f.userData.free = true; }); w.userData.feet = feet; return w; };
+  const ring = new THREE.Group(), who = [['white', 'fire', 'wine', 'head', 0x8a5232], ['corn', 'wine', 'green', 'hoe', 0x6f3f26], ['mint', 'teal', 'fire', 'head', 0x9a6039], ['peach', 'plum', 'teal', 'hoe', 0x7a4629], ['white', 'green', 'plum', 'head', 0x6f3f26]].map((a, i, l) => { const w = woman(...a), q = i / l.length * Math.PI * 2; w.position.set(Math.cos(q) * 0.9, 0, Math.sin(q) * 0.9); w.rotation.y = -q - Math.PI / 2; w.userData.r = w.rotation.y; w.scale.setScalar(1.02); ring.add(w); return w; }); g.add(ring);
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = -0.52; holder.userData.tilt = 0.17; holder.scale.setScalar(0.96);
+  holder.userData.move = (t) => { ring.rotation.y = -0.3 + t * 0.32; crop.rotation.z = Math.sin(t * 1.2) * 0.03; who.forEach((w, i) => { const s = Math.sin(t * 5 + i * 1.7); w.position.y = Math.abs(s) * 0.022; w.rotation.x = s * 0.035; w.userData.feet.forEach((f, k) => { f.position.x = 0.05 + (k ? -s : s) * 0.07; }); }); };
+  return holder;
+}
+
+function farmSquares() {
+  // Four coloured squares, straw stack, cow, pond and palms, each giving to the next, for the Kamrup mixed farm card.
+  const g = new THREE.Group(), S = 1.04, P = 0.56, tile = (x, z, c) => { const h = new THREE.Group(), b = new THREE.Mesh(new RoundedBoxGeometry(S, 0.2, S, 4, 0.06), matte(c, 0.6)); b.position.y = -0.1; h.add(b); h.position.set(x, 0, z); g.add(h); return h; };
+  const stack = tile(-P, -P, 0xb79df2), barn = tile(P, -P, 0xffcf2e), pond = tile(P, P, 0x3fb3ee), grove = tile(-P, P, 0xff8fb4);
+  const straw = matte(0xf0c04a), straw2 = matte(0xd79f31), wood = matte(0x7b4a2a), green = matte(0x2f9147), rnd = (i) => { const v = Math.sin(i * 127.1) * 43758.5; return v - Math.floor(v); };
+  // straw stack and a row of ripe rice
+  turned(stack, straw, [[0.2, 0], [0.29, 0.1], [0.31, 0.24], [0.24, 0.42], [0.11, 0.6], [0.03, 0.68], [0.001, 0.69]], 0, 28).position.set(-0.14, 0, -0.14); rod(stack, wood, [-0.14, 0.6, -0.14], [-0.14, 0.82, -0.14], 0.018);
+  for (let i = 0; i < 26; i++) { const a = i * 0.7, y = 0.06 + rnd(i) * 0.4, r = 0.31 - Math.max(0, y - 0.24) * 0.62; rod(stack, straw2, [-0.14 + Math.cos(a) * r, y + 0.09, -0.14 + Math.sin(a) * r], [-0.14 + Math.cos(a) * (r + 0.025), y - 0.05, -0.14 + Math.sin(a) * (r + 0.025)], 0.008, 0.008, 4); }
+  for (let i = 0; i < 16; i++) { const along = i < 8, u = -0.4 + (i % 8) * 0.105, x = along ? u : 0.34 + (i % 2) * 0.06, z = along ? 0.34 + (i % 2) * 0.07 : u; rod(stack, green, [x, 0, z], [x, 0.17, z], 0.012, 0.012, 5); ball(stack, straw, [x + 0.02, 0.21, z], [0.022, 0.06, 0.022], -0.35); }
+  // the small brown cow of Assam
+  const coat = matte(0xa8562b), dark = matte(0x4a2718), pale = matte(0xf1d9bd), cow = new THREE.Group(); ball(cow, coat, [-0.02, 0.37, 0], [0.29, 0.155, 0.14]); ball(cow, coat, [0.15, 0.4, 0], [0.13, 0.15, 0.12]); for (const [x, s] of [[-0.21, 1], [-0.22, -1], [0.17, 1], [0.16, -1]]) { rod(cow, coat, [x, 0.03, s * 0.075], [x, 0.3, s * 0.075], 0.028, 0.045); rod(cow, dark, [x, 0, s * 0.075], [x, 0.045, s * 0.075], 0.034); }
+  const neck = new THREE.Group(); neck.position.set(0.2, 0.43, 0); rod(neck, coat, [0, 0, 0], [0.13, 0.13, 0], 0.09, 0.062, 14); ball(neck, coat, [0.17, 0.16, 0], [0.08, 0.068, 0.064]); rod(neck, coat, [0.18, 0.15, 0], [0.27, 0.08, 0], 0.055, 0.042, 14); ball(neck, pale, [0.275, 0.077, 0], [0.042, 0.043, 0.048]); for (const s of [1, -1]) { ball(neck, dark, [0.115, 0.185, s * 0.1], [0.025, 0.03, 0.062]); rod(neck, pale, [0.14, 0.215, s * 0.03], [0.135, 0.3, s * 0.065], 0.017, 0.007, 8); ball(neck, matte(0x120c0a), [0.215, 0.175, s * 0.054], [0.012, 0.013, 0.01]); } cow.add(neck);
+  const tail = new THREE.Group(); tail.position.set(-0.29, 0.45, 0); rod(tail, coat, [0, 0, 0], [-0.05, -0.2, 0], 0.014); ball(tail, dark, [-0.052, -0.24, 0], [0.024, 0.055, 0.024]); cow.add(tail); cow.position.set(0.0, 0, 0.02); cow.rotation.y = -0.15; cow.scale.setScalar(1.12); barn.add(cow); for (let i = 0; i < 9; i++) ball(barn, i % 2 ? straw : straw2, [0.37 + rnd(i) * 0.08, 0.02, -0.2 + rnd(i + 9) * 0.4], [0.05, 0.02, 0.018], 0, i);
+  // pond with two ducks
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 40), matte(0x9fe0ff, 0.12)); water.position.y = 0.005; pond.add(water); const ducks = [0, 1].map((k) => { const d = new THREE.Group(), b = new THREE.Group(), body = matte(k ? 0xffffff : 0xa9713f), hc = matte(k ? 0xffffff : 0x1f6a4a), bill = matte(0xffa21f); ball(b, body, [0, 0.07, 0], [0.145, 0.078, 0.088]); ball(b, body, [-0.13, 0.12, 0], [0.06, 0.03, 0.045], -0.6); rod(b, hc, [0.09, 0.1, 0], [0.11, 0.21, 0], 0.036, 0.03); ball(b, hc, [0.125, 0.235, 0], [0.052, 0.048, 0.044]); ball(b, bill, [0.185, 0.225, 0], [0.038, 0.014, 0.026]); for (const s of [1, -1]) { ball(b, matte(k ? 0xe9eef0 : 0x7c4c29), [-0.02, 0.09, s * 0.075], [0.1, 0.045, 0.025], 0.12); ball(b, matte(0x120c0a), [0.145, 0.25, s * 0.04], [0.009, 0.009, 0.006]); } b.scale.setScalar(1.12); b.position.z = 0.24; d.add(b); d.position.y = 0.01; pond.add(d); return d; });
+  for (let i = 0; i < 6; i++) rod(pond, green, [0.38 + rnd(i) * 0.07, 0, 0.36 + rnd(i + 3) * 0.08], [0.38 + rnd(i) * 0.12, 0.22 + rnd(i + 5) * 0.12, 0.38], 0.012, 0.004, 5);
+  // betel nut palms with cabbages below
+  const frond = matte(0x2f9147, 0.8, { side: THREE.DoubleSide }), palms = [[-0.2, -0.18, 0.82], [0.2, -0.24, 0.68], [0.02, 0.1, 0.56]].map(([x, z, h]) => { const q = new THREE.Group(); q.position.set(x, 0, z); rod(q, matte(0xcfc6ae), [0, 0, 0], [0, h, 0], 0.026, 0.02); rod(q, matte(0x6fb84a), [0, h, 0], [0, h + 0.09, 0], 0.028, 0.02); for (let i = 0; i < 7; i++) longLeaf(q, frond, h + 0.08, i * 0.9, 0.3, 0.05, 0.13, 0.2); for (let i = 0; i < 5; i++) ball(q, matte(0xff7a1f, 0.5), [Math.cos(i * 1.3) * 0.045, h - 0.03 - (i % 2) * 0.04, Math.sin(i * 1.3) * 0.045], [0.026, 0.03, 0.026]); grove.add(q); return q; });
+  for (let i = 0; i < 5; i++) { ball(grove, matte(0x6fb84a), [-0.38 + i * 0.19, 0.035, 0.36], [0.075, 0.05, 0.075]); ball(grove, matte(0xb9dd84), [-0.38 + i * 0.19, 0.06, 0.36], [0.045, 0.045, 0.045]); }
+  // what one square gives crosses to the next: straw, dung, water, leaves
+  const L = [stack, barn, pond, grove], give = L.map((a, i) => { const m = matte([0xf0c04a, 0x4a2f1c, 0x8fd4f5, 0x2f9147][i]); return [0, 1, 2].map((k) => { const e = ball(g, m, [0, 0, 0], i % 3 ? [0.035, 0.035, 0.035] : [0.07, 0.014, 0.02]); e.userData.free = true; return e; }); });
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = -0.12; holder.userData.tilt = 0.36; holder.scale.setScalar(0.93);
+  holder.userData.move = (t) => {
+    L.forEach((h, i) => { h.position.y = Math.sin(t * 1.4 - i * 1.57) * 0.05; });
+    give.forEach((bits, i) => { const a = L[i].position, b = L[(i + 1) % 4].position; bits.forEach((e, k) => { const q = (t * 0.28 + k / 3 + i * 0.09) % 1; e.position.set(a.x + (b.x - a.x) * (0.18 + q * 0.64), 0.12 + Math.sin(q * Math.PI) * 0.42, a.z + (b.z - a.z) * (0.18 + q * 0.64)); e.rotation.z = q * 9 + k; e.visible = q > 0.04 && q < 0.96; }); });
+    neck.rotation.z = -0.15 + Math.sin(t * 1.2) * 0.18; tail.rotation.x = Math.sin(t * 2.3) * 0.5; ducks.forEach((d, k) => { d.rotation.y = -t * 0.55 + k * Math.PI; }); palms.forEach((q, i) => { q.rotation.z = Math.sin(t * 1.3 + i) * 0.05; });
+  };
+  return holder;
+}
+
+function leafScale() {
+  // A round weighing dial with a woven basket of tea leaf on its hook, for the small tea growers card.
+  const g = new THREE.Group(), ink = matte(0x12271b, 0.45), red = matte(0xd42c17, 0.45), steel = std(0xcfd6d8, { metalness: 0.9, roughness: 0.25 }), Y = 0.6, R = 0.56;
+  const face = canvasTex(512, 512, (c, w) => { c.fillStyle = '#fffdf5'; c.fillRect(0, 0, w, w); c.translate(w / 2, w / 2); c.strokeStyle = c.fillStyle = '#12271b'; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, big = i % 5 === 0; c.lineWidth = big ? 13 : 6; c.beginPath(); c.moveTo(Math.sin(a) * 238, -Math.cos(a) * 238); c.lineTo(Math.sin(a) * (big ? 192 : 212), -Math.cos(a) * (big ? 192 : 212)); c.stroke(); } c.font = '700 62px Poppins, "Segoe UI", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; ['0', '5', '10', '15'].forEach((s, i) => { const a = i / 4 * Math.PI * 2; c.fillText(s, Math.sin(a) * 146, -Math.cos(a) * 146); }); });
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.2, 56), ink); rim.rotation.x = Math.PI / 2; rim.position.y = Y; g.add(rim); const lip = [], needles = [];
+  for (const s of [1, -1]) {
+    const f = new THREE.Group(); f.position.set(0, Y, s * 0.101); f.rotation.y = s > 0 ? 0 : Math.PI; g.add(f);
+    const d = new THREE.Mesh(new THREE.CircleGeometry(R * 0.86, 48), new THREE.MeshStandardMaterial({ map: face, roughness: 0.6 })); d.position.z = 0.002; f.add(d); const l = new THREE.Mesh(new THREE.TorusGeometry(R * 0.93, R * 0.075, 10, 56), ink); f.add(l); lip.push(l);
+    const n = new THREE.Group(); n.position.z = 0.03; const pt = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.42, 4), red); pt.scale.z = 0.3; pt.position.y = 0.16; n.add(pt); f.add(n); needles.push(n); ball(f, ink, [0, 0, 0.035], [0.06, 0.06, 0.03]);
+  }
+  const hang = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 8, 24), steel); hang.position.y = Y + R + 0.05; g.add(hang); const tag = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.13, 0.27, 3, 0.03), red); tag.position.y = Y - R + 0.02; g.add(tag);
+  // the hook and basket swing together below the dial
+  const sw = new THREE.Group(); sw.position.y = Y - R - 0.03; rod(sw, steel, [0, 0, 0], [0, -0.09, 0], 0.03); tube(sw, steel, [[0, -0.08, 0], [0.05, -0.12, 0], [0.045, -0.19, 0], [-0.01, -0.215, 0], [-0.05, -0.18, 0]], 0.016, 24);
+  const weave = canvasTex(1024, 256, (c, w, h) => { c.fillStyle = '#c98a35'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 32) { c.fillStyle = (x / 32 + y / 16) % 2 ? '#b57324' : '#dda24a'; c.fillRect(x, y, 30, 13); } c.fillStyle = '#8c1f22'; c.fillRect(0, 22, w, 104); c.fillStyle = '#f2c230'; c.fillRect(0, 18, w, 9); c.fillRect(0, 121, w, 9); for (let i = 0; i < 16; i++) { const x = (i + 0.5) * 64; for (const [q, col] of [[30, '#f2c230'], [17, '#12271b'], [8, '#fff3d0']]) { c.fillStyle = col; c.beginPath(); c.moveTo(x, 74 - q * 1.25); c.lineTo(x + q * 0.85, 74); c.lineTo(x, 74 + q * 1.25); c.lineTo(x - q * 0.85, 74); c.fill(); } } });
+  weave.wrapS = THREE.RepeatWrapping; const top = -0.62, rad = 0.58, prof = Array.from({ length: 15 }, (_, i) => { const a = (1 - i / 14) * Math.PI / 2; return [Math.max(0.001, Math.cos(a) * rad), top - Math.sin(a) * 0.46]; });
+  turned(sw, matte(0xffffff, 0.8, { map: weave, side: THREE.DoubleSide }), prof, 0, 48); const edge = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.032, 8, 48), matte(0x8a5320)); edge.rotation.x = Math.PI / 2; edge.position.y = top; sw.add(edge);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.78, b = rod(sw, matte(0xf2700f), [0, -0.2, 0], [Math.cos(a) * rad, top + 0.01, Math.sin(a) * rad], 0.05, 0.018, 8); b.scale.x = 0.9; }
+  turned(sw, matte(0x3f7d24, 0.9), [[0.55, top - 0.02], [0.42, top + 0.09], [0.18, top + 0.16], [0.001, top + 0.18]], 0, 30);
+  const N = low ? 150 : 240, geo = new THREE.SphereGeometry(1, 6, 5), leaves = new THREE.InstancedMesh(geo, matte(0xffffff, 0.55), N), d = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < N; i++) { const q = Math.sqrt((i + 0.5) / N), a = i * 2.39996, v = (i * 0.618) % 1; d.position.set(Math.cos(a) * q * 0.52, top + 0.05 + 0.17 * (1 - q * q) + v * 0.04, Math.sin(a) * q * 0.52); d.rotation.set((v - 0.5) * 1.5 + Math.sin(a) * q * 0.7, a, ((i * 0.37) % 1 - 0.5) * 1.5 - Math.cos(a) * q * 0.7); d.scale.set(0.028, 0.085 + v * 0.03, 0.01); d.updateMatrix(); leaves.setMatrixAt(i, d.matrix); leaves.setColorAt(i, c.set([0x4f9a2a, 0x79bd35, 0xa8d84a, 0x3f7d24][i % 4])); } sw.add(leaves); g.add(sw);
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = -0.0; holder.scale.setScalar(0.94);
+  holder.userData.move = (t) => { sw.rotation.z = Math.sin(t * 1.6) * 0.13; sw.rotation.x = Math.sin(t * 1.25 + 1) * 0.06; const a = -2.1 - Math.sin(t * 1.6) * 0.28 - Math.sin(t * 4.3) * 0.05; needles.forEach((n) => { n.rotation.z = a; }); };
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -1823,9 +2021,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -1840,13 +2038,13 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
     if (kind === 'cup') { cam.position.set(0, dist * 0.42, dist * 0.92); cam.lookAt(0, 0, 0); }
     const host = el.closest('.card, .price-card') || el;
-    const slot = { el, kind, scene: s, cam, pivot, phase: i * 1.7, spin: 0, spinTarget: 0, seen: false, top: 0, left: 0, w: 0, h: 0, aspect: 0 };
+    const slot = { el, kind, scene: s, cam, pivot, move: obj.userData.move, tilt: obj.userData.tilt || 0, phase: i * 1.7, spin: 0, spinTarget: 0, seen: false, top: 0, left: 0, w: 0, h: 0, aspect: 0 };
     host.addEventListener('pointerenter', () => { if (!reduce) slot.spinTarget += Math.PI * 2; });
     slots.push(slot);
   });
@@ -1975,8 +2173,9 @@ function start() {
       } else {
         s.pivot.rotation.y = baseTurn[s.kind] + sway + s.spin;
       }
-      s.pivot.rotation.x = s.kind === 'coin' ? 0 : 0.12;
+      s.pivot.rotation.x = s.kind === 'coin' ? 0 : 0.12 + s.tilt;
       s.pivot.position.y = moving ? Math.sin(t * 1.2 + s.phase) * 0.05 : 0;
+      if (s.move && s.onScreen) s.move(t);
     });
     leds.forEach((m, i) => { m.emissiveIntensity = moving ? (Math.sin(t * (3 + i * 0.7) + i) > -0.2 ? 1.4 : 0.15) : 1; });
     wheels.forEach((w) => { w.rotation.z = -t * 3; });
