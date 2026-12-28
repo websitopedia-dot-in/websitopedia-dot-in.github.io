@@ -1697,6 +1697,36 @@ function leafScale() {
   return holder;
 }
 
+function openCap() {
+  // A milky mushroom that opens and folds like an umbrella while drops run off its rim, for the mushroom growers card.
+  const g = new THREE.Group(), milk = matte(0xf6f2ff, 0.6), stem = matte(0xf4f0ff, 0.8), soil = matte(0x0b2380, 1), NF = 60, NT = 18, NB = low ? 48 : 72, M = 9, H = 0.42, R = 1.12;
+  const cap = new THREE.BufferGeometry(), cp = new Float32Array(NF * (NT + 1) * 3), ci = [];
+  for (let i = 0; i < NT; i++) for (let j = 0; j < NF; j++) { const k = (j + 1) % NF, a = i * NF + j, c = i * NF + k; ci.push(a, c, a + NF, c, c + NF, a + NF); }
+  cap.setAttribute('position', new THREE.BufferAttribute(cp, 3)); cap.setIndex(ci);
+  const gill = new THREE.BufferGeometry(), gp = new Float32Array(NB * (M + 1) * 6), gc = new Float32Array(NB * (M + 1) * 6), gi = [], hi = new THREE.Color(0xfffdf2), lo = new THREE.Color(0x7f96ee);
+  for (let b = 0; b < NB; b++) for (let i = 0; i <= M; i++) { const o = (b * (M + 1) + i) * 2; gc.set([lo.r, lo.g, lo.b, hi.r, hi.g, hi.b], o * 3); if (i < M) gi.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); }
+  gill.setAttribute('position', new THREE.BufferAttribute(gp, 3)); gill.setAttribute('color', new THREE.BufferAttribute(gc, 3)); gill.setIndex(gi);
+  const plate = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x8fa3ee, side: THREE.DoubleSide })); plate.rotation.x = Math.PI / 2;
+  const top = new THREE.Group(); top.position.y = H; top.add(new THREE.Mesh(cap, milk), new THREE.Mesh(gill, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })), plate); g.add(top);
+  let rim = R;
+  const shape = (p) => {
+    const e = Math.pow(p, 1.2), a = 0.3 + (R - 0.3) * e, h = 0.34 + 0.06 * p, tm = 2.4 - 0.62 * p, y0 = -h * Math.cos(tm), r1 = a * Math.sin(tm); rim = r1;
+    for (let i = 0, k = 0; i <= NT; i++) { const t = tm * i / NT, r = a * Math.sin(t), y = h * Math.cos(t) + y0; for (let j = 0; j < NF; j++) { const f = j / NF * Math.PI * 2, w = 1 + 0.025 * Math.sin(3 * f + 1); cp[k++] = Math.cos(f) * r * w; cp[k++] = y; cp[k++] = Math.sin(f) * r * w; } }
+    for (let b = 0, k = 0; b < NB; b++) { const f = b / NB * Math.PI * 2, w = 1 + 0.025 * Math.sin(3 * f + 1); for (let i = 0; i <= M; i++) { const x = i / M, r = (0.13 + (r1 * 0.985 - 0.13) * x) * (1 + (w - 1) * x), y = 0.1 * p * (1 - x * x) + 0.02, d = (0.03 + 0.14 * p) * Math.pow(Math.sin(Math.PI * (0.05 + 0.945 * Math.pow(x, 0.75))), 0.6); gp[k++] = Math.cos(f) * r; gp[k++] = y; gp[k++] = Math.sin(f) * r; gp[k++] = Math.cos(f) * r; gp[k++] = y - d; gp[k++] = Math.sin(f) * r; } }
+    cap.attributes.position.needsUpdate = gill.attributes.position.needsUpdate = true; cap.computeVertexNormals(); plate.scale.setScalar(r1 * 0.97); plate.position.y = 0.03;
+  };
+  shape(1); cap.computeBoundingSphere(); gill.computeBoundingSphere();
+  turned(g, stem, [[0.001, -0.98], [0.3, -0.98], [0.27, -0.86], [0.18, -0.55], [0.15, -0.1], [0.155, 0.3], [0.17, H + 0.08]], 0, 32);
+  // two buds beside it, in a round of casing soil
+  for (const [x, z, k] of [[-0.42, 0.22, 1], [0.44, 0.1, 0.8], [0.1, 0.46, 0.62]]) { rod(g, stem, [x, -0.98, z], [x, -0.98 + 0.26 * k, z], 0.075 * k, 0.06 * k, 16); ball(g, milk, [x, -0.98 + 0.34 * k, z], [0.14 * k, 0.125 * k, 0.14 * k]); }
+  turned(g, soil, [[0.001, -1.12], [0.72, -1.12], [0.74, -1.02], [0.66, -0.96], [0.001, -0.94]], 0, 44); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.2 + 0.46 * Math.sqrt(((i * 0.618) % 1)), k = 0.03 + 0.03 * ((i * 0.37) % 1); ball(g, soil, [Math.cos(a) * r, -0.95, Math.sin(a) * r], [k, k * 0.8, k]); }
+  const wet = matte(0xbcd2ff, 0.12), drops = Array.from({ length: 12 }, (_, i) => { const e = ball(g, wet, [0, 0, 0], [0.026, 0.04, 0.026]); e.userData.free = true; e.userData.a = i / 12 * Math.PI * 2 + 0.2; return e; });
+  const holder = new THREE.Group(); holder.add(weld(g)); holder.position.y = 0.1; holder.userData.tilt = -0.42; holder.scale.setScalar(0.92);
+  const run = (t) => drops.forEach((e, i) => { const q = (t * 0.45 + (i * 0.618) % 1) % 1, f = Math.max(0, q - 0.3) / 0.7, a = e.userData.a; e.position.set(Math.cos(a) * rim, H - 0.03 - f * f * 1.35, Math.sin(a) * rim); });
+  run(0); holder.userData.move = (t) => { shape(0.66 + 0.34 * Math.cos(t * 0.85)); run(t); };
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -2021,9 +2051,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale, mushroom: openCap,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35, mushroom: -0.3 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -2038,7 +2068,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0, mushroom: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
