@@ -1,0 +1,107 @@
+:root{--ink:#1c1233;--field:#b7a3f2;--cows:#ffd02e;--compost:#f8894a;--garden:#f7a9bd;--goats:#167a5b;--pond:#6cc7f0;--order:#e5432f;--name:#fff;--body:"Hind Siliguri",system-ui,sans-serif;--head:Atma,"Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:var(--ink);font:400 16px/1.4 var(--body);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#goats :focus-visible,#order :focus-visible{outline-color:#fff}.sheet :focus-visible{outline-color:var(--ink)!important}
+html[data-l=en] [lang=as]:not(.keep):not(.brand span):not(.langs button),html[data-l=as] [lang=en]{display:none}
+html[data-l=both] [lang=as]{font-size:.92em}
+[lang=as]{line-height:1.45}
+#gl{position:fixed;inset:0;width:100vw;height:100svh;display:block}
+#farm{position:fixed;left:0;top:0;width:100vw;height:100svh}
+.sq{position:absolute;left:0;top:0;overflow:hidden;contain:layout paint}
+html:not(.on3d) .sq{background-color:var(--c);background-repeat:no-repeat}
+html.flat #field{background-image:url(../img/field.jpg)}html.flat #cows{background-image:url(../img/cows.jpg)}html.flat #compost{background-image:url(../img/compost.jpg)}html.flat #garden{background-image:url(../img/garden.jpg)}html.flat #goats{background-image:url(../img/goats.jpg)}html.flat #pond{background-image:url(../img/pond.jpg)}html.flat #order{background-image:url(../img/order.jpg)}html.flat #name.open{background-image:url(../img/name.jpg);background-repeat:no-repeat}
+#field{--c:var(--field)}#cows{--c:var(--cows)}#compost{--c:var(--compost)}#garden{--c:var(--garden)}#goats{--c:var(--goats);color:#fff}#pond{--c:var(--pond)}#order{--c:var(--order);color:#fff}#name{--c:var(--name);background:#fff}
+#name.open{background:none}
+/* a closed square: all of it is one button */
+.face{position:absolute;inset:0;width:100%;height:100%;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 12px;transition:opacity .2s}
+.face strong{font:700 24px/1.05 var(--head);display:block}
+.face strong [lang=as],.brand [lang=as]{font-size:.86em}
+html[data-l=both] .face strong span+span{margin-left:.4em}
+.face em{font-style:normal;font-weight:500;font-size:15px;line-height:1.25;display:block;margin-top:3px}
+html[data-l=both] .face em span,html[data-l=both] h1 span,html[data-l=both] h2>span,html[data-l=both] .sheet p>span,html[data-l=both] .lead span,html[data-l=both] dd span{display:block}
+.face em.miss{align-self:flex-start;background:var(--ink);color:#fff;padding:3px 9px 2px;border-radius:7px;font-weight:600}
+#goats .face em.miss,#order .face em.miss{background:#fff;color:var(--ink)}
+.sq.tiny .face{padding:0 4px 5px;text-align:center}.sq.tiny .face strong{font:600 12px/1.1 var(--body)}.sq.tiny .face em{display:none}html[data-l=both] .sq.tiny .face strong [lang=as]{display:none}
+.sq.slim .face{padding:0 10px 9px}.sq.slim .face strong{font-size:18px}.sq.slim .face em{display:none}html[data-l=both] .sq.slim .face strong [lang=as]{display:none}
+.sq.open .face{opacity:0;pointer-events:none;visibility:hidden}
+@media(hover:hover){.sq:not(.open) .face:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
+/* the name square */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 0}
+.brand{font:700 32px/1 var(--head);color:#d3341f;white-space:nowrap}
+.langs{display:flex;border:2px solid var(--ink);border-radius:9px;overflow:hidden;font-size:14px;font-weight:600;flex:none}
+.langs button{padding:0 9px;height:32px;min-width:38px}.langs button+button{border-left:2px solid var(--ink)}
+[aria-pressed=true]{background:var(--ink);color:#fff}
+.front{padding:8px 14px 12px}
+h1{font:700 clamp(27px,3.3vw,60px)/1.02 var(--head);letter-spacing:-.005em;text-wrap:balance}
+h1 [lang=as]{line-height:1.2;font-size:.82em!important}html[data-l=as] h1 [lang=as]{font-size:.92em!important}html[data-l=both] h1 [lang=as]{font-size:.62em!important;margin-top:4px}
+.lead{margin-top:8px;font-size:17px;max-width:34em}
+.take{margin-top:12px}.take h2{font:600 16px/1.25 var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.chips button{border:2px solid var(--ink);border-radius:9px;height:40px;padding:0 12px;font-weight:600;font-size:15px}
+html[data-l=both] .chips span+span,html[data-l=both] .back span+span,html[data-l=both] .seg span+span,html[data-l=both] .act span+span,html[data-l=both] .foot button span+span,html[data-l=both] label span+span{margin-left:.35em}
+.chips button[aria-pressed=true]{text-decoration:line-through;text-decoration-thickness:2px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14.5px}.foot button,.foot a,.small a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:500;padding:4px 0}
+.back{display:none;margin:10px 14px 0;height:40px;padding:0 14px;border-radius:9px;background:var(--ink);color:#fff;font-weight:600}
+.sq.bar .front{display:none}.sq.bar .back{display:inline-block}
+.sq.open .front{display:none}
+/* the sheet beside or below the picture */
+.sheet{position:absolute;background:#fff;color:var(--ink);padding:18px 18px 16px;overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .25s}
+.sq.open .sheet{opacity:1}
+.shut{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:9px;font-size:28px;line-height:1}
+.sheet h2{font:700 27px/1.05 var(--head);padding-right:38px;text-wrap:balance}.sheet h2:focus{outline:0}.sheet h2 [lang=as]{line-height:1.25}
+html[data-l=both] .sheet h2 [lang=as]{font-size:.75em}
+.sheet p{margin-top:8px}
+.seg{display:flex;margin-top:12px;border:2px solid var(--ink);border-radius:9px;overflow:hidden}
+.seg button{flex:1 1 0;min-height:44px;padding:4px 6px;font-weight:600;font-size:15px;line-height:1.15}.seg button+button{border-left:2px solid var(--ink)}
+html[data-l=both] .seg span,html[data-l=both] .seg span+span{display:block;margin:0}
+.range{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:10px;font-weight:600}
+.range output{font:700 25px/1 var(--head)}
+.range input{grid-column:1/-1;width:100%;height:36px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.range input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.range input::-moz-range-track{height:8px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:9px;background:var(--ink);border:0}
+.range input::-moz-range-thumb{width:30px;height:30px;border-radius:9px;background:var(--ink);border:0}
+.act{margin-top:8px;height:44px;padding:0 18px;border-radius:9px;background:var(--ink);color:#fff;font-weight:600}
+.sheet .say{font-weight:600;margin-top:10px;font-size:17px;line-height:1.35}.say span+span[lang=as]{font-weight:500}
+.chain{display:flex;gap:14px;margin-top:14px;border-top:2px solid var(--ink);padding-top:10px}.chain>div{flex:1 1 0;min-width:0}.chain>div:first-child{flex:.8 1 0}
+.chain h3{font:600 14px/1 var(--body);margin-bottom:6px}
+.chain li+li{margin-top:6px}
+.chain button{display:grid;grid-template-columns:auto 1fr;column-gap:6px;text-align:left;width:100%;min-height:44px;align-content:center;background:color-mix(in srgb,var(--c) 32%,#fff);border-radius:9px;padding:5px 9px}
+.chain div+div button{grid-template-columns:1fr auto}
+.chain i{font-style:normal;font-weight:700;grid-row:1/3;align-self:center}.chain div+div i{grid-column:2;grid-row:1/3}
+.chain b{font-weight:600;font-size:15px;line-height:1.15}.chain small{font-size:13px;line-height:1.2}
+html[data-l=both] .chain [lang=as]{margin-left:.3em}html[data-l=both] .chain small [lang=as]{display:none}
+@media(hover:hover){.chain button:hover,.act:hover,.back:hover{filter:brightness(.92)}}
+.tab{min-height:0}.tab dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px}.tab dt{font-weight:600}
+.small{font-size:14px;color:#51486a}
+.cart{display:grid;grid-template-columns:1fr;margin-top:8px}
+.it{display:grid;grid-template-columns:1fr 40px 26px 40px;align-items:center;min-height:48px;border-bottom:1.5px solid #d9d4e4}
+.it .nm{font-weight:600;line-height:1.15}.it small{display:block;font-weight:400;font-size:13px}html[data-l=both] .it .nm>span+span{margin-left:.3em}html[data-l=both] .it small [lang=as]{display:none}
+.it button{width:40px;height:40px;border:2px solid var(--ink);border-radius:9px;font-size:22px;line-height:1;font-weight:600}.it output{text-align:center;font-weight:700}
+.it.no{opacity:.55}.it.no button{border-style:dashed}
+/* sheet across the bottom of a tall square */
+.low .sheet{padding:12px 14px 12px}.low .sheet h2{font-size:24px}.low .sheet p{margin-top:5px}.low .sheet .say{margin-top:7px;font-size:16px}
+.low .seg{margin-top:8px}.low .range{margin-top:6px}.low .chain{margin-top:9px;padding-top:8px}.low .shut{top:4px;right:4px}
+.low .cart{grid-template-columns:1fr 1fr;column-gap:14px}.low .it{grid-template-columns:1fr 34px 20px 34px}.low .it button{width:34px;height:38px}.low .it .nm{font-size:15px}
+.low .chain h3{display:none}.low .chain{gap:8px}.low .chain button{min-height:42px}
+.tight .lead{display:none}.tight .foot a{display:none}
+.tight h1{font-size:25px}.tight .take h2{font-size:15px}.tight .chips button{height:36px;padding:0 10px}.tight .front{padding-top:5px}.tight .take{margin-top:7px}.tight .foot{margin-top:5px}
+.bar .top{padding-top:8px}
+.phone .bar .top{padding-top:9px}.phone .sq.bar .back{display:none}
+.side .sq.bar .top{flex-direction:column;align-items:flex-start}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.phone .face{padding:0 10px 8px}.phone .sq:not(.tiny) .face strong{font-size:20px}.phone .face em:not(.miss){display:none}.phone .face em.miss{font-size:14px;padding:2px 7px 1px}
+.phone h1{font-size:clamp(27px,7.4vw,52px)}.phone .tight h1{font-size:25px}
+.side .sq.bar.row{display:flex;align-items:flex-start}.side .sq.bar.row .top{flex:1;flex-direction:row;align-items:center;padding-right:0}.sq.bar.row .back{margin:9px 14px 0 10px;white-space:nowrap}
+@media(min-width:1200px) and (min-height:640px){.sq:not(.low) .sheet{padding:24px 24px 20px;font-size:17px}.sq:not(.low) .sheet h2{font-size:35px}.sq:not(.low) .sheet .say{font-size:19px;margin-top:14px}.sq:not(.low) .sheet p{margin-top:11px}.sq:not(.low) .seg{margin-top:16px}.sq:not(.low) .range{margin-top:16px}.sq:not(.low) .range output{font-size:32px}.sq:not(.low) .chain{margin-top:20px;padding-top:14px}.sq:not(.low) .chain button{min-height:52px}.lead{font-size:19px}.take{margin-top:20px}.take h2{font-size:18px}.chips button{height:44px;font-size:17px;padding:0 15px}.foot{font-size:16px;margin-top:18px}}
+.phone .face strong,.slim .face strong,.tiny .face strong{align-self:flex-start;background:var(--c);padding:1px 7px 0;margin-left:-3px;border-radius:7px}.sq.tiny .face strong{align-self:center;padding:1px 4px 0;margin:0}
+.low .ctl{display:flex;align-items:flex-end;gap:14px}.low .ctl .range{flex:1}.low .ctl .act{flex:none;padding:0 13px;margin-bottom:2px}
+html[data-l=both] .range output [lang=as]{display:none}
+.short .face{padding:0 10px 8px}.short .face strong{font-size:20px;align-self:flex-start;background:var(--c);padding:1px 7px 0;margin-left:-3px;border-radius:7px}.short .face em:not(.miss){display:none}.short .face em.miss{font-size:14px;padding:2px 7px 1px}
+.short .brand{font-size:26px}.short .langs{font-size:13px}.short .langs button{padding:0 7px;min-width:0;white-space:nowrap}.short .sheet{padding:12px 14px}.short .sheet h2{font-size:23px}.short .sheet p{margin-top:5px;font-size:15px}.short .seg{margin-top:8px}.short .it{min-height:43px}.short .it button{height:36px}.short .back{height:36px;white-space:nowrap}html[data-l=both] .short .back [lang=as],html.short[data-l=both] .back [lang=as]{display:none}
+.range output{white-space:nowrap}html[data-l=both] .low .act{height:auto;min-height:44px;padding:4px 12px;line-height:1.15}html[data-l=both] .low .act span{display:block;margin:0!important}
+@media(min-width:1700px) and (min-height:850px){.sq:not(.low) .sheet{font-size:20px;padding:30px}.sq:not(.low) .sheet h2{font-size:42px}.sq:not(.low) .sheet .say{font-size:22px}.sq:not(.low) .seg button,.sq:not(.low) .chain b,.act{font-size:18px}.sq:not(.low) .chain small{font-size:15px}.lead{font-size:21px}.face strong{font-size:29px}.face em{font-size:17px}}
