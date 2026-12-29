@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dehleez · Neighbourhood gym 3D website | Websitopedia sample</title>
+<meta name="description" content="Sample 3D website by Websitopedia for a made-up neighbourhood gym: scrolling walks you from the street, under the shutter and through the gym to the yard behind it.">
+<meta name="theme-color" content="#0b3a45">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://websitopedia.in/dehleez/">
+<meta property="og:title" content="Dehleez · Neighbourhood gym 3D website | Websitopedia sample">
+<meta property="og:description" content="Sample 3D website by Websitopedia for a made-up neighbourhood gym: scrolling walks you from the street, under the shutter and through the gym to the yard behind it.">
+<meta property="og:image" content="https://websitopedia.in/dehleez/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dehleez: neighbourhood gym, a 3D website by Websitopedia">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Biryani:wght@800;900&family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#visit">Skip the walk</a>
+
+<header class="top">
+  <a class="logo" href="#street" data-go="0" aria-label="Dehleez, back to the street"><span lang="hi">देहलीज़</span> Dehleez</a>
+  <nav aria-label="Walk to">
+    <a href="#street" data-go="0">Street</a>
+    <a href="#desk" data-go="1">Desk</a>
+    <a href="#hall" data-go="2">Hall</a>
+    <a href="#dumbbells" data-go="3">Dumbbells</a>
+    <a href="#yard" data-go="4">Yard</a>
+  </nav>
+</header>
+
+<main id="walk">
+  <div class="stage" id="stage">
+    <canvas id="film" role="img" aria-label="A walk through a yellow and petrol-blue neighbourhood gym, from the street to the yard at the back"></canvas>
+    <div class="pin" id="pin" aria-hidden="true"><b></b></div>
+
+    <section class="dado" data-stop="0" aria-label="Street">
+      <h1>The door is the heaviest thing here.</h1>
+      <div class="side">
+        <p>Dehleez is a neighbourhood gym. Scroll, and you walk in.</p>
+        <button class="go" data-go="1" type="button">Come in</button>
+      </div>
+    </section>
+
+    <section class="dado" data-stop="1" aria-label="Front desk" inert>
+      <h2>The first week is free. Then pay your way.</h2>
+      <div class="pick" id="fee" role="group" aria-label="How you pay">
+        <button type="button" data-v="0" aria-pressed="true">Monthly</button>
+        <button type="button" data-v="1" aria-pressed="false">3 months</button>
+        <button type="button" data-v="2" aria-pressed="false">Yearly</button>
+      </div>
+      <div class="out" aria-live="polite">
+        <p class="big" id="feeBig"></p><p id="feeTxt"></p>
+        <button class="go" data-go="2" type="button">To the hall</button>
+      </div>
+    </section>
+
+    <section class="dado" data-stop="2" aria-label="Main hall" inert>
+      <h2>When will you come?</h2>
+      <div class="pick" id="time" role="group" aria-label="Time of day">
+        <button type="button" data-v="0" aria-pressed="true">6 am</button>
+        <button type="button" data-v="1" aria-pressed="false">12 noon</button>
+        <button type="button" data-v="2" aria-pressed="false">8 pm</button>
+      </div>
+      <div class="out" aria-live="polite">
+        <p class="big" id="timeBig"></p><p id="timeTxt"></p>
+        <button class="go" data-go="3" type="button">To the dumbbells</button>
+      </div>
+    </section>
+
+    <section class="dado" data-stop="3" aria-label="Dumbbells" inert>
+      <h2>Which pair is yours?</h2>
+      <div class="pick" id="lift" role="group" aria-label="How long you have trained">
+        <button type="button" data-v="0" aria-pressed="true">I'm new</button>
+        <button type="button" data-v="1" aria-pressed="false">Some months</button>
+        <button type="button" data-v="2" aria-pressed="false">Some years</button>
+      </div>
+      <div class="out" aria-live="polite">
+        <p class="big" id="liftBig"></p><p id="liftTxt"></p>
+        <button class="go" data-go="4" type="button">Out to the yard</button>
+      </div>
+    </section>
+
+    <section class="dado last" data-stop="4" aria-label="Yard" inert>
+      <h2>Come for a free week.</h2>
+      <p class="msg" id="msg"></p>
+      <div class="out">
+        <button class="go" id="copy" type="button">Copy this message</button>
+        <p id="copied" aria-live="polite">Paste it to the gym on WhatsApp. This is a sample site, so nothing is sent.</p>
+      </div>
+    </section>
+  </div>
+  <div class="track" id="track"><i id="street"></i><i id="desk"></i><i id="hall"></i><i id="dumbbells"></i><i id="yard"></i></div>
+</main>
+
+<div class="after">
+  <section class="wrap floor">
+    <h2>Who is on the floor</h2>
+    <ul class="coaches">
+      <li><div class="slot">Coach photo</div><h3>[Coach name]</h3><p>Mornings, 5:30 to 11. Starts every new member.</p></li>
+      <li><div class="slot">Coach photo</div><h3>[Coach name]</h3><p>The women's hour, 11 to 1.</p></li>
+      <li><div class="slot">Coach photo</div><h3>[Coach name]</h3><p>Evenings, 4 to 10:30. Racks and barbells.</p></li>
+    </ul>
+  </section>
+  <section class="rules">
+    <div class="wrap">
+      <h2>Three house rules</h2>
+      <ol>
+        <li><b>Slippers stay at the door.</b> Bring clean shoes for the floor.</li>
+        <li><b>Put it back where you found it.</b> The next person needs the same pair.</li>
+        <li><b>Ask the coach.</b> It costs nothing, and it is what they are here for.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap visit" id="visit">
+    <h2>Find the yellow building</h2>
+    <dl>
+      <div><dt>Morning</dt><dd>5:30 to 11</dd></div>
+      <div><dt>Women's hour</dt><dd>11 to 1</dd></div>
+      <div><dt>Evening</dt><dd>4 to 10:30</dd></div>
+      <div><dt>Sunday</dt><dd>[Hours]</dd></div>
+    </dl>
+    <div class="where">
+      <p>[Street and landmark]<br>[Area, city]</p>
+      <p>[Phone or WhatsApp number]</p>
+      <button class="go" data-go="0" type="button">Walk through again</button>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap">
+      <p>A sample website by <a href="https://websitopedia.in/">Websitopedia</a>. Dehleez is a made-up name. The gym you walk through is a 3D model, not a real place, and the fees, hours and coaches are examples.</p>
+    </div>
+  </footer>
+</div>
+<script src="assets/js/site.js?v=1"></script>
+</body>
+</html>
