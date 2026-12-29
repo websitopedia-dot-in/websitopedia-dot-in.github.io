@@ -1764,6 +1764,33 @@ function gymDoor() {
   return holder;
 }
 
+function sandCrab() {
+  // The red crab from the sand letters game, waving on a round of beach with letter blocks and a shell, for the kids' game card.
+  const g = new THREE.Group(), red = matte(0xf02c12, 0.5), deep = matte(0xc02010, 0.5), belly = matte(0xffb08a, 0.6), white = matte(0xffffff, 0.25), black = matte(0x15122b, 0.2), sand = matte(0xf2cf92, 0.95), wet = matte(0xd9a968, 0.95), shell = matte(0xfffaf0, 0.35), B = -1.0;
+  turned(g, wet, [[0.001, B - 0.14], [1.2, B - 0.14], [1.3, B - 0.06], [1.24, B], [0.001, B]], 0, 48); turned(g, sand, [[0.001, B + 0.03], [0.8, B + 0.02], [1.16, B - 0.01]], 0, 48);
+  // letter blocks behind and beside it
+  const block = (ch, col, x, z, s, turn) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = col; c.fillRect(0, 0, 128, 128); c.fillStyle = '#fff'; c.fillRect(14, 14, 100, 100); c.fillStyle = '#1d1a3a'; c.font = '700 84px "Baloo Tammudu 2", "Noto Sans Telugu", "Baloo 2", "Noto Sans Devanagari", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const m = c.measureText(ch); c.fillText(ch, 64, 64 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const e = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), matte(0xffffff, 0.55, { map: tx })); e.position.set(x, B + s / 2 + 0.02, z); e.rotation.y = turn; g.add(e); return e;
+  };
+  block('A', '#1f9fff', -0.62, -0.42, 0.62, 0.3); block('3', '#ffb31a', 0.64, -0.46, 0.62, -0.25); block('B', '#e8125f', 0.02, -0.55, 0.62, 0.05).position.y += 0.6;
+  for (const [x, z, a] of [[-0.85, 0.42, 0.6], [0.92, 0.4, -0.5], [0.72, 0.68, 1.1]]) { const e = ball(g, shell, [x, B + 0.06, z], [0.13, 0.08, 0.09]); e.rotation.y = a; const q = ball(g, deep, [x, B + 0.13, z], [0.09, 0.016, 0.014]); q.rotation.y = a; }
+  // the crab
+  const crab = new THREE.Group(), body = new THREE.Group(), claws = []; ball(body, red, [0, 0.36, 0], [0.56, 0.32, 0.4]); ball(body, belly, [0, 0.29, 0.1], [0.42, 0.22, 0.34]);
+  const grin = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 8, 20, 2.5), black); grin.position.set(0, 0.42, 0.42); grin.rotation.z = Math.PI + 0.32; body.add(grin);
+  for (const s of [-1, 1]) {
+    rod(body, red, [s * 0.17, 0.58, 0.12], [s * 0.2, 0.86, 0.17], 0.045); ball(body, white, [s * 0.21, 0.94, 0.18], [0.15, 0.15, 0.15]); ball(body, black, [s * 0.2, 0.95, 0.3], [0.075, 0.08, 0.05]);
+    const c = new THREE.Group(); rod(c, red, [0, 0, 0], [s * 0.28, 0.2, 0.1], 0.08); ball(c, red, [s * 0.38, 0.36, 0.12], [0.2, 0.22, 0.13]); const f = new THREE.ConeGeometry(0.1, 0.32, 12); for (const [x, m, r] of [[0.3, red, 0.3], [0.5, deep, -0.35]]) { const e = new THREE.Mesh(f, m); e.position.set(s * x, 0.62, 0.12); e.rotation.z = s * r; c.add(e); }
+    c.position.set(s * 0.48, 0.36, 0.14); claws.push(c);
+    for (let i = 0; i < 3; i++) { const z = 0.18 - i * 0.2; rod(body, red, [s * 0.42, 0.28, z], [s * 0.74, 0.38, z * 1.6], 0.05); rod(body, deep, [s * 0.74, 0.38, z * 1.6], [s * 0.9, 0.02, z * 2.1], 0.045, 0.02); }
+  }
+  crab.add(weld(body)); claws.forEach((c) => crab.add(weld(c))); crab.position.set(0, B + 0.03, 0.42); crab.scale.setScalar(0.98);
+  const holder = new THREE.Group(); holder.add(weld(g), crab); holder.scale.setScalar(0.88); holder.position.y = 0.2; holder.userData.tilt = 0.24;
+  const run = (t) => { claws.forEach((c, i) => { c.rotation.z = (i ? 1 : -1) * 0.12 * (1 - Math.cos(t * 5 + i * 1.6)); }); crab.position.y = B + 0.03 + 0.05 * Math.abs(Math.sin(t * 2.5)); crab.rotation.z = 0.05 * Math.sin(t * 2.5); };
+  run(0); holder.userData.move = run;
+  return holder;
+}
+
 function hotelBell() {
   // A brass reception bell with a key card beside it, for the hotel site card.
   const g = new THREE.Group();
@@ -2088,9 +2115,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale, mushroom: openCap, gymdoor: gymDoor,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale, mushroom: openCap, gymdoor: gymDoor, crab: sandCrab,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35, mushroom: -0.3, gymdoor: -0.4 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35, mushroom: -0.3, gymdoor: -0.4, crab: -0.25 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -2105,7 +2132,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0, mushroom: 5.0, gymdoor: 5.0 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0, mushroom: 5.0, gymdoor: 5.0, crab: 5.0 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);

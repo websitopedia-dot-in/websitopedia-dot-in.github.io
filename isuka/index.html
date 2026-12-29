@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en" data-mode="start">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K', { allow_google_signals: false, allow_ad_personalization_signals: false }); // a page for small children: count visits, no ad features
+</script>
+<!-- /Google tag -->
+<meta charset="utf-8">
+<title>Isuka: sand letters game for kids | Websitopedia sample</title>
+<meta name="description" content="Sample 3D learning game by Websitopedia for children of about 3 to 6: draw letters and numbers in the sand with a finger, in English, Hindi and Telugu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b86b4">
+<link rel="canonical" href="https://websitopedia.in/isuka/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isuka: sand letters game for kids">
+<meta property="og:description" content="Draw letters and numbers in the sand, in English, Hindi and Telugu.">
+<meta property="og:url" content="https://websitopedia.in/isuka/">
+<meta property="og:image" content="https://websitopedia.in/isuka/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Isuka: sand letters game for kids, a 3D sample by Websitopedia">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/quicksand-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+</head>
+<body>
+<h1 class="sr">Isuka: draw letters and numbers in the sand</h1>
+<canvas id="beach" aria-hidden="true"></canvas><canvas id="flat" aria-hidden="true"></canvas>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<header>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-label="English">A</button><button type="button" data-lang="hi" aria-label="हिंदी, Hindi" lang="hi">अ</button><button type="button" data-lang="te" aria-label="తెలుగు, Telugu" lang="te">అ</button>
+  </div>
+  <div class="seg modes" role="group" aria-label="Game">
+    <button type="button" id="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 4-5 8-5 3 0 3 3 6 2M9 13l8.5-9a2 2 0 0 1 3 2.600L12 15l-4 1z"/></svg><span>Draw</span></button><button type="button" id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></svg><span>Find</span></button>
+  </div>
+  <div class="tools">
+    <button type="button" id="sound" class="round" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path class="on" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="m17 9.500 5 5m0-5-5 5"/></svg></button>
+    <button type="button" id="info" class="round" aria-label="For grown-ups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.600 2.500c-1.100.700-1.600 1.300-1.600 2.500M12 18v.100"/></svg></button>
+  </div>
+</header>
+
+<section id="start" aria-label="Choose a language">
+  <p>Draw letters and numbers in the sand with your finger</p>
+  <div>
+    <button type="button" data-lang="en"><b>ABC</b>English</button>
+    <button type="button" data-lang="hi" lang="hi"><b>अआइ</b>हिंदी</button>
+    <button type="button" data-lang="te" lang="te"><b>అఆఇ</b>తెలుగు</button>
+  </div>
+</section>
+
+<footer>
+  <p id="tip"></p>
+  <div id="opts" aria-label="Choices"></div>
+  <div class="row one">
+    <button type="button" id="prev" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div id="card"><button type="button" id="say"></button><button type="button" id="alt" aria-label="Other form"></button><button type="button" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/></svg><span>Show me</span></button><div id="dots" aria-hidden="true"></div></div>
+    <button type="button" id="next" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="row two"><div id="tabs" role="group" aria-label="Letters or numbers"></div><p id="voice"></p></div>
+  <div id="strip" role="group" aria-label="All letters"></div>
+</footer>
+
+<dialog id="about" lang="en" aria-labelledby="ab">
+  <button type="button" id="close" class="round" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="ab">For grown-ups</h2>
+  <p><strong>Draw:</strong> your child rubs a finger along the letter until every shell is gone. A toy whose name uses that letter comes out of the sand. “Show me” lets the crab finish it.</p>
+  <p><strong>Find:</strong> three blocks, one right answer. A wrong tap costs nothing.</p>
+  <p><strong>Good to know:</strong> the game teaches the shape and sound of a letter, not the order of its strokes. Show that with your own finger. “Aa” swaps capital and small letters, and ३ or ౩ swaps to Hindi or Telugu digits.</p>
+  <p><strong>Voice:</strong> it uses the voices on this device. If Hindi or Telugu is silent on Android, open Settings, search for “Text-to-speech”, choose Install voice data and pick the language.</p>
+  <p><strong>Privacy:</strong> no ads and no sign-in. Finished letters are remembered only in this browser. Google Analytics counts visits to this page, with its ad features switched off.</p>
+  <p class="by">A sample by <a href="https://websitopedia.in/">Websitopedia</a>. Isuka (ఇసుక) is Telugu for sand.</p>
+</dialog>
+<noscript><p class="nos">This game needs JavaScript.</p></noscript>
+<script src="assets/js/game.min.js?v=1"></script>
+</body>
+</html>
