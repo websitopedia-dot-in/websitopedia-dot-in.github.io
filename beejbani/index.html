@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CTXTHWFW3K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CTXTHWFW3K');
+</script>
+<!-- /Google tag -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beejbani · Oil seeds 2D website | Websitopedia sample</title>
+<meta name="description" content="Sample 2D animated website by Websitopedia for a made-up oil seeds company in Mithila, Bihar. A painted wall of creatures holds mustard, linseed and sesame, in English and Hindi.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Websitopedia">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Beejbani · Oil seeds 2D website | Websitopedia sample">
+<meta property="og:description" content="A painted wall where a tortoise, a peacock and an elephant carry the pages. A sample website by Websitopedia for a made-up oil seeds company.">
+<meta property="og:url" content="https://websitopedia.in/beejbani/">
+<link rel="canonical" href="https://websitopedia.in/beejbani/">
+<meta property="og:image" content="https://websitopedia.in/beejbani/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beejbani: mustard, linseed and sesame, a 2D animated website by Websitopedia">
+<meta name="theme-color" content="#1f2487">
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jaini&family=Yatra+One&family=Mukta:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main id="wall">
+<canvas id="c" aria-hidden="true"></canvas>
+<header><a class="brand" href="#home" aria-label="Beejbani, home"><span lang="hi">बीजबनी</span> Beejbani</a>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button></div></header>
+
+<section id="p-home" aria-labelledby="h-home">
+<h1 id="h-home" tabindex="-1"><span class="e">Beejbani</span><span class="h" lang="hi">बीजबनी</span></h1>
+<p class="big"><span class="e">Three oil seeds from Mithila</span><span class="h" lang="hi">मिथिला के तीन तिलहन</span></p>
+<p><span class="e">Beej is seed. Bani is borrowed from Madhubani, the honey forest. Dip the brush in a flower:</span><span class="h" lang="hi">बीज यानी दाना। बनी मधुबनी से लिया है, यानी मधु का वन। कूची को किसी फूल में डुबोइए:</span></p>
+<div class="pots" role="group" data-e="Flower colour" data-h="फूल का रंग"><button type="button" data-pick="seed=sarson"><i></i><span class="e">Sarson</span><span class="h" lang="hi">सरसों</span></button><button type="button" data-pick="seed=tisi"><i></i><span class="e">Tisi</span><span class="h" lang="hi">तीसी</span></button><button type="button" data-pick="seed=til"><i></i><span class="e">Til</span><span class="h" lang="hi">तिल</span></button></div>
+<p class="tiny"><span class="e">Sample by <a href="https://websitopedia.in/">Websitopedia</a>. The company is made up.</span><span class="h" lang="hi"><a href="https://websitopedia.in/">Websitopedia</a> का नमूना। कंपनी काल्पनिक है।</span></p>
+</section>
+
+<section id="p-seeds" aria-labelledby="h-seeds">
+<h2 id="h-seeds" tabindex="-1"><span class="e">Look closer</span><span class="h" lang="hi">पास से देखिए</span></h2>
+<div class="pots" role="group" data-e="Seed" data-h="बीज"><button type="button" data-pick="seed=sarson"><i></i><span class="e">Sarson</span><span class="h" lang="hi">सरसों</span></button><button type="button" data-pick="seed=tisi"><i></i><span class="e">Tisi</span><span class="h" lang="hi">तीसी</span></button><button type="button" data-pick="seed=til"><i></i><span class="e">Til</span><span class="h" lang="hi">तिल</span></button></div>
+<div class="seg" role="group" data-e="Part of the plant" data-h="पौधे का हिस्सा"><button type="button" data-pick="part=flower"><span class="e">Flower</span><span class="h" lang="hi">फूल</span></button><button type="button" data-pick="part=pod"><span class="e">Pod</span><span class="h" lang="hi">फली</span></button><button type="button" data-pick="part=seed"><span class="e">Seed</span><span class="h" lang="hi">दाना</span></button></div>
+<p class="say four" id="seed-t" aria-live="polite"></p>
+</section>
+
+<section id="p-year" aria-labelledby="h-year">
+<h2 id="h-year" tabindex="-1"><span class="e">Twelve feathers, twelve months</span><span class="h" lang="hi">बारह पंख, बारह महीने</span></h2>
+<div class="rng"><button type="button" id="m-less" data-e="Month before" data-h="पिछला महीना">‹</button><label class="mon" for="month" id="month-o"></label><button type="button" id="m-more" data-e="Next month" data-h="अगला महीना">›</button><input id="month" type="range" min="0" max="11" step="1" data-e="Month" data-h="महीना"></div>
+<ul class="crops" aria-live="polite"><li><i class="sarson"></i><b><span class="e">Sarson</span><span class="h" lang="hi">सरसों</span></b><span id="st-sarson"></span></li><li><i class="tisi"></i><b><span class="e">Tisi</span><span class="h" lang="hi">तीसी</span></b><span id="st-tisi"></span></li><li><i class="til"></i><b><span class="e">Til</span><span class="h" lang="hi">तिल</span></b><span id="st-til"></span></li></ul>
+<p class="tiny"><span class="e">Usual months in Bihar. Rain can shift them.</span><span class="h" lang="hi">बिहार के आम महीने। बारिश से बदल सकते हैं।</span></p>
+</section>
+
+<section id="p-clean" aria-labelledby="h-clean">
+<h2 id="h-clean" tabindex="-1"><span class="e">Toss the bamboo tray</span><span class="h" lang="hi">सूप में फटकिए</span></h2>
+<div class="pots" role="group" data-e="Seed" data-h="बीज"><button type="button" data-pick="seed=sarson"><i></i><span class="e">Sarson</span><span class="h" lang="hi">सरसों</span></button><button type="button" data-pick="seed=tisi"><i></i><span class="e">Tisi</span><span class="h" lang="hi">तीसी</span></button><button type="button" data-pick="seed=til"><i></i><span class="e">Til</span><span class="h" lang="hi">तिल</span></button></div>
+<p class="say two" id="beat-t" aria-live="polite"></p>
+<button type="button" class="btn" id="toss"></button>
+<p class="say two" id="toss-t" aria-live="polite"></p>
+</section>
+
+<section id="p-order" aria-labelledby="h-order">
+<h2 id="h-order" tabindex="-1"><span class="e">Load the elephant</span><span class="h" lang="hi">हाथी पर लादिए</span></h2>
+<div class="pots" role="group" data-e="Seed" data-h="बीज"><button type="button" data-pick="seed=sarson"><i></i><span class="e">Sarson</span><span class="h" lang="hi">सरसों</span></button><button type="button" data-pick="seed=tisi"><i></i><span class="e">Tisi</span><span class="h" lang="hi">तीसी</span></button><button type="button" data-pick="seed=til"><i></i><span class="e">Til</span><span class="h" lang="hi">तिल</span></button></div>
+<div class="seg" role="group" data-e="Sack size" data-h="बोरी का वज़न"><button type="button" data-pick="kg=25"><span class="e">25 kg</span><span class="h" lang="hi">25 किलो</span></button><button type="button" data-pick="kg=50"><span class="e">50 kg</span><span class="h" lang="hi">50 किलो</span></button></div>
+<div class="step"><button type="button" id="q-less" data-e="One sack less" data-h="एक बोरी कम">−</button><p id="q-t" aria-live="polite"></p><button type="button" id="q-more" data-e="One sack more" data-h="एक बोरी और">+</button></div>
+<div class="two-up"><span class="ph"><span class="e">Your price</span><span class="h" lang="hi">आपके दाम</span></span><button type="button" class="btn" id="copy"></button></div>
+<p class="tiny" id="copy-t" aria-live="polite"></p>
+</section>
+
+<section id="p-ask" aria-labelledby="h-ask">
+<h2 id="h-ask" tabindex="-1"><span class="e">Tell the parrots</span><span class="h" lang="hi">तोतों को बताइए</span></h2>
+<div class="seg" role="group" data-e="Why you are here" data-h="आप किस लिए आए हैं"><button type="button" data-pick="who=sell"><span class="e">Sell seed</span><span class="h" lang="hi">बेचना है</span></button><button type="button" data-pick="who=buy"><span class="e">Buy seed</span><span class="h" lang="hi">ख़रीदना है</span></button><button type="button" data-pick="who=see"><span class="e">Visit</span><span class="h" lang="hi">देखना है</span></button></div>
+<button type="button" class="btn" id="copy2"></button>
+<ul class="phs"><li class="ph"><span class="e">Your phone and WhatsApp</span><span class="h" lang="hi">आपका फ़ोन और WhatsApp</span></li><li class="ph"><span class="e">Your hours</span><span class="h" lang="hi">आपका समय</span></li><li class="ph"><span class="e">Your address and map</span><span class="h" lang="hi">आपका पता और नक्शा</span></li></ul>
+<p class="tiny"><span class="e">The pictures are our own, in the spirit of Mithila’s painted walls. On a real site, a Madhubani artist’s work and name can go here.</span><span class="h" lang="hi">चित्र हमारे अपने हैं, मिथिला की चित्रित दीवारों से प्रेरित। असली साइट पर किसी मधुबनी कलाकार का काम और नाम आ सकता है।</span></p>
+</section>
+<p id="bubble" aria-live="polite" hidden></p>
+</main>
+<nav id="pond" aria-label="Pages">
+<a href="#home"><i></i><span class="e">Home</span><span class="h" lang="hi">घर</span></a><a href="#seeds"><i></i><span class="e">Seeds</span><span class="h" lang="hi">बीज</span></a><a href="#year"><i></i><span class="e">Year</span><span class="h" lang="hi">साल</span></a><a href="#clean"><i></i><span class="e">Clean</span><span class="h" lang="hi">सफ़ाई</span></a><a href="#order"><i></i><span class="e">Order</span><span class="h" lang="hi">ऑर्डर</span></a><a href="#ask"><i></i><span class="e">Ask</span><span class="h" lang="hi">पूछें</span></a>
+</nav>
+<script type="module" src="assets/js/ui.js?v=1"></script>
+</body>
+</html>
