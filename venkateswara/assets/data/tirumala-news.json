@@ -2,8 +2,27 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-28T03:16:49.182Z",
+ "fetchedAt": "2026-12-29T04:32:51.357Z",
  "items": [
+  {
+   "id": 342221,
+   "date": "2026-12-29",
+   "title": "Total pilgrims who had darshan on 27.12.2026: 82,019",
+   "summary": "Vaikunta Dwara Darshan on Day 9 · Total pilgrims who had darshan on 28.12.2026: 82,019 · Tonsures: 22,395 · Hundi kanukalu: 4.63 CR · Laddu sale… 3.94 Lac · Annaprasadam…2.31 Lac · Ashwini hospital…3,671 · Present…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 9",
+    "Total pilgrims who had darshan on 28.12.2026: 82,019",
+    "Tonsures: 22,395",
+    "Hundi kanukalu: 4.63 CR",
+    "Laddu sale… 3.94 Lac",
+    "Annaprasadam…2.31 Lac",
+    "Ashwini hospital…3,671",
+    "Present Situation on 29-12-2026:",
+    "Outside line adding at Gate no.42 – Silathoranam.",
+    "Approx. Darsan Time for Sarvadarshanam…15 -18 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-27-12-2026-82019/"
+  },
   {
    "id": 342217,
    "date": "2026-12-28",
@@ -126,23 +145,6 @@
     "Approx. Darsan Time for Sarvadarshanam (with out SSD Tokens)…18 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-21-12-2026-84410/"
-  },
-  {
-   "id": 341866,
-   "date": "2026-12-21",
-   "title": "Total pilgrims who had darshan on 20.12.2026: 79,070",
-   "summary": "Tonsures : 21,653 · Hundi kanukalu : 2.92CR · Laddu sale : 4.41Lac · Annaprasadam…2.36Lac · Ashwini hospital …3,227 · Present Situation on 21-12-2026: · Waiting Compartments…31 · Approx. Darshan Time…8 H.",
-   "lines": [
-    "Tonsures : 21,653",
-    "Hundi kanukalu : 2.92CR",
-    "Laddu sale : 4.41Lac",
-    "Annaprasadam…2.36Lac",
-    "Ashwini hospital …3,227",
-    "Present Situation on 21-12-2026:",
-    "Waiting Compartments…31",
-    "Approx. Darshan Time…8 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-20-12-2026-79070/"
   }
  ]
 }
