@@ -1,0 +1,53 @@
+@property --wall{syntax:'<color>';inherits:true;initial-value:#888}
+@property --fab{syntax:'<color>';inherits:true;initial-value:#888}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#888}
+@property --wood{syntax:'<color>';inherits:true;initial-value:#888}
+@property --paint{syntax:'<color>';inherits:true;initial-value:#888}
+@property --floor{syntax:'<color>';inherits:true;initial-value:#888}
+@property --floor2{syntax:'<color>';inherits:true;initial-value:#888}
+@property --tile{syntax:'<color>';inherits:true;initial-value:#888}
+@property --block{syntax:'<color>';inherits:true;initial-value:#888}
+@property --rug{syntax:'<color>';inherits:true;initial-value:#888}
+.rm{display:block;width:100%;height:100%;overflow:visible;font-family:"Anek Latin",sans-serif;transition:--wall .7s,--fab .7s,--acc .7s,--wood .7s,--paint .7s,--floor .7s,--floor2 .7s,--tile .7s,--block .7s,--rug .7s}
+.rm .poche{fill:var(--ink)}
+.rm .s{fill:none!important;stroke-linecap:round;stroke-linejoin:round}
+.rm .sh{fill:#140d12;opacity:.13}
+.rm .shine{opacity:.4}
+.rm .ln{opacity:0;transition:opacity .6s}
+.rm .col{transition:opacity .6s}
+.rm[data-mode=line] .ln,.rm[data-mode=split] .ln,.rm.pick .ln{opacity:1}
+.rm .ln :is(rect,path,ellipse,circle):not(.on){fill:var(--sheet,#fff)!important;stroke:var(--ink)!important;stroke-width:1px!important;vector-effect:non-scaling-stroke}
+.rm .ln .s:not(.on){fill:none!important}
+.rm .ln :is(.tx:not(.on),.lit,.night){display:none}
+.rm .ln .dash:not(.on){stroke-dasharray:4 3;fill:none!important}
+.rm .ln text{fill:var(--ink)!important}
+.rm.pick .ln :is(rect,path,ellipse):not(.on){stroke-opacity:.45}
+.rm.pick .ln .on:not(.tx,.s){stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke}
+.rm .col .lo{display:none}
+.rm .lit,.rm .night{opacity:0;transition:opacity .9s}
+.rm .eve{opacity:0;transition:opacity .9s;pointer-events:none}
+.rm .dark{fill:#241a3c;fill-opacity:.66;mix-blend-mode:multiply}
+.rm .pool{mix-blend-mode:soft-light;opacity:.75}
+.rm.on .eve,.rm.on .lit,.rm.on .night{opacity:1}
+.rm .gap{fill:var(--sheet,#fff)}
+.rm .ow{fill:none;stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke}
+.rm .ow.leaf{stroke-width:2.5px}
+.rm .labs text,.rm .dm text{font-size:calc(13px*var(--u));font-weight:500;text-anchor:middle;fill:var(--ink)}
+.rm .labs text{paint-order:stroke;stroke:var(--sheet,#fff);stroke-width:calc(4px*var(--u));dominant-baseline:middle}
+.rm{pointer-events:none}
+.rm :is(.dims,.pdims){opacity:0;visibility:hidden;transition:opacity .4s}.rm :is(.dims,.pdims).see{opacity:1;visibility:visible}
+.rm .dm path{fill:none;stroke:var(--hot);stroke-width:1.25px;vector-effect:non-scaling-stroke}
+.rm .dm text{fill:var(--hot);font-weight:600;paint-order:stroke;stroke:var(--sheet,#fff);stroke-width:calc(4px*var(--u))}
+@media(prefers-reduced-motion:reduce){.rm,.rm *{transition:none!important}}
+.rm .po,.rm .ln .lo{opacity:var(--po,1)}
+.rm .t-pendant .po,.rm .dims .bare{display:none}
+.rm.bare .it:not(.t-window){display:none}
+.rm.bare :is(ellipse.tx,.wsh){display:none}
+.rm.bare .dims .bare{display:inline}.rm.bare .dims .own{display:none}
+.rm :is(ellipse.tx,.wsh){transition:opacity .6s}
+.rm.raw :is(ellipse.tx,.wsh){opacity:0}
+.rm .serv,.rm .skirt{transition:opacity .6s}.rm .serv{opacity:0}.rm.pipes .serv{opacity:1}.rm.pipes .skirt,.rm.notskirt .skirt{opacity:0}
+.rm.pick .ln{--sheet:#d5c9cc}
+.rm.pick.pale .ln .on:not(.tx,.s){stroke:var(--hot);stroke-width:2.2px}
+.rm .it.wait{opacity:0;translate:0 -14px}
+.rm.build .it{transition:opacity .45s,translate .45s}
