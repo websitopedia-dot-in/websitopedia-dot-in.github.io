@@ -1,6 +1,6 @@
 // Puts standard furniture into a room of any size (cm) and says what fits. Clearances follow common space-planning guides (see README).
 // cut: 1 = on the near side of the room, so it is behind you when you look at the main wall. src/test/layout.mjs checks every size.
-import { ROOMS } from './rooms.js?v=3';
+import { ROOMS } from './rooms.js?v=4';
 const cm = v => `${Math.round(v / 5) * 5} cm`, mt = v => v >= 200 ? `${(v / 100).toFixed(1)} m` : cm(v), IT = (t, i) => ({ t, x: 0, y: 0, z: 0, d: 2, h: 1, ...i });
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 // a table for six, its short end towards you, three chairs on each side: 230 cm wide with the chairs pulled out

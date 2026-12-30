@@ -31,7 +31,7 @@ main:focus{outline:none}
 [data-page=projects] .subs,[data-page=project] .subs{display:block}
 .subs a{display:block;font-size:16px;line-height:1.2;padding:5px 0;text-decoration:none}.subs a[aria-current]{font-weight:640;color:var(--hot)}
 .side .btn{margin-top:16px;justify-content:center;flex:none}
-.made-by{margin-top:auto;padding-top:18px;font-size:14px;line-height:1.35}
+.back.top{display:none}.made-by .back{display:block;font-size:14px;font-weight:600;margin:0 -20px 10px 0;white-space:nowrap;width:max-content}.made-by{margin-top:auto;padding-top:18px;font-size:14px;line-height:1.35}
 main,footer{margin-left:208px}
 
 .rmbox{position:relative;display:block}
@@ -142,7 +142,7 @@ textarea::placeholder{color:#5d6762}
 .place{margin-top:34px;max-width:70ch;font-size:16px}
 footer{border-top:1px solid var(--ink);padding:34px;display:grid;grid-template-columns:auto 1fr;gap:18px 60px;font-size:16px}
 footer b{font-weight:600}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:start;justify-self:end}footer nav a{padding:4px 0}
-footer .about{grid-column:1/-1;max-width:86ch}
+footer .about{grid-column:1/-1;max-width:86ch}footer .by{grid-column:1/-1}footer .by a{display:inline-block;padding:11px 18px;border:1px solid var(--ink);font-weight:600;text-decoration:none}footer .by a:is(:hover,:focus-visible){background:var(--ink);color:#fff}
 
 @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 main.in{animation:sweep .45s cubic-bezier(.5,0,.2,1)}
@@ -151,6 +151,7 @@ main.in{animation:sweep .45s cubic-bezier(.5,0,.2,1)}
 @media(min-width:1500px){.leg,.feat,.ways,.ask,.phead,.bar,.wall,.who,.kinds,.story,.roles,.enq,footer{padding-inline:56px}.pic{height:calc(100svh - 230px)}}
 @media(max-width:899px){
 main,footer{margin-left:0}
+.back.top{display:block;padding:7px 16px;background:var(--green,#1f4d3d);color:#fff;font-size:15px;font-weight:600;text-decoration:none}.made-by .back,.open .back.top{display:none}
 .side{position:sticky;inset:0 auto auto 0;width:auto;height:56px;padding:0 16px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--rule)}
 .logo svg{width:34px;height:34px}.logo b{font-size:23px}.logo small{margin-top:1px;font-size:13px;line-height:1.1}
 .burger{display:block;min-height:44px;min-width:72px;background:none;border:1px solid var(--ink);font-weight:560;padding:0 14px}

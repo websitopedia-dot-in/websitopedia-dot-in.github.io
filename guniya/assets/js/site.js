@@ -1,7 +1,7 @@
-import { DEFS } from './kit.js?v=3';
-import { Room, reduced, ROOMVIEW as RV, T } from './room.js?v=3';
-import { ROOMS, IDS, ft, size, sqft } from './rooms.js?v=3';
-import { layout } from './layout.js?v=3';
+import { DEFS } from './kit.js?v=4';
+import { Room, reduced, ROOMVIEW as RV, T } from './room.js?v=4';
+import { ROOMS, IDS, ft, size, sqft } from './rooms.js?v=4';
+import { layout } from './layout.js?v=4';
 const PREVIEW = document.body.hasAttribute('data-preview'), main = document.getElementById('main');
 const BASE = PREVIEW ? '' : document.body.dataset.page === 'home' ? '' : '../';
 const href = (k, s) => PREVIEW ? '#' + k + (s ? '-' + s : '') : BASE + k + '/' + (s ? '#' + s : '');

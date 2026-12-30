@@ -1,6 +1,6 @@
 // One room, drawn from the measurements in rooms.js. a = how far the plan has stood up: 0 flat on the table, 90 a straight front view.
 // A floor length y shows as y*cos(a) and a height z as z*sin(a), which is a true parallel projection at every step in between.
-import { K, FLAT, R, P, E, S, G, X, C } from './kit.js?v=3';
+import { K, FLAT, R, P, E, S, G, X, C } from './kit.js?v=4';
 export const T = 11, ROOMVIEW = 80; const rad = a => a * Math.PI / 180;
 K.block = i => ({ f: R(0, 0, i.w, i.h, 'block'), t: '' });
 K.trial = i => ({ f: '', t: R(0, 0, i.w, i.d, 'wall', 30) + S(`M0 0H${i.w}M0 0V${i.d}M${i.w / 2} 0V${i.d}M${i.w} 0V${i.d}`, 'line', 0, 4) + [0, 1].map(k => R(i.w * (.09 + k * .5), -3, i.w * .32, 6, 'acc') + R(i.w * (.12 + k * .5), i.d - 34, i.w * .26, 26, 'wood', 10, 2)).join('') });
