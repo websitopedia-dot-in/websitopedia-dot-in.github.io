@@ -2,16 +2,33 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-29T04:32:51.357Z",
+ "fetchedAt": "2026-12-30T03:18:58.298Z",
  "items": [
+  {
+   "id": 342240,
+   "date": "2026-12-30",
+   "title": "Total pilgrims who had darshan on 29.12.2026: 80,069",
+   "summary": "Vaikunta Dwara Darshan on Day 10 · Tonsures: 18,097 · Hundi kanukalu: 4.16 CR · Laddu sale… 4.43 Lac · Annaprasadam…2.25 Lac · Ashwini hospital…3,243 · Present Situation on 30-12-2026: · Waiting compartments …31 ·…",
+   "lines": [
+    "Vaikunta Dwara Darshan on Day 10",
+    "Tonsures: 18,097",
+    "Hundi kanukalu: 4.16 CR",
+    "Laddu sale… 4.43 Lac",
+    "Annaprasadam…2.25 Lac",
+    "Ashwini hospital…3,243",
+    "Present Situation on 30-12-2026:",
+    "Waiting compartments …31",
+    "Approx. Darsan Time for Sarvadarshanam…12 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-28-12-2026-80069/"
+  },
   {
    "id": 342221,
    "date": "2026-12-29",
-   "title": "Total pilgrims who had darshan on 27.12.2026: 82,019",
-   "summary": "Vaikunta Dwara Darshan on Day 9 · Total pilgrims who had darshan on 28.12.2026: 82,019 · Tonsures: 22,395 · Hundi kanukalu: 4.63 CR · Laddu sale… 3.94 Lac · Annaprasadam…2.31 Lac · Ashwini hospital…3,671 · Present…",
+   "title": "Total pilgrims who had darshan on 28.12.2026: 82,019",
+   "summary": "Vaikunta Dwara Darshan on Day 9 · Tonsures: 22,395 · Hundi kanukalu: 4.63 CR · Laddu sale… 3.94 Lac · Annaprasadam…2.31 Lac · Ashwini hospital…3,671 · Present Situation on 29-12-2026: · Outside line adding at Gate no.42…",
    "lines": [
     "Vaikunta Dwara Darshan on Day 9",
-    "Total pilgrims who had darshan on 28.12.2026: 82,019",
     "Tonsures: 22,395",
     "Hundi kanukalu: 4.63 CR",
     "Laddu sale… 3.94 Lac",
@@ -128,23 +145,6 @@
     "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…20 H."
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-22-12-2026-88961/"
-  },
-  {
-   "id": 341943,
-   "date": "2026-12-22",
-   "title": "Total pilgrims who had darshan on 21.12.2026: 84,410",
-   "summary": "Tonsures : 24,483 · Hundi kanukalu : 5.52 CR · Laddu sale..4.61 Lac · Annaprasadam…2.46Lac · Ashwini hospital …3,445 · Present Situation on 22-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
-   "lines": [
-    "Tonsures : 24,483",
-    "Hundi kanukalu : 5.52 CR",
-    "Laddu sale..4.61 Lac",
-    "Annaprasadam…2.46Lac",
-    "Ashwini hospital …3,445",
-    "Present Situation on 22-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darsan Time for Sarvadarshanam (with out SSD Tokens)…18 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-21-12-2026-84410/"
   }
  ]
 }
