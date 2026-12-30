@@ -38,13 +38,13 @@ export function bottle(c, p, level, { a = 0, surf = null, wave = 0, t = 0, cap =
   if (p.tin) {
     r(c, '#dfe5e6', -p.w, -p.h, p.w * 2, p.h, 5); r(c, '#b9c3c6', p.w - 16, -p.h, 16, p.h, 4); r(c, '#aab5b8', -p.w, -p.h, p.w * 2, 7, 3); r(c, '#aab5b8', -p.w, -7, p.w * 2, 7, 3); label(c, p, 1);
     r(c, '#8f9b9f', -p.w + 8, -p.h * .93, 9, p.h * .86, 4); r(c, OIL, -p.w + 9.5, -p.h * .08 - p.h * .84 * level, 6, p.h * .84 * level, 3);
-    s(c, '#7d898d', 5, `M-26 ${-p.h}Q0 ${-p.h - 26} 26 ${-p.h}`); r(c, '#8f9b9f', 30, -p.h - 9, 26, 10, 3); if (cap > .01) r(c, RED, 28, -p.h - 14 - (1 - cap) * 60, 30, 10, 3); c.restore(); return;
+    s(c, '#7d898d', 5, `M-26 ${-p.h}Q0 ${-p.h - 26} 26 ${-p.h}`); r(c, '#8f9b9f', 30, -p.h - 9, 26, 10, 3); if (cap > .01) r(c, RED, 28, -p.h - 14 - (1 - cap) * 26, 30, 10, 3); c.restore(); return;
   }
   const d = outline(p), g = P2(d); if (p.jar) s(c, 'rgba(255,255,255,.75)', 9, `M${p.nw + 6} ${-p.h + 12}Q${p.w + 22} ${-p.h + 8} ${p.w - 4} ${-p.h + p.nh + p.sh + 18}`);
   c.fillStyle = 'rgba(226,246,248,.42)'; c.fill(g); c.save(); c.clip(g); c.rotate(-a);
   const top = surf ?? -p.h * .93 * level; if (level > .004 || surf !== null) { c.fillStyle = OIL; c.beginPath(); c.moveTo(-400, 500); for (let x = -400; x <= 400; x += 14) c.lineTo(x, top + x * wave + Math.sin(x * .06 + t * 5) * Math.min(3, Math.abs(wave) * 26)); c.lineTo(400, 500); c.fill(); c.fillStyle = PALE; c.beginPath(); c.moveTo(-400, top - 400 * wave); c.lineTo(400, top + 400 * wave); c.lineTo(400, top + 400 * wave + 4); c.lineTo(-400, top - 400 * wave + 4); c.fill(); }
   c.rotate(a); r(c, 'rgba(226,120,0,.28)', p.w * .52, -p.h, p.w, p.h); c.restore(); if (!plain) { c.save(); c.clip(g); label(c, p); c.restore(); }
   c.save(); c.clip(g); for (const [y, h] of [[-.7, .21], [-.09, .05]]) r(c, 'rgba(255,255,255,.62)', -p.w * .82, p.h * y, p.w * .13, p.h * h, p.w * .07); c.restore(); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2.4; c.stroke(g);
-  r(c, '#eef6f6', -p.nw - 3, -p.h - 1, p.nw * 2 + 6, 6, 2); if (cap > .01) { r(c, RED, -p.nw - 4, -p.h - 15 - (1 - cap) * 70, p.nw * 2 + 8, 19, 4); r(c, '#ff7a5e', -p.nw - 1, -p.h - 13 - (1 - cap) * 70, 3, 14, 1.5); } c.restore();
+  r(c, '#eef6f6', -p.nw - 3, -p.h - 1, p.nw * 2 + 6, 6, 2); if (cap > .01) { r(c, RED, -p.nw - 4, -p.h - 15 - (1 - cap) * 30, p.nw * 2 + 8, 19, 4); r(c, '#ff7a5e', -p.nw - 1, -p.h - 13 - (1 - cap) * 30, 3, 14, 1.5); } c.restore();
 }
 export const smoke = (c, x, y, t, n, col, k = 1) => { for (let i = 0; i < n; i++) { const q = (t * .28 + i / n) % 1; c.globalAlpha = Math.sin(q * Math.PI) * .6; o(c, col, x + (rnd(i) - .5) * 130 * k + Math.sin(q * 6 + i) * 12, y - q * 150 * k, 8 + q * 22, 7 + q * 18); } c.globalAlpha = 1; };
