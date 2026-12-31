@@ -2,8 +2,25 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-30T03:18:58.298Z",
+ "fetchedAt": "2026-12-31T03:19:35.073Z",
  "items": [
+  {
+   "id": 342279,
+   "date": "2026-12-31",
+   "title": "Total pilgrims who had darshan on 30.12.2026: 84,085",
+   "summary": "Tonsures: 18,856 · Hundi kanukalu: 4.61 CR · Laddu sale..4.70Lac · Annaprasadam…1.93 Lac · Ashwini hospital …2,896 · Present Situation on 31-12-2026: · Waiting Compartments..06 · Approx. Darsan Time for Sarvadarshanam…",
+   "lines": [
+    "Tonsures: 18,856",
+    "Hundi kanukalu: 4.61 CR",
+    "Laddu sale..4.70Lac",
+    "Annaprasadam…1.93 Lac",
+    "Ashwini hospital …2,896",
+    "Present Situation on 31-12-2026:",
+    "Waiting Compartments..06",
+    "Approx. Darsan Time for Sarvadarshanam (with out SSD Tokens)…5 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-30-12-2026-84085/"
+  },
   {
    "id": 342240,
    "date": "2026-12-30",
@@ -128,23 +145,6 @@
     "Sitting time in compartments: 6 to 7 Hours (approx),"
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-23-12-2026-89195/"
-  },
-  {
-   "id": 341970,
-   "date": "2026-12-23",
-   "title": "Total pilgrims who had darshan on 22.12.2026: 88,961",
-   "summary": "Tonsures: 27,148 · Hundi kanukalu: 5.93 CR · Laddu sale… 4.21 Lac · Annaprasadam… 3.72 Lac · Ashwini hospital … 4,705 · Present Situation on 22-12-2026: · Waiting Compartments..Outside line at Silathoranam. · Approx…",
-   "lines": [
-    "Tonsures: 27,148",
-    "Hundi kanukalu: 5.93 CR",
-    "Laddu sale… 4.21 Lac",
-    "Annaprasadam… 3.72 Lac",
-    "Ashwini hospital … 4,705",
-    "Present Situation on 22-12-2026:",
-    "Waiting Compartments..Outside line at Silathoranam.",
-    "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…20 H."
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-22-12-2026-88961/"
   }
  ]
 }
