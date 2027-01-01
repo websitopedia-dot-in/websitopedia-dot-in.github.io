@@ -29,6 +29,13 @@ html{scroll-behavior:smooth}
 .phone{display:none!important}
 #bar{position:fixed;left:14px;bottom:14px;display:flex;gap:8px}
 #bar>*{background:#ffc02e;color:#3d0610;border-color:#ffc02e;padding:10px 12px;box-shadow:0 4px 18px #2a000899;text-decoration:none}
+#doors{position:fixed;inset:0;z-index:10;overflow:hidden;cursor:pointer;display:grid;place-items:center}
+#doors i{position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(circle at 50% 50%,#ffe391 0 7px,#b87400 8px 13px,#0000 14px) 0 0/76px 76px round,linear-gradient(90deg,#6d0c19,#a01726 50%,#6d0c19);border:12px solid #d9a02b;box-shadow:inset 0 0 0 5px #7a0f1c,inset 0 0 0 8px #ffd45e,inset 0 0 70px #2a0008;transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+#doors i:first-child{left:0}#doors i:nth-child(2){right:0}
+#doors div{position:relative;width:min(88%,390px);padding:30px 22px;background:#5a0a14;border:3px solid #ffd45e;border-radius:10px;box-shadow:0 10px 50px #1a0005;text-align:center;color:#fff6da;transition:opacity .35s}
+#doors p{font-size:18px}#doors h2{font:400 34px/1.15 "Rozha One",Ramabhadra,serif;color:#ffd45e;margin:6px 0 12px;overflow-wrap:anywhere}
+#doors button{margin-top:20px;width:100%;min-height:54px;font-size:18px;background:#ffc02e;border-color:#ffc02e}
+#doors.open{pointer-events:none}#doors.open i:first-child{transform:translateX(-101%)}#doors.open i:nth-child(2){transform:translateX(101%)}#doors.open div{opacity:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #stage{padding:16px;display:grid;place-items:center;align-content:center}
 #card{position:relative;width:min(100%,calc((100vh - 32px)*.5625));min-width:min(100%,300px);aspect-ratio:9/16}
@@ -66,7 +73,9 @@ body.compose form{display:flex;position:fixed;left:0;right:0;z-index:3;backgroun
 body.compose .pair{grid-template-columns:1fr 1fr;gap:10px}body.compose .pair label{line-height:1.3}
 body.compose #msg:empty{display:none}body.compose #msg{line-height:1.3;font-weight:600}
 .acts{display:grid!important;grid-template-columns:84px 1fr;gap:10px}}
-</style></head><body><main>
+</style></head><body>
+<div id="doors"><i></i><i></i><div><p lang="te">ఓం నమో వేంకటేశాయ</p><h2 id="who">You and Your Family</h2><p id="by">A New Year greeting for you</p><button type="button" id="enter">Tap to open the doors</button></div></div>
+<main>
 <div id="stage"><div id="card"><canvas id="c" width="1080" height="1920" role="img" aria-label="New Year 2027 greeting with Sri Venkateswara Swami"></canvas>
 <a id="site" href="https://websitopedia.in/" aria-label="Visit websitopedia.in"></a></div></div>
 <aside>
@@ -101,7 +110,15 @@ const P={x:190,y:440,w:700,h:850},NAME_Y=1490,still=matchMedia('(prefers-reduced
 const HAND={x:.374,y:.535},PAGE='https://websitopedia.in/newyear/',WISH='Heartfelt wishes on the occasion of the English New Year 2027. May Sri Venkateswara Swami bless everyone to live happily, peacefully and without any troubles this year, and shower his divine grace upon all.';
 // Names may hold letters of any language, spaces and . , & ' - ( ) only, so no phone numbers or web links
 const clean=v=>(v||'').replace(/[^\p{L}\p{M}\u200c\u200d .,&'()-]/gu,'').replace(/\s+/g,' ').slice(0,40);
-const S={to:clean(q.get('to')).trim()||'You and Your Family',from:clean(q.get('from')).trim(),wish:WISH,hx:HAND.x,hy:HAND.y,zoom:1};
+// Short links: a name in Telugu, Hindi etc. would fill the link with %E0%B0..., so such names travel as ?n=...
+// First byte = the script's block of 128 letters (0 = plain UTF-8), then one byte a letter; 0 parts the two names
+const b64=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function pack(to,from){const t=to+'\0'+from,o=[...t].map(x=>x.codePointAt(0)),hi=o.filter(c=>c>127&&c!==0x200c&&c!==0x200d),k=hi.length?hi[0]>>7:0;
+ if(k>0&&k<256&&hi.every(c=>c>>7===k))return b64([k,...o.map(c=>c===0x200c?1:c===0x200d?2:c>127?128|c&127:c)]);return b64([0,...new TextEncoder().encode(t)])}
+function unpack(v){try{const a=Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),k=a[0],r=a.slice(1);
+ return(k?[...r].map(c=>String.fromCodePoint(c===1?0x200c:c===2?0x200d:c>127?k*128+(c&127):c)).join(''):new TextDecoder().decode(r)).split('\0')}catch(e){return[]}}
+const sent=q.has('n')?unpack(q.get('n')):[q.get('to'),q.get('from')],sentTo=clean(sent[0]).trim(),sentFrom=clean(sent[1]).trim();
+const S={to:sentTo||'You and Your Family',from:sentFrom,wish:WISH,hx:HAND.x,hy:HAND.y,zoom:1};
 let img=null;
 const F='"Rozha One",Ramabhadra,serif',B='Mukta,Ramabhadra,sans-serif',T='Ramabhadra,serif';
 
@@ -177,10 +194,10 @@ document.fonts.addEventListener('loadingdone',change);
 if(still)draw(6);else requestAnimationFrame(loop);
 
 const first=S.to,say=m=>{$('msg').textContent=m;$('msg2').textContent=m};
-const link=()=>{const b=location.protocol==='https:'?location.origin+location.pathname:PAGE;return b+'?'+new URLSearchParams({to:clean($('to').value).trim(),from:clean($('from').value).trim()})};
-function update(){S.to=clean($('to').value).trim()||first;S.from=clean($('from').value).trim()||clean(q.get('from')).trim();change();
+const link=()=>{const b=location.protocol==='https:'?location.origin+location.pathname:PAGE;const t=clean($('to').value).trim(),f=clean($('from').value).trim();return b+'?'+(/^[ -~]*$/.test(t+f)?new URLSearchParams({to:t,from:f}):'n='+pack(t,f).replace(/[-_]$/,'$&&w=1'))};
+function update(){S.to=clean($('to').value).trim()||first;S.from=clean($('from').value).trim()||sentFrom;change();
  const t=clean($('to').value).trim(),f=clean($('from').value).trim();
- $('wa').href=$('wa2').href='https://wa.me/?text='+encodeURIComponent(`${t}, ${f} has sent you a New Year 2027 greeting with the blessings of Sri Venkateswara Swami \u{1F64F}\n\nTap to open:\n${link()}`)}
+ $('wa').href=$('wa2').href='https://wa.me/?text='+encodeURIComponent(`${t},\n\n${f} has sent you a New Year 2027 greeting with the blessings of Sri Venkateswara Swami \u{1F64F}\n\nTap to open:\n${link()}`)}
 // Phone keyboards compose each word, so the card follows every key; the box itself is tidied only once the word is finished
 const tidy=e=>{const v=clean(e.target.value);if(v!==e.target.value){e.target.value=v;say('Only letters can be used in names.')}update()};
 for(const k of['to','from']){$(k).addEventListener('input',e=>{say('');if(e.isComposing)update();else tidy(e)});$(k).addEventListener('compositionend',tidy)}
@@ -215,7 +232,11 @@ $('snd').onclick=()=>{if(!src)chant();else{if(!src.buffer){src=null;label()}else
 cv.onclick=()=>{if(!src)chant()};
 // Silent while the person is in another app, and continues when they come back
 document.addEventListener('visibilitychange',()=>{if(src)document.hidden?ac.suspend():ac.resume()});
-open();setTimeout(()=>{if(ac.state==='running'&&!src)chant()},300); // starts by itself only where the browser allows it
+// Temple doors: browsers need one tap before sound, so that tap opens the doors. Where sound is allowed at once they open by themselves.
+const doors=$('doors');$('who').textContent=S.to;if(sentFrom)$('by').textContent=sentFrom+' has sent you a New Year greeting';
+function enter(){if(doors.classList.contains('open'))return;doors.classList.add('open');chant();t0=performance.now()+500;setTimeout(()=>doors.remove(),1700)}
+doors.onclick=enter;
+try{open();const auto=()=>{if(ac.state==='running')enter()};ac.addEventListener('statechange',auto);setTimeout(auto,900)}catch(e){}
 $('replay').onclick=()=>{chant();$('stage').scrollIntoView()};
 // The Swami photo: keep a file named swami.jpg beside this page
 {const i=new Image;i.onload=()=>{img=i;change();replay()};i.src='swami.jpg'}
