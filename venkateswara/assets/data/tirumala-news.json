@@ -2,8 +2,25 @@
  "source": "news.tirumala.org",
  "sourceName": "Tirumala Tirupati Devasthanams",
  "category": "https://news.tirumala.org/category/breaking-news/",
- "fetchedAt": "2026-12-31T03:19:35.073Z",
+ "fetchedAt": "2027-01-01T13:31:21.598Z",
  "items": [
+  {
+   "id": 342333,
+   "date": "2027-01-01",
+   "title": "Total pilgrims who had darshan on 31.12.2026: 63,539",
+   "summary": "Tonsures: 24,602 · Hundi kanukalu: 4.78 CR · Laddu sale..3.53 Lac · Annaprasadam…1.68 Lac · Ashwini hospital …2,505 · Present Situation on 01-01-2027: · Waiting Compartments.. outside liner at Silathoranam · Approx…",
+   "lines": [
+    "Tonsures: 24,602",
+    "Hundi kanukalu: 4.78 CR",
+    "Laddu sale..3.53 Lac",
+    "Annaprasadam…1.68 Lac",
+    "Ashwini hospital …2,505",
+    "Present Situation on 01-01-2027:",
+    "Waiting Compartments.. outside liner at Silathoranam",
+    "Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)…12 -18 H."
+   ],
+   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-31-12-2026-63539/"
+  },
   {
    "id": 342279,
    "date": "2026-12-31",
@@ -126,25 +143,6 @@
     "Present Situation on 25-12-2026: Outside line adding at Pachikalva Gangamma Circle"
    ],
    "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-24-12-2026-80390/"
-  },
-  {
-   "id": 342007,
-   "date": "2026-12-24",
-   "title": "Total pilgrims who had darshan on 23.12.2026: 89,195",
-   "summary": "Vaikunta Dwara Darshan on Day 4 · Tonsures: 29,030 · Hundi kanukalu: 4.01 CR · Laddu sale… 4.51 Lac · Annaprasadam… 3.96 Lac · Ashwini hospital… 4,355 · Present Situation on 24-12-2026: · Waiting Compartments… Outside…",
-   "lines": [
-    "Vaikunta Dwara Darshan on Day 4",
-    "Tonsures: 29,030",
-    "Hundi kanukalu: 4.01 CR",
-    "Laddu sale… 4.51 Lac",
-    "Annaprasadam… 3.96 Lac",
-    "Ashwini hospital… 4,355",
-    "Present Situation on 24-12-2026:",
-    "Waiting Compartments… Outside line",
-    "Silathoranam Gate No.65 to Free hall: 8 to 9 Hours (approx),",
-    "Sitting time in compartments: 6 to 7 Hours (approx),"
-   ],
-   "link": "https://news.tirumala.org/total-pilgrims-who-had-darshan-on-23-12-2026-89195/"
   }
  ]
 }
