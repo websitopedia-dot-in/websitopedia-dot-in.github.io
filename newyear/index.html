@@ -71,7 +71,6 @@ form a:not(.main){color:#5a0a14;font-weight:600}
 </form></main>
 <a id="go" href="#f">Send to family and friends</a>
 <button type="button" id="snd">Play chant</button>
-<audio id="au" src="chant.mp3" preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i),W=1080,H=1920,cv=$('c'),g=cv.getContext('2d'),q=new URLSearchParams(location.search);
 const P={x:190,y:440,w:700,h:850},NAME_Y=1490,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -164,14 +163,23 @@ const ready=()=>{for(const k of['from','to'])if(!clean($(k).value).trim()){say(k
 $('wa').onclick=e=>{if(!ready())e.preventDefault()};
 $('link').onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(link());say('Link copied.')}catch(e){say(link())}};
 $('f').onsubmit=e=>{e.preventDefault();if(ready())$('wa').click()};
-// Om Namo Venkatesaya with soft temple bells. Phones allow sound only after a tap, so a button (or a tap on the card) starts it.
-const au=$('au'),chant=()=>{au.currentTime=0;replay();return au.play()},fail=()=>say('The sound could not be played. Please check your internet and try again.');
-for(const e of['play','pause','ended'])au.addEventListener(e,()=>$('snd').textContent=au.paused?'Play chant':'Stop chant');
-$('snd').onclick=()=>au.paused?chant().catch(fail):au.pause();
-cv.onclick=()=>{if(au.paused)chant().catch(fail)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});
-au.play().then(replay,()=>{});
-$('replay').onclick=()=>{chant().catch(fail);$('stage').scrollIntoView()};
+// Om Namo Venkatesaya with temple bells, repeated without a gap. Phones allow sound only after a tap, so a button (or a tap on the card) starts it.
+// chant-loop.mp3 holds one 28.5 s round plus 1 s of the next, so the loop points sit inside the sound
+const ROUND=28.5,data=fetch('chant-loop.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+let ac,buf,src=null;
+const label=()=>$('snd').textContent=src?'Stop chant':'Play chant';
+function stop(){if(src){src.stop();src=null}label()}
+async function start(){replay();if(src)return;const me=src=ac.createBufferSource();label();
+ try{if(ac.state!=='running')await ac.resume();buf??=await ac.decodeAudioData((await data).slice(0))}catch(e){if(src===me)src=null;label();say('The sound could not be played. Please check your internet and open the page again.');return}
+ if(src!==me)return;me.buffer=buf;me.loop=true;me.loopStart=.3;me.loopEnd=.3+ROUND;me.connect(ac.destination);me.start()}
+function open(){if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)}}
+function chant(){open();return start()}
+$('snd').onclick=()=>{if(!src)chant();else{if(!src.buffer){src=null;label()}else stop()}};
+cv.onclick=()=>{if(!src)chant()};
+// Silent while the person is in another app, and continues when they come back
+document.addEventListener('visibilitychange',()=>{if(src)document.hidden?ac.suspend():ac.resume()});
+open();setTimeout(()=>{if(ac.state==='running'&&!src)chant()},300); // starts by itself only where the browser allows it
+$('replay').onclick=()=>{chant();$('stage').scrollIntoView()};
 const io=new IntersectionObserver(e=>$('go').classList.toggle('off',e[0].isIntersecting),{rootMargin:'0px 0px -90px'});io.observe($('f'));
 // The Swami photo: keep a file named swami.jpg beside this page
 {const i=new Image;i.onload=()=>{img=i;change();replay()};i.src='swami.jpg'}
