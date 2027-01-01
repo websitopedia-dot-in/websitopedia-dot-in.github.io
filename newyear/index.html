@@ -16,9 +16,10 @@ gtag('config','G-CTXTHWFW3K',{page_location:location.origin+location.pathname});
 <meta property="og:title" content="A New Year 2027 greeting for you">
 <meta property="og:description" content="Tap to receive the blessings of Sri Venkateswara Swami.">
 <meta property="og:url" content="https://websitopedia.in/newyear/">
-<meta property="og:image" content="https://websitopedia.in/newyear/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://websitopedia.in/newyear/preview.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-display: swap; font-weight: 400; src:url(fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format("woff2"); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; }
 @font-face { font-family: 'Rozha One'; font-style: normal; font-display: swap; font-weight: 400; src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+901-903, U+905-939, U+93C-94D, U+950-954, U+958-961, U+964-970, U+972, U+97D, U+200B-200D, U+2044, U+20B9, U+25CC; }
 @font-face { font-family: 'Rozha One'; font-style: normal; font-display: swap; font-weight: 400; src:url(fonts/rozha-one-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-107, U+10A-123, U+125-130, U+132-137, U+139-148, U+14A-151, U+154-17E, U+192, U+1FC-1FF, U+218-219, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+2020, U+20B9, U+2113; }
 @font-face { font-family: 'Rozha One'; font-style: normal; font-display: swap; font-weight: 400; src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-A9, U+AB-AC, U+AE-B9, U+BB-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
@@ -42,6 +43,7 @@ html{scroll-behavior:smooth}
 #doors i:first-child{left:0}#doors i:nth-child(2){right:0}
 #doors div{position:relative;width:min(88%,390px);padding:30px 22px;background:#5a0a14;border:3px solid #ffd45e;border-radius:10px;box-shadow:0 10px 50px #1a0005;text-align:center;color:#fff6da;transition:opacity .35s}
 #doors p{font-size:18px}#doors h2{font:400 34px/1.15 "Rozha One",Ramabhadra,serif;color:#ffd45e;margin:6px 0 12px;overflow-wrap:anywhere}
+#doors [lang=sa]{font:400 25px/1.4 "Tiro Devanagari Sanskrit",Mukta,serif}
 #doors button{margin-top:20px;width:100%;min-height:54px;font-size:18px;background:#ffc02e;border-color:#ffc02e}
 #doors.open{pointer-events:none}#doors.open i:first-child{transform:translateX(-101%)}#doors.open i:nth-child(2){transform:translateX(101%)}#doors.open div{opacity:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -82,7 +84,7 @@ body.compose .pair{grid-template-columns:1fr 1fr;gap:10px}body.compose .pair lab
 body.compose #msg:empty{display:none}body.compose #msg{line-height:1.3;font-weight:600}
 .acts{display:grid!important;grid-template-columns:84px 1fr;gap:10px}}
 </style></head><body>
-<div id="doors"><i></i><i></i><div><p lang="te">ఓం నమో వేంకటేశాయ</p><h2 id="who">You and Your Family</h2><p id="by">A New Year greeting for you</p><button type="button" id="enter">Tap to open the doors</button></div></div>
+<div id="doors"><i></i><i></i><div><p lang="sa">ॐ नमो वेङ्कटेशाय</p><h2 id="who">You and Your Family</h2><p id="by">A New Year greeting for you</p><button type="button" id="enter">Tap to open the doors</button></div></div>
 <main>
 <div id="stage"><div id="card"><canvas id="c" width="1080" height="1920" role="img" aria-label="New Year 2027 greeting with Sri Venkateswara Swami"></canvas>
 <a id="site" href="https://websitopedia.in/" aria-label="Visit websitopedia.in"></a></div></div>
@@ -128,7 +130,7 @@ function unpack(v){try{const a=Uint8Array.from(atob(v.replace(/-/g,'+').replace(
 const sent=q.has('n')?unpack(q.get('n')):[q.get('to'),q.get('from')],sentTo=clean(sent[0]).trim(),sentFrom=clean(sent[1]).trim();
 const S={to:sentTo||'You and Your Family',from:sentFrom,wish:WISH,hx:HAND.x,hy:HAND.y,zoom:1};
 let img=null;
-const F='"Rozha One",Ramabhadra,serif',B='Mukta,Ramabhadra,sans-serif',T='Ramabhadra,serif';
+const F='"Rozha One",Ramabhadra,serif',B='Mukta,Ramabhadra,sans-serif',T='"Tiro Devanagari Sanskrit","Rozha One",serif';
 
 function arch(c,o=0){const{x,y,w,h}=P,l=x-o,r=x+w+o,t=y-o,b=y+h+o,m=x+w/2;
  c.beginPath();c.moveTo(l,b);c.lineTo(l,t+210);c.bezierCurveTo(l,t+70,l+150,t+70,m-110,t+45);c.quadraticCurveTo(m-30,t+30,m,t-18);
@@ -165,9 +167,9 @@ function build(){const c=base.getContext('2d');let b=c.createLinearGradient(0,0,
  c.strokeStyle='#e88a00';for(let x=27;x<W;x+=57)leaf(c,x,18,92);
  for(let x=14,i=0;x<W+20;x+=44,i++)flower(c,x,20,28,i%2);
  for(const s of[0,1])for(let i=0;i<9;i++){const x=s?W-38:38;flower(c,x,66+i*46,27,i%2);if(i===8)leaf(c,x,66+i*46+18,80)}
- c.textAlign='center';c.fillStyle='#ffd45e';c.font=`46px ${T}`;c.fillText('ఓం నమో వేంకటేశాయ',540,182);
+ c.textAlign='center';c.fillStyle='#ffd45e';c.font=`60px ${T}`;c.fillText('ॐ नमो वेङ्कटेशाय',540,184);
  c.fillStyle='#fff6da';c.font=`96px ${F}`;c.fillText('Happy New Year 2027',540,292,900);
- c.fillStyle='#ffd45e';c.font=`50px ${T}`;c.fillText('నూతన సంవత్సర శుభాకాంక్షలు',540,372);
+ c.fillStyle='#ffd45e';c.font=`62px ${T}`;c.fillText('नूतनसंवत्सरस्य शुभाशयाः',540,374);
  if(mini){ // phone, while typing: only the Swami, the name and the sender, close together
   if(S.from.trim()){c.fillStyle='#fff6da';fit(c,'From '+S.from,F,1000,84);c.fillText('From '+S.from,540,1612)}dirty=false;return}
  c.fillStyle='#fff6da';let z=42,L;do{z-=2;c.font=`${z}px ${B}`;L=wrap(c,S.wish.trim(),z<40?940:860)}while(L.length*z*1.34>185&&z>22);let y=1562+z;for(const l of L){c.fillText(l,540,y);y+=z*1.34}
