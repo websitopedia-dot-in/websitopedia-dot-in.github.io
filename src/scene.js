@@ -1764,6 +1764,43 @@ function gymDoor() {
   return holder;
 }
 
+function houseKey() {
+  // The Adyanta card: the end of the walk. A brass house key on a ring with a teak tag and a vermilion tassel hangs from a peg on a lime-plaster wall, beside a small teak door that stands ajar. The key swings slowly; every few seconds the door swings open and shut.
+  const g = new THREE.Group(), brass = std(0xc99a3b, { roughness: 0.25, metalness: 1 }), teak = matte(0x8f5a34, 0.55), teakD = matte(0x5e361b, 0.5), lime = matte(0xefe8dc, 0.95), ver = matte(0xc4462f, 0.8), tur = matte(0xe0a526, 0.7), kohl = matte(0x2a211d, 0.6);
+  const box = (p, m, w, h, d, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); p.add(o); return o; };
+  const still = new THREE.Group(); g.add(still);
+  box(still, lime, 2.6, 2.4, 0.08, 0, 0, -0.5); box(still, kohl, 2.6, 0.08, 0.1, 0, -1.2, -0.45);
+  // the door in its frame, on the left
+  box(still, teakD, 0.08, 1.9, 0.14, -1.15, -0.2, -0.42); box(still, teakD, 0.08, 1.9, 0.14, -0.35, -0.2, -0.42); box(still, teakD, 0.88, 0.08, 0.14, -0.75, 0.79, -0.42);
+  box(still, kohl, 0.72, 1.8, 0.02, -0.75, -0.25, -0.455);
+  // the peg on the right
+  rod(still, teakD, [0.55, 0.7, -0.46], [0.55, 0.7, -0.3], 0.035);
+  weld(still);
+  const door = new THREE.Group(); door.position.set(-1.11, 0, -0.42); door.userData.free = true; g.add(door);
+  box(door, teak, 0.72, 1.82, 0.05, 0.36, -0.24, 0);
+  [[0.2, 0.25], [0.52, 0.25], [0.2, -0.55], [0.52, -0.55]].forEach(([x, y]) => box(door, teakD, 0.24, 0.6, 0.02, x, y, 0.03));
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) ball(door, brass, [0.1 + i * 0.26, -1.0 + j * 0.42, 0.035], [0.018, 0.018, 0.018]);
+  ball(door, brass, [0.64, -0.2, 0.05], [0.035, 0.035, 0.035]);
+  // the key: ring, bow, blade and teeth, a teak tag and a tassel, all swinging from the peg
+  const swing = new THREE.Group(); swing.position.set(0.55, 0.7, -0.32); g.add(swing);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.018, 10, 40), brass); ring.position.y = -0.14; swing.add(ring);
+  const key = new THREE.Group(); key.position.y = -0.3; swing.add(key); key.rotation.z = 0.05;
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 12, 36), brass); bow.position.y = -0.1; key.add(bow);
+  rod(key, brass, [0, -0.2, 0], [0, -0.95, 0], 0.03, 0.03, 12);
+  [[-0.72, 0.09], [-0.8, 0.06], [-0.88, 0.1]].forEach(([y, w]) => box(key, brass, w, 0.05, 0.04, w / 2 + 0.02, y, 0));
+  const tag = new THREE.Group(); tag.position.set(-0.08, -0.26, 0.02); tag.rotation.z = 0.5; swing.add(tag);
+  box(tag, teak, 0.2, 0.34, 0.03, 0, -0.18, 0); box(tag, tur, 0.12, 0.03, 0.035, 0, -0.1, 0); box(tag, ver, 0.12, 0.03, 0.035, 0, -0.26, 0);
+  const tas = new THREE.Group(); tas.position.set(0.1, -0.2, 0.03); swing.add(tas);
+  rod(tas, ver, [0, 0, 0], [0, -0.18, 0], 0.012); turned(tas, ver, [[0.001, -0.5], [0.06, -0.48], [0.05, -0.3], [0.02, -0.2], [0.001, -0.18]], 0, 16);
+  const holder = new THREE.Group(); holder.add(g); g.position.y = 0.05;
+  const move = (t) => {
+    swing.rotation.z = Math.sin(t * 1.6) * 0.16; swing.rotation.x = Math.sin(t * 1.1) * 0.05; tas.rotation.z = Math.sin(t * 1.6 - 0.6) * 0.2;
+    const u = t % 6, o = u < 2 ? 0 : u < 3 ? (1 - Math.cos((u - 2) * Math.PI)) / 2 : u < 4.2 ? 1 : u < 5.2 ? (1 + Math.cos((u - 4.2) * Math.PI)) / 2 : 0;
+    door.rotation.y = -0.25 - o * 0.9;
+  };
+  move(0); holder.userData.move = move; return holder;
+}
+
 function jointCabinet() {
   // A kitchen cabinet for the Sandhi card: a plywood box with sage doors, steel handles and a grey stone top, under a wall cabinet. Every few seconds it comes apart at its joints, holds, and snaps back together with a small bounce.
   const g = new THREE.Group(), ply = matte(0xe0b36c, 0.75), sage = matte(0x9fb39a, 0.6), stone = matte(0x70747c, 0.5), steel = std(0xc3c9cf, { roughness: 0.35, metalness: 0.5 }), dark = matte(0x36404f, 0.6), wall = matte(0xe7e1d6, 0.9), floor = matte(0xd9c4a0, 0.85), tile = matte(0xeeebe4, 0.9), teal = matte(0x23907f, 0.5);
@@ -2350,9 +2387,9 @@ function start() {
   const wheels = [];
   const builders = {
     monitor, code: codeBrackets, server: () => serverStack(leds), megaphone,
-    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale, mushroom: openCap, gymdoor: gymDoor, crab: sandCrab, oilpour: oilPour, pantry: kitchenPantry, room: planRoom, lined: linedDoor, lift: liftDoors, awake: wakefulHospital, stage: turningStage, bidri: bidriVase, joint: jointCabinet,
+    taxi: () => taxi(wheels), gallery, plus: plusSign, coin: rupeeCoin, bottle: serumBottle, wheat: wheatSheaf, laddu: ladduThali, diya, pod: peaPod, chilli: chilliPair, maize: maizeCob, jar: legumeJar, tee: teeShirt, can: sodaCan, combine: combineHarvester, ring: diamondRing, bell: hotelBell, heart: clinicHeart, cup: coffeeCup, tree: castingTree, dumbbell: gymDumbbell, crane: towerCrane, ship: containerShip, hut: beachHut, plot: plotFlag, sprout: bookSprout, hill: cloudHill, waterjar: waterJar, cake: cutCake, gift: giftScreen, nethouse: netHouse, wok: wokFlame, burger: crispBurger, tubes: bloodTubes, seat: cinemaSeat, gullak: clayGullak, gola: bambooGola, earth: earthBlock, cotton: cottonBoll, mill: millStone, lion: grainLion, paddy: riceLand, sarus: sarusCrane, cattle: fodderCow, cashew: cashewBranch, akhra: akhraCircle, squares: farmSquares, scale: leafScale, mushroom: openCap, gymdoor: gymDoor, crab: sandCrab, oilpour: oilPour, pantry: kitchenPantry, room: planRoom, lined: linedDoor, lift: liftDoors, awake: wakefulHospital, stage: turningStage, bidri: bidriVase, joint: jointCabinet, housekey: houseKey,
   };
-  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35, mushroom: -0.3, gymdoor: -0.4, crab: -0.25, oilpour: -0.42, pantry: -0.42, room: -0.3, lined: -0.32, lift: -0.32, awake: -0.3, stage: 0, bidri: -0.2, joint: -0.55 };
+  const baseTurn = { monitor: -0.35, code: 0.3, server: -0.5, megaphone: -0.4, taxi: -0.6, gallery: 0.25, plus: 0.5, coin: -0.45, bottle: -0.4, wheat: -0.3, laddu: -0.4, diya: -0.5, pod: -0.4, chilli: -0.4, maize: -0.4, jar: -0.4, tee: -0.4, can: -0.4, combine: -0.55, ring: -0.3, bell: -0.35, heart: -0.3, cup: -0.3, tree: -0.3, dumbbell: -0.4, crane: -0.45, ship: -0.55, hut: -0.5, plot: -0.5, sprout: -0.4, hill: -0.4, waterjar: -0.4, cake: -0.35, gift: -0.35, nethouse: -0.45, wok: 0.35, burger: -0.35, tubes: -0.3, seat: -0.45, gullak: -0.3, gola: -0.35, earth: -0.5, cotton: -0.35, mill: -0.5, lion: -0.3, paddy: -0.3, sarus: -0.35, cattle: -0.35, cashew: -0.3, akhra: -0.3, squares: -0.65, scale: -0.35, mushroom: -0.3, gymdoor: -0.4, crab: -0.25, oilpour: -0.42, pantry: -0.42, room: -0.3, lined: -0.32, lift: -0.32, awake: -0.3, stage: 0, bidri: -0.2, joint: -0.55, housekey: -0.35 };
   const slots = [];
   document.querySelectorAll('[data-3d]').forEach((el, i) => {
     const kind = el.getAttribute('data-3d');
@@ -2367,7 +2404,7 @@ function start() {
     const pivot = new THREE.Group();
     pivot.add(obj);
     s.add(pivot);
-    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0, mushroom: 5.0, gymdoor: 5.0, crab: 5.0, oilpour: 5.0, pantry: 5.2, room: 5.7, lined: 5.8, lift: 5.6, awake: 5.5, stage: 5.6, bidri: 5.8, joint: 5.4 }[kind];
+    const dist = { monitor: 4.8, code: 4.6, server: 4.9, megaphone: 4.7, taxi: 4.3, gallery: 4.7, plus: 5.0, coin: 5.0, bottle: 4.9, wheat: 5.0, laddu: 5.0, diya: 5.0, pod: 5.0, chilli: 5.0, maize: 5.0, jar: 5.0, tee: 5.0, can: 5.0, combine: 5.0, ring: 5.0, bell: 5.0, heart: 5.0, cup: 5.0, tree: 5.0, dumbbell: 5.0, crane: 5.0, ship: 5.0, hut: 5.0, plot: 5.0, sprout: 5.0, hill: 5.0, waterjar: 5.0, cake: 5.0, gift: 5.0, nethouse: 5.0, wok: 5.0, burger: 5.0, tubes: 5.0, seat: 5.0, gullak: 5.0, gola: 5.0, earth: 5.0, cotton: 5.0, mill: 5.0, lion: 5.0, paddy: 5.0, sarus: 5.5, cattle: 5.0, cashew: 5.0, akhra: 5.0, squares: 5.0, scale: 5.0, mushroom: 5.0, gymdoor: 5.0, crab: 5.0, oilpour: 5.0, pantry: 5.2, room: 5.7, lined: 5.8, lift: 5.6, awake: 5.5, stage: 5.6, bidri: 5.8, joint: 5.4, housekey: 5.4 }[kind];
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, dist * 0.12, dist);
     cam.lookAt(0, kind === 'taxi' ? 0.15 : 0, 0);
