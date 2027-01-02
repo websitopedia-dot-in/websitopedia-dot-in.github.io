@@ -28,7 +28,7 @@ html{scroll-behavior:smooth}
 #stage{padding:16px;display:grid;place-items:center;align-content:center}
 #card{position:relative;width:min(100%,calc((100vh - 32px)*.5625));min-width:min(100%,300px);aspect-ratio:9/16}
 canvas{display:block;width:100%;height:100%;border-radius:10px}
-#site{position:absolute;left:22%;right:22%;bottom:.3%;height:4.6%;border-radius:8px}
+#site{position:absolute;left:22%;right:22%;bottom:0;height:3.6%;border-radius:8px}
 #site:hover{background:#ffd45e22}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 aside{background:#ffc02e;padding:28px 24px;display:flex;flex-direction:column;gap:14px}form,#more{display:flex;flex-direction:column;gap:14px}.pair{display:grid;gap:14px}
@@ -97,10 +97,10 @@ body.compose #msg:empty{display:none}body.compose #msg{line-height:1.3;font-weig
 <a id="wa2" class="btn phone" href="#f" role="button">వాట్సాప్‌లో పంపండి</a></div>
 <script>{
 const $=i=>document.getElementById(i),W=1080,H=1920,cv=$('c'),g=cv.getContext('2d'),q=new URLSearchParams(location.search);
-const P={x:190,y:440,w:700,h:850},NAME_Y=1490,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P={x:190,y:440,w:700,h:790},NAME_Y=1412,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- Settings ----
 // HAND: where the rays start inside gomatha.jpg. x: 0 = left edge, 1 = right edge. y: 0 = top, 1 = bottom.
-const HAND={x:.701,y:.292},PAGE='https://websitopedia.in/gomatha/',WISH='గోమాతల ఆశీస్సులతో మీకు, మీ కుటుంబ సభ్యులకు ఆయురారోగ్యాలు, సుఖసంతోషాలు, సిరిసంపదలు కలగాలని మనస్ఫూర్తిగా కోరుకుంటున్నాను.';
+const HAND={x:.701,y:.292},PAGE='https://websitopedia.in/gomatha/',WISH='గోమాతల ఆశీస్సులతో మీకు, మీ కుటుంబ సభ్యులకు ఆయురారోగ్యాలు, సుఖసంతోషాలు, సిరిసంపదలు కలగాలని మనస్ఫూర్తిగా కోరుకుంటున్నాము.';
 // Names may hold letters of any language, spaces and . , & ' - ( ) only, so no phone numbers or web links
 const clean=v=>(v||'').replace(/[^\p{L}\p{M}\u200c\u200d .,&'()-]/gu,'').replace(/\s+/g,' ').slice(0,40);
 // Short links: a name in Telugu, Hindi etc. would fill the link with %E0%B0..., so such names travel as ?n=...
@@ -153,14 +153,24 @@ function build(){const c=base.getContext('2d');let b=c.createLinearGradient(0,0,
  c.fillStyle='#fff6da';fit(c,'గోమాతల ఆశీస్సులు',T,860,112);c.fillText('గోమాతల ఆశీస్సులు',540,338);
  
  if(mini){ // phone, while typing: only Gomatha, the name and the sender, close together
-  if(S.from.trim()){c.fillStyle='#fff6da';fit(c,'– '+S.from,F,1000,84);c.fillText('– '+S.from,540,1620)}dirty=false;return}
- c.fillStyle='#fff6da';let z=42,L;do{z-=2;c.font=`${z}px ${B}`;L=wrap(c,S.wish.trim(),z<40?940:860)}while(L.length*z*1.5>185&&z>22);let y=1562+z;for(const l of L){c.fillText(l,540,y);y+=z*1.5}
- if(S.from.trim()){c.fillStyle='#ffd45e';fit(c,S.from,F,800,54);c.fillText(S.from,540,y+22)}
- c.fillStyle='#fff6da';c.font=`600 40px ${B}`;c.fillText('websitopedia.in',540,1884);const w=c.measureText('websitopedia.in').width;c.fillRect(540-w/2,1895,w,3);
+  if(S.from.trim()){c.fillStyle='#fff6da';fit(c,'– '+S.from,F,1000,84);c.fillText('– '+S.from,540,1548)}dirty=false;return}
+ c.fillStyle='#fff6da';let z=38,L;do{z-=2;c.font=`${z}px ${B}`;L=wrap(c,S.wish.trim(),z<34?940:860)}while(L.length*z*1.5>170&&z>22);let y=1480+z;for(const l of L){c.fillText(l,540,y);y+=z*1.5}
+ if(S.from.trim()){c.fillStyle='#ffd45e';fit(c,S.from,F,800,54);c.fillText(S.from,540,y+14)}
+ c.fillStyle='#fff6da';c.font=`600 34px ${B}`;c.fillText('websitopedia.in',540,1898);const w=c.measureText('websitopedia.in').width;c.fillRect(540-w/2,1907,w,3);
  dirty=false}
 
 const rnd=i=>{const v=Math.sin(i*127.1)*43758.5;return v-Math.floor(v)},cl=v=>Math.min(1,Math.max(0,v)),ease=v=>1-(1-v)**3;
-function draw(t){if(dirty)build();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(base,0,0);
+// Closing blessing: petals fall, the folded hands part and the words open between them, then a light passes over them now and then
+const JAI='జై శ్రీమన్నారాయణ',JY=1806;
+function petals(t){for(let i=0;i<46;i++){const v=.085+.05*rnd(i+3),s=(t-3.2)*v-rnd(i+51)*.4;if(s<0)continue;const u=s%1,x=40+rnd(i+17+Math.floor(s)*7)*1000+Math.sin(u*9+i)*36,y=70+u*1830,z=13+10*rnd(i+5),q=t*(1+rnd(i))+i;
+  g.save();g.translate(x,y);g.rotate(q);g.scale(1,.35+.65*Math.abs(Math.cos(q*1.3)));g.globalAlpha=.9*Math.min(1,u*8,(1-u)*6);g.fillStyle=['#ff9d1f','#ffc02e','#f0701a'][i%3];g.beginPath();g.moveTo(0,-z);g.bezierCurveTo(z,-z*.7,z*.8,z*.7,0,z);g.bezierCurveTo(-z*.8,z*.7,-z,-z*.7,0,-z);g.fill();g.restore()}}
+function blessing(t){const o=ease(cl((t-3.8)/1.6));if(o<=0)return;const size=fit(g,JAI,T,720,94),w=g.measureText(JAI).width,half=w/2*o;
+ g.save();g.globalCompositeOperation='lighter';g.translate(540,JY-28);g.scale((w/2+150)/200,.5);let b=g.createRadialGradient(0,0,0,0,0,200);b.addColorStop(0,`rgba(255,180,50,${(.34+.08*Math.sin(t*2))*o})`);b.addColorStop(1,'rgba(255,160,30,0)');g.fillStyle=b;g.fillRect(-200,-200,400,400);g.restore();
+ g.save();g.beginPath();g.rect(540-half-4,JY-110,2*half+8,170);g.clip();g.font=`${size}px ${T}`;g.textAlign='center';
+ const m=540-w*.8+((t-5.4)%5)/1.6*w*1.6,k=x=>cl((x-(540-w/2))/w);b=g.createLinearGradient(540-w/2,0,540+w/2,0);b.addColorStop(0,'#ffd45e');if(t>5.4&&m>540-w/2&&m<540+w/2){b.addColorStop(k(m-90),'#ffd45e');b.addColorStop(k(m),'#ffffff');b.addColorStop(k(m+90),'#ffd45e')}b.addColorStop(1,'#ffd45e');
+ g.shadowColor='#011a0e';g.shadowBlur=10;g.shadowOffsetY=4;g.fillStyle=b;g.fillText(JAI,540,JY);g.restore();
+ g.save();g.textAlign='center';g.globalAlpha=cl(o*3);const p=76*(1+.06*Math.sin(t*2.2));g.font=`${p}px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif`;g.fillStyle='#ffd45e';for(const d of[-1,1])g.fillText('\u{1F64F}',540+d*(half+66),JY+2);g.restore()}
+function draw(t){if(dirty)build();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(base,0,0);if(!mini)petals(t);g.globalAlpha=1;
  const h=hand(),n=S.to.trim()||' ',size=fit(g,n,F,920,150);g.textAlign='center';const w=Math.max(260,g.measureText(n).width);
  const a=cl(t/1),p=ease(cl((t-.8)/1.5)),lit=ease(cl((t-1.9)/1.5)),by=NAME_Y+12;
  g.fillStyle='#ffd45e38';g.fillText(n,540,NAME_Y);
@@ -180,12 +190,12 @@ function draw(t){if(dirty)build();g.globalCompositeOperation='source-over';g.glo
  g.globalCompositeOperation='source-over';
  // name turns gold from the centre out
  if(lit>0){g.font=`${size}px ${F}`;g.save();const e=w*.56*lit;g.beginPath();g.rect(540-e,NAME_Y-260,2*e,400);g.clip();b=g.createLinearGradient(0,NAME_Y-size*.8,0,NAME_Y+size*.2);b.addColorStop(0,'#fffbe6');b.addColorStop(.5,'#ffe07a');b.addColorStop(1,'#ffb81f');
-  g.shadowColor='#07331f';g.shadowBlur=14;g.shadowOffsetY=5;g.fillStyle=b;g.fillText(n,540,NAME_Y);g.restore()}}
+  g.shadowColor='#07331f';g.shadowBlur=14;g.shadowOffsetY=5;g.fillStyle=b;g.fillText(n,540,NAME_Y);g.restore()}if(!mini)blessing(t)}
 
-let t0=performance.now();const replay=()=>{t0=performance.now();if(still)draw(6)},change=()=>{dirty=true;if(still)draw(6)};
+let t0=performance.now();const replay=()=>{t0=performance.now();if(still)draw(7)},change=()=>{dirty=true;if(still)draw(7)};
 const loop=n=>{draw((n-t0)/1000);requestAnimationFrame(loop)};
 document.fonts.addEventListener('loadingdone',change);
-if(still)draw(6);else requestAnimationFrame(loop);
+if(still)draw(7);else requestAnimationFrame(loop);
 
 let waLink='';const first=S.to,say=m=>{$('msg').textContent=m;$('msg2').textContent=m};
 // ---- Signing: the key is never in the website's files ----
@@ -224,7 +234,7 @@ function update(){S.to=clean($('to').value).trim()||first;S.from=clean($('from')
 const tidy=e=>{const v=clean(e.target.value);if(v!==e.target.value){e.target.value=v;say('పేర్లలో అక్షరాలు మాత్రమే వాడండి.')}update()};
 for(const k of['to','from']){$(k).addEventListener('input',e=>{say('');if(e.isComposing)update();else tidy(e)});$(k).addEventListener('compositionend',tidy)}
 // ---- Phone: keep the card in view while typing ----
-const phone=matchMedia('(max-width:620px)'),body=document.body,vv=window.visualViewport,card=$('card'),stage=$('stage');const part=[505,1640]; // the piece of the 1080 x 1920 card shown while typing: crown to sender
+const phone=matchMedia('(max-width:620px)'),body=document.body,vv=window.visualViewport,card=$('card'),stage=$('stage');const part=[505,1580]; // the piece of the 1080 x 1920 card shown while typing: crown to sender
 function fitCard(){const on=body.classList.contains('compose')&&phone.matches;document.documentElement.classList.toggle('lock',on);if(mini!==on){mini=on;change()}
  if(!on){for(const e of[stage,card,$('f')])e.removeAttribute('style');return}
  const top=vv?vv.offsetTop:0,full=vv?vv.height:innerHeight,w=document.documentElement.clientWidth,fh=$('f').offsetHeight,h=Math.max(60,full-fh),k=Math.min(w/W,h/(part[1]-part[0]));
