@@ -77,7 +77,7 @@ body.compose #msg:empty{display:none}body.compose #msg{line-height:1.3;font-weig
 <h1 class="desk">పేర్లు రాసి పంపండి</h1>
 <p class="desk">పేర్లు టైప్ చేయండి. కార్డు మీద వెంటనే కనిపిస్తాయి.</p>
 <div class="pair">
-<label>మీ పేరు<input type="text" id="from" maxlength="40" autocomplete="name" enterkeyhint="next"></label>
+<label>మీ పేరు<input type="text" id="from" value="సువ్రత గోశాల" maxlength="40" autocomplete="name" enterkeyhint="next"></label>
 <label>ఎవరికి పంపాలి<input type="text" id="to" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="వారి పేరు"></label>
 </div>
 <p id="msg" role="status"></p>
@@ -219,7 +219,7 @@ $('g-set').onsubmit=async e=>{e.preventDefault();const a=typed($('pin1').value),
 async function makeLink(){const me=++turn,t=clean($('to').value).trim(),f=clean($('from').value).trim();cardLink=waLink='';if(!t||!f||!signer)return;
  const n=pack(t,f),s=await signed(n);if(me!==turn)return;cardLink=PAGE+'?n='+n+'&s='+s+(/[-_]$/.test(s)?'&w=1':'');
  waLink='https://wa.me/?text='+encodeURIComponent(`${t},\n\nమీకు, మీ కుటుంబానికి గోమాతల ఆశీస్సులు \u{1F64F}\n– ${f}\n\nఆశీస్సులు అందుకోవడానికి నొక్కండి:\n${cardLink}`)}
-function update(){S.to=clean($('to').value).trim()||first;S.from=clean($('from').value).trim()||sentFrom;change();makeLink();try{localStorage['gomatha-from']=$('from').value}catch(e){}}
+function update(){S.to=clean($('to').value).trim()||first;S.from=clean($('from').value).trim()||sentFrom;change();makeLink();}
 // Phone keyboards compose each word, so the card follows every key; the box itself is tidied only once the word is finished
 const tidy=e=>{const v=clean(e.target.value);if(v!==e.target.value){e.target.value=v;say('పేర్లలో అక్షరాలు మాత్రమే వాడండి.')}update()};
 for(const k of['to','from']){$(k).addEventListener('input',e=>{say('');if(e.isComposing)update();else tidy(e)});$(k).addEventListener('compositionend',tidy)}
@@ -233,12 +233,12 @@ function fitCard(){const on=body.classList.contains('compose')&&phone.matches;do
 function compose(k){if(!phone.matches){$(k).focus();return}body.classList.remove('ready');body.classList.add('compose');scrollTo(0,0);fitCard();$(k).focus({preventScroll:true})}
 function finish(done){document.activeElement?.blur();body.classList.remove('compose');body.classList.toggle('ready',done);fitCard();scrollTo(0,0);if(done)replay()}
 vv?.addEventListener('resize',fitCard);vv?.addEventListener('scroll',fitCard);phone.addEventListener('change',fitCard);new ResizeObserver(fitCard).observe($('f'));
-$('go').onclick=()=>compose('from');$('edit').onclick=()=>compose('to');$('back').onclick=()=>finish(false);
+$('go').onclick=()=>compose($('from').value.trim()?'to':'from');$('edit').onclick=()=>compose('to');$('back').onclick=()=>finish(false);
 $('to').addEventListener('change',replay);
 const ready=()=>{for(const k of['from','to'])if(!clean($(k).value).trim()){say(k==='from'?'మీ పేరు టైప్ చేయండి.':'ఎవరికి పంపాలో వారి పేరు టైప్ చేయండి.');const m=$('msg').textContent;if(phone.matches&&!body.classList.contains('compose'))compose(k);else $(k).focus();say(m);return false}return true};
 $('wa').onclick=$('wa2').onclick=async e=>{e.preventDefault();if(!ready())return;if(!waLink)await makeLink();const w=window.open(waLink,'_blank');if(w)w.opener=null;else location.href=waLink};
 $('link').onclick=async()=>{if(!ready())return;if(!cardLink)await makeLink();try{await navigator.clipboard.writeText(cardLink);say('లింక్ కాపీ అయింది.')}catch(e){say(cardLink)}};
-unlock().then(()=>{try{if(!$('from').value)$('from').value=localStorage['gomatha-from']||''}catch(e){}update()});addEventListener('hashchange',unlock);
+unlock().then(()=>{update()});addEventListener('hashchange',unlock);
 $('f').onsubmit=e=>{e.preventDefault();if(phone.matches){if(document.activeElement===$('from')&&$('from').value.trim()&&!$('to').value.trim())$('to').focus({preventScroll:true});else if(ready())finish(true)}else if(ready())$('wa').click()};
 // Temple bells, repeated without a gap. Phones allow sound only after a tap, so a button (or a tap on the card) starts it.
 // bells-loop.mp3 holds one 9.5 s round plus 1 s of the next, so the loop points sit inside the sound
