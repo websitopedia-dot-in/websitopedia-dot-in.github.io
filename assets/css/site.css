@@ -143,6 +143,7 @@ section { padding: 5rem 0; }
 .work-thumb.t47 { background: #c6de3f; color: #12271b; }
 .work-thumb.t48 { background: #1546d8; }
 .work-thumb.t49 { background: #d6402c; }
+.work-thumb.t63 { background: linear-gradient(180deg, #2450c8, #a9d0fb); color: #fff; }
 .work-thumb.t62 { background: linear-gradient(180deg, #e7f2ea, #b9d6c8); color: #4a120d; }
 .work-thumb.t61 { background: linear-gradient(180deg, #f9bd55, #e8820c); color: #2b1405; }
 .work-thumb.t60 { background: radial-gradient(circle at 50% 40%, #fbf6ee, #e9dcc7 85%); color: #c4462f; }
