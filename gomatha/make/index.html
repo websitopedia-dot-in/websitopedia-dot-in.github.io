@@ -189,7 +189,7 @@ if(still)draw(6);else requestAnimationFrame(loop);
 
 let waLink='';const first=S.to,say=m=>{$('msg').textContent=m;$('msg2').textContent=m};
 // ---- Signing: the key is never in the website's files ----
-const PUB={kty:'EC',crv:'P-256',x:'eK_YjPvqJjaw0_9br_8E_MIPm6ZZDOmUcON_4GtwwC0',y:'D_KYtIQoYncwGyIDWFQPhxhhtfB8SDOWryzjA8rFyUQ'},EC={name:'ECDSA',namedCurve:'P-256'},ALG={name:'ECDSA',hash:'SHA-256'},enc=t=>new TextEncoder().encode(t),KEYNAME='gomatha-key';
+const PUB={kty:'EC',crv:'P-256',x:'mlwOaEKMhNDpJSiwEwm4YtHQYbXM0M1mPXTBDn53--A',y:'G5GO0gGdDSMIa-ayU0jH2A5eIQR8p1fXm7paFABtaCQ'},EC={name:'ECDSA',namedCurve:'P-256'},ALG={name:'ECDSA',hash:'SHA-256'},enc=t=>new TextEncoder().encode(t),KEYNAME='gomatha-key';
 let signer=null,cardLink='',turn=0;
 const signed=async n=>b64(new Uint8Array(await crypto.subtle.sign(ALG,signer,enc('gomatha:'+n))));
 // The key is kept only locked with the PIN (PBKDF2 + AES-GCM): in this browser, and in the private link (#p=...). The PIN itself is stored nowhere.

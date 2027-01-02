@@ -100,7 +100,7 @@ const P={x:190,y:440,w:700,h:850},NAME_Y=1490,still=matchMedia('(prefers-reduced
 const HAND={x:.701,y:.292},PAGE='https://websitopedia.in/gomatha/',WISH='గోమాతల ఆశీస్సులతో మీకు, మీ కుటుంబ సభ్యులకు ఆయురారోగ్యాలు, సుఖసంతోషాలు, సిరిసంపదలు కలగాలని మనస్ఫూర్తిగా కోరుకుంటున్నాను.';
 // Nobody can type or change names here. They come in the link as ?n=names&s=signature, and only links signed on the owner's page are shown with names;
 // without a right signature the page stays locked and loads neither picture nor sound.
-const PUB={kty:'EC',crv:'P-256',x:'eK_YjPvqJjaw0_9br_8E_MIPm6ZZDOmUcON_4GtwwC0',y:'D_KYtIQoYncwGyIDWFQPhxhhtfB8SDOWryzjA8rFyUQ'},ALG={name:'ECDSA',hash:'SHA-256'},bytes=v=>Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+const PUB={kty:'EC',crv:'P-256',x:'mlwOaEKMhNDpJSiwEwm4YtHQYbXM0M1mPXTBDn53--A',y:'G5GO0gGdDSMIa-ayU0jH2A5eIQR8p1fXm7paFABtaCQ'},ALG={name:'ECDSA',hash:'SHA-256'},bytes=v=>Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
 function unpack(v){try{const a=Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),k=a[0],r=a.slice(1);
  return(k?[...r].map(c=>String.fromCodePoint(c===1?0x200c:c===2?0x200d:c>127?k*128+(c&127):c)).join(''):new TextDecoder().decode(r)).split('\0')}catch(e){return[]}}
 async function signedNames(){const q=new URLSearchParams(location.search),n=q.get('n'),sg=q.get('s');if(!n||!sg)return[];
